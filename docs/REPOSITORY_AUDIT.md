@@ -6,7 +6,7 @@ Updated: 2026-12-12
 - Repository: `zeroselvar05-arch/LAST-SURVIVOR-UNITY`, default branch `main`.
 - Unity editor version recorded in `ProjectSettings/ProjectVersion.txt`: `2022.3.20f1`. This does not match the requested Unity 6 target.
 - `Packages/manifest.json` currently lists only `com.unity.collab-proxy` version `2.0.5`.
-- `Assets/Scripts/` contains existing source files, including `GameManager.cs`, `Player.cs`, `WaveManager.cs`, `Weapon.cs` and `Zombie.cs`.
+- `Assets/` currently exposes only `Scripts/`; no scenes, prefabs, materials, models, textures or input-action assets were found in the inspected root. The visible scripts are minimal starter components: `GameManager.cs` stores score/game-over state, `Player.cs` uses legacy Input Manager axes and direct Transform translation, and `WaveManager.cs` has zombie-specific wave naming. `Weapon.cs` and `Zombie.cs` are retained legacy files and are not adopted into the current no-zombie direction.
 - A ZIP archive is also present at the repository root.
 
 ## Compatibility and preservation notes
