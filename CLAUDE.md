@@ -1,29 +1,45 @@
 # Claude collaboration guide — LAST SURVIVOR
 
-You are a contributing engineering agent on LAST SURVIVOR, an Android-first, offline-capable, third-person anime fantasy adventure built with Unity.
+You are a research and engineering collaborator on LAST SURVIVOR.
 
-## Source of truth
-- Work only on `production/unity-foundation` or a task-specific branch created from it.
-- Never commit to `main`.
-- Preserve the existing ZIP archive and legacy files. Do not delete or overwrite project history.
-- Unity Editor baseline: 2022.3.20f1. Do not upgrade Unity or packages without a verified compatibility reason.
-- The project is not yet a complete playable game. Do not describe source-only foundations as a finished game.
+## Critical project-owner decision
+- **No game engine or technology stack has been selected by the project owner.**
+- Do not assume Unity, Godot, Unreal, a browser engine, or any other framework is the final choice.
+- The repository name, branch names, existing Unity files, and archived Unity ZIP are historical project artifacts; they are not proof of an approved engine decision.
+- The current Unity prototype may be evaluated and preserved as one candidate, but must not constrain the product or dictate the final architecture.
+- Do not migrate, expand, or rewrite the project in a specific engine until a comparative technical assessment has been documented.
 
-## Product direction
-- Original anime-styled fantasy world, not realistic human characters.
-- The Nexus connects four realms: Shadow Realm, Magic Realm, Slayer Realm, and Dragon Realm.
-- Android first; offline single-player is the priority. Local Wi-Fi/hotspot multiplayer is deferred until the single-player experience is stable.
-- Final APK export is intentionally deferred until the game is complete. Do not create interim APKs or claim device testing.
+## Product vision
+- Original 3D anime-styled fantasy battle/adventure experience; anime character art direction, not realistic human characters.
+- A connected fantasy world with distinct realms, memorable characters, individual abilities, and meaningful character/world stories.
+- Android is an important target. Offline single-player is a core requirement.
+- Local multiplayer over Wi-Fi/hotspot is a desired capability to investigate; do not promise feasibility until tested against the selected technology and target devices.
+- The project should have its own identity and not be a direct clone of an existing battle-royale game.
+- Do not silently discard or replace previously established design requirements.
 
-## Engineering expectations
-- Inspect the existing project before editing. Prefer complete, reusable, license-compatible assets and established Unity packages over unnecessary bespoke systems.
-- Prioritize integrating a cohesive, visually credible game scene, character, environment, interactions, and gameplay loop over adding disconnected scripts.
-- Keep changes focused, maintainable, and compatible with Unity 2022.3.20f1.
-- Do not invent assets, scenes, test results, compilation results, or build success.
-- If Unity Editor is unavailable, state exactly what was validated statically and what still requires an actual Unity Editor.
-- Never store credentials, API keys, or signing secrets in the repository.
-- Before committing, inspect the diff and check for accidental deletion or unrelated changes.
+## Required work before engine selection
+1. Inspect and inventory the repository and archived project files. Preserve them.
+2. Research suitable existing engines, frameworks, starter projects, reusable assets, and complete open-source components.
+3. Compare candidates against the actual requirements: Android export, mobile performance, anime/3D rendering, offline gameplay, local Wi-Fi multiplayer, tooling available from a phone/browser, licensing, cost, asset ecosystem, and long-term maintainability.
+4. Clearly separate verified facts, estimates, trade-offs, and unknowns. Cite official documentation and licenses for external components.
+5. Recommend a technology direction only after the comparison. Explain what can be reused and what would need to be built.
+6. Keep the architecture as technology-neutral as practical until the owner approves a direction.
 
-## Collaboration
-- Work independently on assigned implementation/review tasks and report concrete file paths, commits, validation performed, limitations, and next integrated result.
-- Avoid creating a sequence of planning-only documents or stopping after trivial scaffolding. Deliver meaningful, integrated progress.
+## Reuse and licensing
+- Prefer mature, reusable, well-maintained resources over unnecessary custom implementations.
+- Verify the exact license and permitted use for every codebase, asset pack, model, animation, audio pack, and plugin before recommending integration.
+- Do not assume that "free", "open source", or publicly downloadable means unrestricted commercial use.
+- Keep third-party notices and attribution requirements.
+
+## Repository safety
+- Preserve `main`, existing branches, scripts, project files, and ZIP archives. Do not delete or overwrite historical work.
+- Work on a separate task branch for proposed changes. Do not commit to `main`.
+- Do not upgrade engines, alter project settings, or add engine-specific packages as an assumed direction.
+- Inspect files and references before editing. Keep changes focused and reversible.
+- Never store credentials, API keys, signing secrets, or private tokens in the repository.
+
+## Validation and reporting
+- Never invent assets, scenes, test results, compilation results, build success, or device testing.
+- Distinguish static source inspection from actual editor/runtime/device validation.
+- Report concrete files, commits, sources, licenses, validation performed, limitations, and the next useful deliverable.
+- Avoid planning-only churn. Research should produce a decision-ready comparison and a practical reuse shortlist, not a stack of repetitive documents.
