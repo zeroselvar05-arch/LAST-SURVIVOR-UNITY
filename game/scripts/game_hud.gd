@@ -8,6 +8,7 @@ var message_time_left: float = 0.0
 var touch_controls: Control
 
 func _ready() -> void:
+    process_mode = Node.PROCESS_MODE_ALWAYS
     var overlay := Control.new()
     overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -42,6 +43,45 @@ func _ready() -> void:
     message_label.add_theme_color_override("font_color", Color(0.92, 0.96, 0.92))
     message_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
     overlay.add_child(message_label)
+
+    var pause_button := Button.new()
+    pause_button.text = "Ⅱ"
+    pause_button.set_anchors_preset(Control.PRESET_CENTER_TOP)
+    pause_button.position = Vector2(-38.0, 18.0)
+    pause_button.custom_minimum_size = Vector2(76.0, 54.0)
+    pause_button.add_theme_font_size_override("font_size", 24)
+    pause_button.pressed.connect(_toggle_pause)
+    overlay.add_child(pause_button)
+
+    var pause_panel := PanelContainer.new()
+    pause_panel.name = "PausePanel"
+    pause_panel.set_anchors_preset(Control.PRESET_CENTER)
+    pause_panel.offset_left = -220.0
+    pause_panel.offset_top = -190.0
+    pause_panel.offset_right = 220.0
+    pause_panel.offset_bottom = 190.0
+    pause_panel.visible = false
+    pause_panel.process_mode = Node.PROCESS_MODE_ALWAYS
+    pause_panel.mouse_filter = Control.MOUSE_FILTER_STOP
+    overlay.add_child(pause_panel)
+
+    var pause_layout := VBoxContainer.new()
+    pause_layout.add_theme_constant_override("separation", 14)
+    pause_panel.add_child(pause_layout)
+
+    var pause_title := Label.new()
+    pause_title.text = "PAUSED"
+    pause_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    pause_title.add_theme_font_size_override("font_size", 30)
+    pause_layout.add_child(pause_title)
+
+    var resume_button := _make_pause_button("RESUME")
+    resume_button.pressed.connect(_resume_game)
+    pause_layout.add_child(resume_button)
+
+    var title_button := _make_pause_button("RETURN TO TITLE")
+    title_button.pressed.connect(_return_to_title)
+    pause_layout.add_child(title_button)
 
     for item in get_tree().get_nodes_in_group("interactables"):
         if item.has_signal("message_requested"):
@@ -102,3 +142,34 @@ func _on_character_changed(character_name: String, ability_name: String) -> void
 
 func _on_ability_feedback(message: String) -> void:
     _on_message_requested(message)
+
+func _make_pause_button(caption: String) -> Button:
+    var button := Button.new()
+    button.text = caption
+    button.custom_minimum_size = Vector2(360.0, 58.0)
+    button.add_theme_font_size_override("font_size", 20)
+    return button
+
+func _toggle_pause() -> void:
+    if get_tree().paused:
+        _resume_game()
+        return
+    get_tree().paused = true
+    var panel := get_node_or_null("PausePanel")
+    if panel != null:
+        panel.visible = true
+
+func _resume_game() -> void:
+    var panel := get_node_or_null("PausePanel")
+    if panel != null:
+        panel.visible = false
+    get_tree().paused = false
+
+func _return_to_title() -> void:
+    get_tree().paused = false
+    get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+
+func _unhandled_input(event: InputEvent) -> void:
+    if event.is_action_pressed("ui_cancel") and not event.is_echo():
+        _toggle_pause()
+        get_viewport().set_input_as_handled()
