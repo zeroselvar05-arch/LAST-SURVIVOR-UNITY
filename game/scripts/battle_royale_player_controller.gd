@@ -12,7 +12,10 @@ func _ready() -> void:
     combatant.eliminated.connect(_on_eliminated)
 
 func _process(_delta: float) -> void:
-    if Input.is_action_pressed("fire"):
+    var trigger_mode := str(weapon.get("trigger_mode"))
+    if trigger_mode == "automatic" and Input.is_action_pressed("fire"):
+        fire_weapon()
+    elif trigger_mode != "automatic" and Input.is_action_just_pressed("fire"):
         fire_weapon()
     if Input.is_action_just_pressed("reload"):
         weapon.begin_reload()
