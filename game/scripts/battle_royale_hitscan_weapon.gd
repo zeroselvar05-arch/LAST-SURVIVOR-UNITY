@@ -12,17 +12,23 @@ signal hit_confirmed(target_id: String, damage: float)
 @export var maximum_reserve_ammo: int = 240
 @export var fire_interval: float = 0.16
 @export var reload_duration: float = 1.45
+@export_range(0.0, 12.0, 0.1) var spread_degrees: float = 0.8
+@export_range(0.0, 4.0, 0.05) var recoil_degrees: float = 0.25
+@export_range(1, 16, 1) var pellet_count: int = 1
+@export_enum("automatic", "semi_auto", "pump_action") var trigger_mode: String = "automatic"
 
 var ammo_in_magazine: int
 var _fire_cooldown: float = 0.0
 var _is_reloading: bool = false
 var _reload_timer: float = 0.0
+var _recoil_accumulator: float = 0.0
 
 func _ready() -> void:
     ammo_in_magazine = magazine_capacity
 
 func _process(delta: float) -> void:
     _fire_cooldown = maxf(0.0, _fire_cooldown - delta)
+    _recoil_accumulator = move_toward(_recoil_accumulator, 0.0, delta * 2.1)
     if _is_reloading:
         _reload_timer -= delta
         if _reload_timer <= 0.0:
@@ -35,28 +41,37 @@ func try_fire(origin: Vector3, direction: Vector3, world: World3D, attacker_id: 
         return false
     ammo_in_magazine -= 1
     _fire_cooldown = maxf(fire_interval, 0.01)
+    _recoil_accumulator = minf(_recoil_accumulator + recoil_degrees, recoil_degrees * 4.0)
     shot_fired.emit(ammo_in_magazine)
 
-    var query := PhysicsRayQueryParameters3D.create(
-        origin,
-        origin + direction.normalized() * range_meters
-    )
-    query.collide_with_areas = true
-    query.collide_with_bodies = true
-    var owner_actor := get_parent()
-    if owner_actor is CollisionObject3D:
-        query.exclude = [owner_actor.get_rid()]
-    var hit := world.direct_space_state.intersect_ray(query)
-    if hit.is_empty():
-        return true
-
-    var collider: Object = hit.get("collider")
-    var combatant: Node = _find_combatant(collider)
-    if combatant != null and combatant.has_method("apply_damage"):
-        var target_id := str(combatant.get("combatant_id"))
-        var applied: float = combatant.apply_damage(damage, attacker_id)
-        if applied > 0.0:
-            hit_confirmed.emit(target_id, applied)
+    var forward := direction.normalized()
+    var right := forward.cross(Vector3.UP).normalized()
+    if right.length_squared() < 0.001:
+        right = Vector3.RIGHT
+    var up := right.cross(forward).normalized()
+    var pellets := maxi(1, pellet_count)
+    var pellet_damage := damage / float(pellets)
+    var total_spread := deg_to_rad(spread_degrees + _recoil_accumulator)
+    for pellet_index in range(pellets):
+        var angle := randf_range(0.0, TAU)
+        var radius := tan(total_spread) * sqrt(randf())
+        var shot_direction := (forward + right * cos(angle) * radius + up * sin(angle) * radius).normalized()
+        var query := PhysicsRayQueryParameters3D.create(origin, origin + shot_direction * range_meters)
+        query.collide_with_areas = true
+        query.collide_with_bodies = true
+        var owner_actor := get_parent()
+        if owner_actor is CollisionObject3D:
+            query.exclude = [owner_actor.get_rid()]
+        var hit := world.direct_space_state.intersect_ray(query)
+        if hit.is_empty():
+            continue
+        var collider: Object = hit.get("collider")
+        var target := _find_combatant(collider)
+        if target != null and target.has_method("apply_damage"):
+            var target_id := str(target.get("combatant_id"))
+            var applied: float = target.apply_damage(pellet_damage, attacker_id)
+            if applied > 0.0:
+                hit_confirmed.emit(target_id, applied)
     return true
 
 func add_reserve_ammo(amount: int) -> int:
