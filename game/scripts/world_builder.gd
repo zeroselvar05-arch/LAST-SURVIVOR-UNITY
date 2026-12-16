@@ -155,7 +155,7 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
             _add_mesh(landmark, _sphere_mesh(1.2), _glow_material(GOLD), Vector3(0, 13.0, 0))
 
     var beacon := _sphere_mesh(0.55)
-    _add_mesh(landmark, beacon, _glow_material(GOLD), Vector3(0, 2.0, 0))
+    var beacon_instance := _add_mesh(landmark, beacon, _glow_material(GOLD), Vector3(0, 2.0, 0))
 
     if marker_id == "riverglass_crossing":
         var marker := Area3D.new()
@@ -164,6 +164,7 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
         marker.set("marker_id", marker_id)
         marker.set("display_name", marker_name)
         marker.set("discovery_text", discovery_text)
+        marker.set_meta("beacon_mesh", beacon_instance)
         marker.set("inspect_step_id", "inspect_marker")
         marker.set("activate_step_id", "activate_waymark")
         marker.position = Vector3(0, 1.4, 0)
@@ -176,15 +177,16 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
         marker.add_child(marker_shape)
         landmark.add_child(marker)
     else:
-        _create_quest_sequence(landmark, marker_id, marker_name, discovery_text)
+        _create_quest_sequence(landmark, marker_id, marker_name, discovery_text, beacon_instance)
 
-func _create_quest_sequence(parent: Node3D, marker_id: String, marker_name: String, discovery_text: String) -> void:
+func _create_quest_sequence(parent: Node3D, marker_id: String, marker_name: String, discovery_text: String, beacon_instance: MeshInstance3D) -> void:
     var sequence := Area3D.new()
     sequence.name = "QuestSequence"
     sequence.set_script(QUEST_SEQUENCE_SCRIPT)
     sequence.set("marker_id", marker_id)
     sequence.set("display_name", marker_name)
     sequence.set("discovery_text", discovery_text)
+    sequence.set_meta("beacon_mesh", beacon_instance)
     sequence.set("auto_complete_first_step", true)
 
     var steps: Array[String] = []
