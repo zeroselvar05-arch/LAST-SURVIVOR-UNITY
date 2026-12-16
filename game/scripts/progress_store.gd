@@ -64,6 +64,16 @@ func get_selected_character_id() -> String:
 func get_discovered_count() -> int:
     return discovered_markers.size()
 
+func has_save_data() -> bool:
+    return not discovered_markers.is_empty() or not completed_quest_steps.is_empty() or not completed_quests.is_empty()
+
+func reset_progress() -> void:
+    discovered_markers.clear()
+    completed_quest_steps.clear()
+    completed_quests.clear()
+    unlocked_rewards.clear()
+    save_game()
+
 func save_game() -> void:
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
