@@ -90,6 +90,7 @@ func _run_tests() -> void:
     bot_ammo_pickup.set("amount", 20.0)
     root.add_child(bot_ammo_pickup)
     await process_frame
+    bot_weapon.set("reserve_ammo", 150)
     var reserve_before := int(bot_weapon.get("reserve_ammo"))
     if not _check(bot_ammo_pickup.apply_to(bot), "AI combatants should collect ammunition"):
         return
