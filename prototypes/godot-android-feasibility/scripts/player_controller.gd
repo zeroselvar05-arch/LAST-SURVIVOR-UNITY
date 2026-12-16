@@ -52,6 +52,9 @@ func _unhandled_input(event: InputEvent) -> void:
     elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
         _apply_look(event.relative)
 
+func apply_touch_look(relative_motion: Vector2) -> void:
+    _apply_look(relative_motion * 1.25)
+
 func _apply_look(relative_motion: Vector2) -> void:
     camera_pivot.rotation.y -= relative_motion.x * mouse_sensitivity
     camera_pivot.rotation.x -= relative_motion.y * mouse_sensitivity
