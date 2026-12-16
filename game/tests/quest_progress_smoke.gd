@@ -8,11 +8,14 @@ func _run_tests() -> void:
     var progress: Variant = root.get_node_or_null("ProgressStore")
     var quest_manager: Variant = root.get_node_or_null("QuestManager")
     var character_manager: Variant = root.get_node_or_null("CharacterAbilityManager")
+    var settings_store: Variant = root.get_node_or_null("SettingsStore")
     if not _check(progress != null, "ProgressStore autoload is missing"):
         return
     if not _check(quest_manager != null, "QuestManager autoload is missing"):
         return
     if not _check(character_manager != null, "CharacterAbilityManager autoload is missing"):
+        return
+    if not _check(settings_store != null, "SettingsStore autoload is missing"):
         return
 
     progress.discovered_markers.clear()
@@ -32,7 +35,22 @@ func _run_tests() -> void:
     character_manager.cycle_character()
     if not _check(progress.get_selected_character_id() == "rowan", "Character cycling should persist the selected character"):
         return
+    if not _check(character_manager.select_character("nami"), "Character selection screen should be able to select Nami"):
+        return
+    if not _check(progress.get_selected_character_id() == "nami", "Direct character selection should persist"):
+        return
     progress.set_selected_character_id("aerin")
+
+    settings_store.set_master_volume(0.55)
+    settings_store.set_camera_sensitivity(0.0045)
+    settings_store.set_reduced_effects(true)
+    settings_store.load_settings()
+    if not _check(is_equal_approx(settings_store.master_volume, 0.55), "Master volume setting should persist"):
+        return
+    if not _check(is_equal_approx(settings_store.camera_sensitivity, 0.0045), "Camera sensitivity setting should persist"):
+        return
+    if not _check(settings_store.reduced_effects, "Reduced effects setting should persist"):
+        return
 
     if not _check(quest_manager.complete_step("meet_tavi"), "Tavi step should complete once"):
         return
@@ -73,6 +91,8 @@ func _run_tests() -> void:
     progress.save_game()
     progress.load_game()
     if not _check(progress.get_selected_character_id() == "sora", "Selected character should survive save and reload"):
+        return
+    if not _check(progress.has_save_data(), "Continue should be enabled after progress exists"):
         return
 
     print("PASS: first quest progression, unlocks, Atlas discovery, and offline save/reload.")
