@@ -30,5 +30,27 @@ func _run() -> void:
         push_error("The resonance trial did not complete after all five waymarks.")
         quit(1)
         return
-    print("VERDANT TRIAL SMOKE TEST PASSED")
+    if not ProgressStore.complete_trial("verdant_trial_smoke", 72.5):
+        push_error("The first trial result should create a personal best.")
+        quit(1)
+        return
+    if ProgressStore.complete_trial("verdant_trial_smoke", 80.0):
+        push_error("A slower replay must not replace the personal best.")
+        quit(1)
+        return
+    if not is_equal_approx(ProgressStore.get_trial_best_time("verdant_trial_smoke"), 72.5):
+        push_error("The personal best time was not retained.")
+        quit(1)
+        return
+    ProgressStore.save_game()
+    ProgressStore.load_game()
+    if not ProgressStore.has_completed_trial("verdant_trial_smoke"):
+        push_error("Trial completion was not saved locally.")
+        quit(1)
+        return
+    if not is_equal_approx(ProgressStore.get_trial_best_time("verdant_trial_smoke"), 72.5):
+        push_error("The personal best was not restored from the local save.")
+        quit(1)
+        return
+    print("VERDANT TRIAL PERSISTENCE SMOKE TEST PASSED")
     quit(0)
