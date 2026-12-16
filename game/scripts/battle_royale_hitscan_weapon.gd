@@ -35,9 +35,15 @@ func _process(delta: float) -> void:
             _finish_reload()
 
 func try_fire(origin: Vector3, direction: Vector3, world: World3D, attacker_id: String) -> bool:
+    return _try_fire_with_damage(origin, direction, world, attacker_id, damage)
+
+func try_fire_with_damage(origin: Vector3, direction: Vector3, world: World3D, attacker_id: String, damage_override: float) -> bool:
+    return _try_fire_with_damage(origin, direction, world, attacker_id, damage_override)
+
+func _try_fire_with_damage(origin: Vector3, direction: Vector3, world: World3D, attacker_id: String, shot_damage: float) -> bool:
     if _is_reloading or _fire_cooldown > 0.0 or ammo_in_magazine <= 0:
         return false
-    if damage <= 0.0 or range_meters <= 0.0 or direction.length_squared() < 0.001:
+    if shot_damage <= 0.0 or range_meters <= 0.0 or direction.length_squared() < 0.001:
         return false
     ammo_in_magazine -= 1
     _fire_cooldown = maxf(fire_interval, 0.01)
@@ -50,7 +56,7 @@ func try_fire(origin: Vector3, direction: Vector3, world: World3D, attacker_id: 
         right = Vector3.RIGHT
     var up := right.cross(forward).normalized()
     var pellets := maxi(1, pellet_count)
-    var pellet_damage := damage / float(pellets)
+    var pellet_damage := shot_damage / float(pellets)
     var total_spread := deg_to_rad(spread_degrees + _recoil_accumulator)
     for pellet_index in range(pellets):
         var angle := randf_range(0.0, TAU)
