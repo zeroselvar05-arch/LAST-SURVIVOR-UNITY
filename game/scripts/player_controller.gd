@@ -17,8 +17,9 @@ var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravi
 
 func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-    if CharacterAbilityManager != null:
-        apply_character_profile(CharacterAbilityManager.get_current_profile())
+    var ability_manager := get_node_or_null("/root/CharacterAbilityManager")
+    if ability_manager != null:
+        apply_character_profile(ability_manager.get_current_profile())
 
 func _resolve_body_mesh() -> MeshInstance3D:
     var mesh := get_node_or_null("BodyMesh") as MeshInstance3D
@@ -70,7 +71,8 @@ func apply_touch_look(relative_motion: Vector2) -> void:
     _apply_look(relative_motion * 1.25)
 
 func _apply_look(relative_motion: Vector2) -> void:
-    var sensitivity := SettingsStore.camera_sensitivity
+    var settings_store := get_node_or_null("/root/SettingsStore")
+    var sensitivity := float(settings_store.get("camera_sensitivity")) if settings_store != null else mouse_sensitivity
     camera_pivot.rotation.y -= relative_motion.x * sensitivity
     camera_pivot.rotation.x -= relative_motion.y * sensitivity
     camera_pivot.rotation.x = clampf(
