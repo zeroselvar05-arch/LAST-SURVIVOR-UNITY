@@ -15,6 +15,7 @@ This is the production project, separate from the isolated feasibility prototype
 - Five landmark discovery areas loaded from the structured region content pack.
 - Atlas discovery progress saved locally in `user://last_survivor_save.json`.
 - Five linked exploration quests: the first waymark, Canopy Observatory lens, Forgotten Shrine symbols, Mistfall Basin route lights, and the Great Root restoration.
+- Canopy Observatory uses a physical three-beacon sequence puzzle (Leaf → Tide → Sky) with progress validation and Atlas unlock.
 - Two NPC interactions: Tavi introduces the first waymark; Keeper Elin explains the shrine symbols.
 - Data-driven quest progression, prerequisite gating, reward unlocks, and local persistence for discoveries and completed steps.
 - Android debug export preset for the public GitHub Actions build workflow.
@@ -33,7 +34,7 @@ Open this folder in Godot 4.8 stable, or use the repository's GitHub Actions wor
 
 The debug APK is not a release build. Never use the temporary CI debug key as a production signing identity.
 
-The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest's step order, unlock behavior, Atlas discovery, reward persistence, four-character roster loading, character cycling, and selected-character save/reload.
+The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest's step order, reward unlocks, the Canopy beacon sequence and reset behavior, Atlas discovery, four-character roster loading, character cycling, settings persistence, and offline save/reload.
 
 ## Content and assets
 
