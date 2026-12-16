@@ -145,18 +145,31 @@ func _run_tests() -> void:
     basin_puzzle.queue_free()
 
     var root_script: Script = load("res://scripts/great_root_puzzle.gd")
+    var pad_script: Script = load("res://scripts/puzzle_pad.gd")
     var root_puzzle: Variant = root_script.new()
     root_puzzle.marker_id = "great_root"
     root_puzzle.display_name = "The Great Root"
     root_puzzle.discovery_text = "Verdant Reach is restored."
+    var finale_pads: Array = []
+    for pad_id in range(4):
+        var pad: Area3D = pad_script.new()
+        pad.pad_id = pad_id
+        pad.display_name = ["Origin", "Canopy", "Mist", "Confirm Signal"][pad_id]
+        root_puzzle.add_child(pad)
+        finale_pads.append(pad)
     root.add_child(root_puzzle)
-    if not _check(not root_puzzle.submit_fragment(0), "Incorrect first Atlas record should reset the finale"):
+    root_puzzle.player_in_range = true
+    finale_pads[0].activated.emit(0, "Origin")
+    if not _check(root_puzzle.fragment_index == 0, "Wrong first pad activation should reset the finale"):
         return
-    if not _check(root_puzzle.submit_fragment(1), "Canopy record should be placed first"):
+    finale_pads[1].activated.emit(1, "Canopy")
+    if not _check(root_puzzle.fragment_index == 1, "Connected Canopy pad should place the first record"):
         return
-    if not _check(root_puzzle.submit_fragment(0), "Origin record should be placed second"):
+    finale_pads[0].activated.emit(0, "Origin")
+    if not _check(root_puzzle.fragment_index == 2, "Connected Origin pad should place the second record"):
         return
-    if not _check(root_puzzle.submit_fragment(2), "Mist record should be placed third"):
+    finale_pads[2].activated.emit(2, "Mist")
+    if not _check(root_puzzle.fragment_index == 3, "Connected Mist pad should place the third record"):
         return
     if not _check(progress.has_completed_quest_step("place_fragments"), "All records should complete the placement step"):
         return
