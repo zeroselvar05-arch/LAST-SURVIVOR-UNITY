@@ -43,6 +43,9 @@ func try_fire(origin: Vector3, direction: Vector3, world: World3D, attacker_id: 
     )
     query.collide_with_areas = true
     query.collide_with_bodies = true
+    var owner_actor := get_parent()
+    if owner_actor is CollisionObject3D:
+        query.exclude = [owner_actor.get_rid()]
     var hit := world.direct_space_state.intersect_ray(query)
     if hit.is_empty():
         return true
