@@ -1,13 +1,13 @@
 # Android-First Development Workspace Research
 
 Research date: 2026-12-16  
-Status: evidence snapshot; **no engine or workspace selected**.
+Status: evidence snapshot; **Godot 4.8 provisionally selected and remote APK pipeline verified**.
 
 This record compares practical ways to author a 3D Android game when the project owner primarily has an Android phone and browser access, with no assumed desktop computer, bank card, or paid build service. Product features and plan limits can change; re-check official pages before committing the project.
 
 ## Executive findings
 
-- **Godot Android Editor** is the most direct engine-native route found for authoring and exporting a 3D Android project on the phone itself. It is explicitly early access and its UX is not optimized for phone form factors; a hardware keyboard and mouse are recommended. It is a candidate, not a decision.
+- **Godot 4.8** is provisionally selected for the code-first production path. The Android editor remains early access and is not optimized for phone form factors; a hardware keyboard and mouse are recommended. The remote GitHub Actions pipeline has now successfully exported a debug APK from a minimal 3D project.
 - **PlayCanvas** has the strongest browser-first 3D editing story: the editor runs in a browser, supports 3D assets and mobile-device preview, and publishes web apps. Its normal product flow is web publishing; an Android APK pipeline is not established by the evidence collected here. Treat it as a web-first candidate, not an APK-ready solution.
 - **GDevelop** has browser and Android editors, 3D support, offline/online game features, and Android packaging. Its own guidance describes 3D as particularly suited to stylized and low-poly projects. The free plan has limits on mobile-app features and cloud Android packaging; therefore it does not satisfy an unlimited-free requirement.
 - None of these sources proves that a large, high-quality 3D anime survival game can be built end-to-end from this specific phone without practical workflow tests. Do not promise this until validated.
@@ -64,9 +64,15 @@ This record compares practical ways to author a 3D Android game when the project
 4. Compare the three on repeatability, phone usability, offline runtime, package output, project ownership, and long-term maintainability.
 5. Only then select a production route. Keep game design documents and source assets engine-neutral until this decision is supported by evidence.
 
+## Verified implementation result — 2026-12-16
+
+A working Godot 4.8 feasibility project now exists in `prototypes/godot-android-feasibility/`. GitHub Actions successfully downloaded the pinned editor, installed the matching export templates, configured JDK 17 and the Android SDK, imported the project, and exported a debug APK. The artifact was uploaded as `LAST-SURVIVOR-Godot-Feasibility-APK` in run https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49746689097. The APK size was 27,452,130 bytes and the SHA-256 was `5943958f7e926257b28fb901ff7ea5b88025491202c69530c2d6862515b454af`.
+
+This is a **feasibility APK only**. It is not the full game, has not been installed or performance-tested on the target phone, and uses temporary debug signing.
+
 ## Decision
 
-**OPEN — no engine or workspace is approved.** This document records research, not a final selection, installation, working build, or APK delivery.
+**Godot 4.8 is provisionally selected** for a code-first Android production project, using the Compatibility renderer and GitHub Actions for remote builds. The Android editor's usability on the target phone and the game's final device performance remain open validation gates. PlayCanvas remains a browser-first alternative but its APK path was not proven; GDevelop's free-tier constraints remain a disadvantage for this project.
 
 
 ## Additional finding: GitHub Actions as a remote APK build worker
