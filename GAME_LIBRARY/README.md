@@ -10,10 +10,10 @@ This is a curated index and integration workspace, not a dump of copied assets. 
 - `templates/` — starter projects and reusable project structures.
 - `characters/` — character models, rigs, animation sets, and documentation.
 - `environments/` — terrain, buildings, props, vegetation, and world kits.
-- `animations/` — locomotion, combat, interaction, and cinematic animation.
-- `gameplay-systems/` — combat, inventory, AI, save/load, progression, and networking.
+- `animations/` — locomotion, interactions, expressive and cinematic animation.
+- `gameplay-systems/` — inventory, navigation, character state, save/load, progression, and networking.
 - `audio/` — sound effects, ambience, voice, and music.
-- `vfx/` — particles, shaders, impacts, and visual effects.
+- `vfx/` — particles, shaders, and environmental visual effects.
 - `ui/` — menus, HUD elements, icons, and interaction patterns.
 - `tools/` — importers, converters, validators, and development utilities.
 
@@ -28,16 +28,17 @@ This is a curated index and integration workspace, not a dump of copied assets. 
 
 ## Engine neutrality
 
-No engine is approved by this library. Existing Unity files in the parent repository are treated as candidate material only. Every catalog record must declare compatibility honestly; use `engine_agnostic` only when that is verified.
+No engine is approved by this library. Existing engine-specific files in the parent repository are treated as candidate material only. Every catalog record must declare compatibility honestly; use `engine_agnostic` only when that is verified.
 
 ## Automated checks
 
 GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
 
-See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ASSET_INTAKE_TEMPLATE.md`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
+See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ANDROID_BUILD_WORKSPACE_RESEARCH.md`, `ASSET_INTAKE_TEMPLATE.md`, and `LICENSE_POLICY.md`.
 
 ## Project design records
 
 - `../docs/GAME_DESIGN_BASELINE.md` records the established product direction, player journey, design-readiness gates, and open decisions.
+- `../docs/CORE_EXPERIENCE_AND_WORLD_DESIGN_PROPOSALS.md` records story, world, and experience proposals without treating them as final canon.
 - `ENGINE_DECISION_FRAMEWORK.md` defines the evidence-based engine comparison process. No engine is selected.
-- `ENGINE_CANDIDATE_EVIDENCE_GODOT.md` records official documentation for Godot as a candidate only, including important Android-editor and browser-editor limitations.
+- `ENGINE_CANDIDATE_EVIDENCE_GODOT.md` records official documentation for Godot as a candidate only, including important Android-editor limitations.
