@@ -56,12 +56,15 @@ func _on_pad_activated(pad_id: int, _pad_name: String) -> void:
         return
     if pad_id == 3:
         restore_beacon()
-        return
+    else:
+        submit_light(pad_id)
+
+func submit_light(pad_id: int) -> bool:
     if route_complete:
-        return
+        return false
     if not ProgressStore.is_quest_completed("first_waymark"):
         message_requested.emit("The basin is waiting for the first waymark to be restored.")
-        return
+        return false
     if pad_id == target_sequence[route_index]:
         route_index += 1
         if route_index >= target_sequence.size():
@@ -69,9 +72,10 @@ func _on_pad_activated(pad_id: int, _pad_name: String) -> void:
             message_requested.emit("The mist parts. The old side path is revealed; activate the central beacon.")
         else:
             message_requested.emit("Route light %d of 3 aligned." % route_index)
-        return
+        return true
     route_index = 0
     message_requested.emit("That light is out of sequence. The route resets; follow TIDE, MOON, LEAF.")
+    return false
 
 func restore_beacon() -> bool:
     if beacon_restored:
