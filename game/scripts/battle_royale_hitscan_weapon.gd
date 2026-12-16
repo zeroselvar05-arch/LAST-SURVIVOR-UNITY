@@ -76,5 +76,11 @@ func _find_combatant(node: Object) -> Node:
     while current != null:
         if current.has_method("apply_damage"):
             return current
+        var attached_component := current.get_node_or_null("Combatant")
+        if attached_component != null and attached_component.has_method("apply_damage"):
+            return attached_component
+        for child in current.get_children():
+            if child.has_method("apply_damage"):
+                return child
         current = current.get_parent()
     return null
