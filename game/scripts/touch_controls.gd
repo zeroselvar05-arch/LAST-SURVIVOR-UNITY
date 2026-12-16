@@ -54,10 +54,14 @@ func _begin_touch(event: InputEventScreenTouch) -> void:
                 inventory.switch_weapon()
     elif point.distance_to(cycle_center) <= button_radius * 1.4 and cycle_touch_index == -1:
         cycle_touch_index = event.index
-        CharacterAbilityManager.cycle_character()
+        var ability_manager := get_node_or_null("/root/CharacterAbilityManager")
+        if ability_manager != null:
+            ability_manager.cycle_character()
     elif point.distance_to(ability_center) <= button_radius * 1.4 and ability_touch_index == -1:
         ability_touch_index = event.index
-        CharacterAbilityManager.activate_current_ability()
+        var ability_manager := get_node_or_null("/root/CharacterAbilityManager")
+        if ability_manager != null:
+            ability_manager.activate_current_ability()
     elif point.distance_to(jump_center) <= button_radius * 1.4 and jump_touch_index == -1:
         jump_touch_index = event.index
         Input.action_press("jump")
