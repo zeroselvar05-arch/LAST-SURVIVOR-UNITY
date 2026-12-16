@@ -165,9 +165,9 @@ func _build_landmarks() -> void:
     add_child(tent)
 
 func _clear_area(p: Vector3) -> bool:
-    var points := [Vector3(0, 0, 12), Vector3(0, 0, -17), Vector3(-43, 0, 18), Vector3(43, 0, 18), Vector3(-48, 0, -44), Vector3(47, 0, -48), Vector3(-49, 0, 43), Vector3(51, 0, 48)]
+    var points := [Vector3(0, 0, 12), Vector3(0, 0, -17), Vector3(-43, 0, 18), Vector3(43, 0, 18), Vector3(-48, 0, -44), Vector3(47, 0, -48), Vector3(-49, 0, 43), Vector3(51, 0, 48), Vector3(-32, 0, -38), Vector3(0, 0, -38), Vector3(32, 0, -38), Vector3(-16, 0, 38), Vector3(16, 0, 38)]
     for point in points:
-        if p.distance_to(point) < 12:
+        if p.distance_to(point) < 9:
             return true
     if absf(p.x) < 8 and p.z > 2 and p.z < 34:
         return true
