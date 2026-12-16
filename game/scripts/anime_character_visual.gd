@@ -106,7 +106,7 @@ func _add_sphere(node_name: String, at: Vector3, dimensions: Vector3, color: Col
 func _add_cone(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
     instance.name = node_name
-    instance.mesh = PrismMesh.new()
+    instance.mesh = ConeMesh.new()
     instance.position = at
     instance.scale = dimensions
     instance.material_override = _material(color)
