@@ -184,7 +184,13 @@ func _spawn_bots() -> void:
         var material := StandardMaterial3D.new()
         material.albedo_color = [Color(0.75, 0.28, 0.25), Color(0.35, 0.55, 0.78), Color(0.73, 0.58, 0.25), Color(0.48, 0.35, 0.68), Color(0.25, 0.65, 0.48)][index]
         visual.material_override = material
+        visual.visible = false
         bot.add_child(visual)
+        var anime_visual := Node3D.new()
+        anime_visual.name = "AnimeVisual"
+        anime_visual.set_script(preload("res://scripts/anime_character_visual.gd"))
+        bot.add_child(anime_visual)
+        anime_visual.set("character_id", ["aerin", "rowan", "sora", "nami", "aerin"][index])
         var shape := CapsuleShape3D.new()
         shape.radius = 0.42
         shape.height = 1.8
