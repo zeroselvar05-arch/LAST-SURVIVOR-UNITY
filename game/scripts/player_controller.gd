@@ -57,8 +57,9 @@ func apply_touch_look(relative_motion: Vector2) -> void:
     _apply_look(relative_motion * 1.25)
 
 func _apply_look(relative_motion: Vector2) -> void:
-    camera_pivot.rotation.y -= relative_motion.x * mouse_sensitivity
-    camera_pivot.rotation.x -= relative_motion.y * mouse_sensitivity
+    var sensitivity := SettingsStore.camera_sensitivity
+    camera_pivot.rotation.y -= relative_motion.x * sensitivity
+    camera_pivot.rotation.x -= relative_motion.y * sensitivity
     camera_pivot.rotation.x = clampf(
         camera_pivot.rotation.x,
         deg_to_rad(min_pitch_degrees),
