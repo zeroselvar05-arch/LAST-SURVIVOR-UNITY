@@ -85,8 +85,7 @@ func apply_character_profile(profile: Dictionary) -> void:
     var material := StandardMaterial3D.new()
     material.albedo_color = accent
     material.roughness = 0.72
-    if is_instance_valid(body_mesh):
-        if body_mesh != null:
+    if body_mesh != null and is_instance_valid(body_mesh):
         body_mesh.material_override = material
 
 func perform_breeze_step() -> bool:
