@@ -55,10 +55,10 @@ func _build_model() -> void:
     _add_sphere("HairCap", Vector3(0.0, 2.17, 0.025), Vector3(0.36, 0.24, 0.34), _hair_color)
     _add_capsule("HairFringe", Vector3(0.0, 2.04, -0.245), Vector3(0.42, 0.15, 0.16), _hair_color)
     for index in range(3):
-        var spike := _add_cone("HairSpike_%d" % index, Vector3(-0.19 + index * 0.19, 2.32 + (0.05 if index == 1 else 0.0), -0.015), Vector3(0.15, 0.35, 0.14), _hair_color)
+        var spike := _add_tapered_hair_spike("HairSpike_%d" % index, Vector3(-0.19 + index * 0.19, 2.32 + (0.05 if index == 1 else 0.0), -0.015), Vector3(0.15, 0.35, 0.14), _hair_color)
         spike.rotation.z = deg_to_rad(float(index - 1) * 17.0)
-    for side in [-1.0, 1.0]:
-        _add_sphere("Eye_%s" % str(side), Vector3(side * 0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
+    _add_sphere("Eye_Left", Vector3(-0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
+    _add_sphere("Eye_Right", Vector3(0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
     _add_box("Mouth", Vector3(0.0, 1.82, -0.292), Vector3(0.085, 0.018, 0.025), Color(0.42, 0.16, 0.18))
     _add_sphere("HairSide_L", Vector3(-0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
     _add_sphere("HairSide_R", Vector3(0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
@@ -106,10 +106,11 @@ func _add_sphere(node_name: String, at: Vector3, dimensions: Vector3, color: Col
     add_child(instance)
     return instance
 
-func _add_cone(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+func _add_tapered_hair_spike(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    # CylinderMesh supports independent top/bottom radii in Godot 4.8.
     var instance := MeshInstance3D.new()
     instance.name = node_name
-    var mesh := ConeMesh.new()
+    var mesh := CylinderMesh.new()
     mesh.top_radius = 0.015
     mesh.bottom_radius = 0.5
     mesh.height = 1.0
