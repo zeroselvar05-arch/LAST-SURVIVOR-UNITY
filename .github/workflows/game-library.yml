@@ -1,0 +1,47 @@
+name: Game Library Automation
+
+on:
+  push:
+    paths:
+      - "GAME_LIBRARY/**"
+      - "tools/validate_game_library.py"
+      - ".github/workflows/game-library.yml"
+  pull_request:
+    paths:
+      - "GAME_LIBRARY/**"
+      - "tools/validate_game_library.py"
+      - ".github/workflows/game-library.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: game-library-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-and-index:
+    name: Validate catalog and generate index
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate catalog and generate machine-readable index
+        run: python tools/validate_game_library.py
+
+      - name: Upload library index
+        uses: actions/upload-artifact@v4
+        with:
+          name: overlord-game-library-index
+          path: build/game-library-index.json
+          if-no-files-found: error
+          retention-days: 14
