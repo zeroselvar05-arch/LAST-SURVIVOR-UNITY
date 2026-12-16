@@ -69,6 +69,10 @@ jobs:
         working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/quest_progress_smoke.gd
 
+      - name: Test Battle Royale match flow
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_match_flow_smoke.gd
+
       - name: Upload Godot logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
@@ -76,6 +80,6 @@ jobs:
           name: godot-feasibility-logs
           path: |
             prototypes/godot-android-feasibility/.godot/
+            game/.godot/
           if-no-files-found: ignore
           retention-days: 7
-
