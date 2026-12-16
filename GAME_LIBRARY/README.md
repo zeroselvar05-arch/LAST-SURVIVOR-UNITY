@@ -34,11 +34,14 @@ No engine is approved by this library. Existing engine-specific files in the par
 
 GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
 
-See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ANDROID_BUILD_WORKSPACE_RESEARCH.md`, `ASSET_INTAKE_TEMPLATE.md`, and `LICENSE_POLICY.md`.
+See `catalog.json`, `RESOURCE_SHORTLIST.md`, `STARTER_PROJECT_EVALUATION.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ANDROID_BUILD_WORKSPACE_RESEARCH.md`, `ASSET_INTAKE_TEMPLATE.md`, and `LICENSE_POLICY.md`.
 
 ## Project design records
 
 - `../docs/GAME_DESIGN_BASELINE.md` records the established product direction, player journey, design-readiness gates, and open decisions.
 - `../docs/CORE_EXPERIENCE_AND_WORLD_DESIGN_PROPOSALS.md` records story, world, and experience proposals without treating them as final canon.
+- `../docs/ENGINE_NEUTRAL_SYSTEM_ARCHITECTURE.md` proposes modular system boundaries without choosing an engine.
+- `../docs/ANDROID_CONTROLS_AND_OFFLINE_SAVE_SPEC.md` defines touch-input, accessibility, and offline-save requirements.
+- `../docs/LOCAL_PLAY_FEASIBILITY.md` records what is documented about LAN play and what remains unverified on Android hotspots.
 - `ENGINE_DECISION_FRAMEWORK.md` defines the evidence-based engine comparison process. No engine is selected.
-- `ENGINE_CANDIDATE_EVIDENCE_GODOT.md` records official documentation for Godot as a candidate only, including important Android-editor limitations.
+- `ENGINE_CANDIDATE_EVIDENCE_GODOT.md` records current official documentation for Godot as a candidate only, including Android-editor limitations.
