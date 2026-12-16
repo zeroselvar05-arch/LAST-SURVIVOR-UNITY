@@ -291,6 +291,9 @@ func _box(node_name: String, p: Vector3, dimensions: Vector3, color: Color, cove
     var body := StaticBody3D.new()
     body.name = node_name
     body.position = p
+    if node_name.begins_with("Landmark_"):
+        body.add_to_group("battle_landmarks")
+        body.set_meta("landmark_id", node_name)
     if cover:
         body.add_to_group("battle_cover")
     var visual := MeshInstance3D.new()
