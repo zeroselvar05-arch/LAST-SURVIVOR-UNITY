@@ -30,6 +30,14 @@ func _run() -> void:
         push_error("The resonance trial did not complete after all five waymarks.")
         quit(1)
         return
+    if not ProgressStore.has_completed_trial("verdant_resonance_run"):
+        push_error("Completing all gates should persist the trial completion.")
+        quit(1)
+        return
+    if not ProgressStore.has_unlocked_reward("cosmetic_resonance_trail"):
+        push_error("Completing the trial should unlock its cosmetic reward.")
+        quit(1)
+        return
     if not ProgressStore.complete_trial("verdant_trial_smoke", 72.5):
         push_error("The first trial result should create a personal best.")
         quit(1)
