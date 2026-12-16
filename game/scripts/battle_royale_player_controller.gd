@@ -16,8 +16,6 @@ func _process(_delta: float) -> void:
         fire_weapon()
     if Input.is_action_just_pressed("reload"):
         weapon.begin_reload()
-    if Input.is_action_just_pressed("switch_weapon"):
-        inventory.switch_weapon()
 
 func _unhandled_input(event: InputEvent) -> void:
     super._unhandled_input(event)
