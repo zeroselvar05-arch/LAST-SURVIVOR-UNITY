@@ -16,12 +16,20 @@ func _run_tests() -> void:
     progress.completed_quest_steps.clear()
     progress.completed_quests.clear()
     progress.unlocked_rewards.clear()
+    progress.selected_character_id = "aerin"
     progress.save_game()
 
     if not _check(quest_manager.get_current_quest_name() == "The First Waymark", "First tutorial quest should be active"):
         return
     if not _check(quest_manager.get_current_objective() == "Speak with Tavi at Riverglass Crossing.", "First objective should direct the player to Tavi"):
         return
+    if not _check(CharacterAbilityManager.characters.size() == 4, "All four character profiles should load from the content pack"):
+        return
+    CharacterAbilityManager.selected_index = 0
+    CharacterAbilityManager.cycle_character()
+    if not _check(progress.get_selected_character_id() == "rowan", "Character cycling should persist the selected character"):
+        return
+    progress.set_selected_character_id("aerin")
 
     if not _check(quest_manager.complete_step("meet_tavi"), "Tavi step should complete once"):
         return
@@ -57,6 +65,11 @@ func _run_tests() -> void:
     if not _check(progress.has_completed_quest_step("inspect_marker"), "Quest step progress should survive save and reload"):
         return
     if not _check(progress.has_unlocked_reward("cosmetic_leaf_pin"), "Unlocked rewards should survive save and reload"):
+        return
+    progress.set_selected_character_id("sora")
+    progress.save_game()
+    progress.load_game()
+    if not _check(progress.get_selected_character_id() == "sora", "Selected character should survive save and reload"):
         return
 
     print("PASS: first quest progression, unlocks, Atlas discovery, and offline save/reload.")
