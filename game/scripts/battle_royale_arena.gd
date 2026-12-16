@@ -123,6 +123,7 @@ func _spawn_bots() -> void:
         bot.name = "ArenaBot_%02d" % index
         bot.position = Vector3(-32.0 + float(index) * 16.0, 1.0, -38.0 if index % 2 == 0 else 38.0)
         bot.set_script(BOT_SCRIPT)
+        bot.combatant_id = bot.name
         var capsule := CapsuleMesh.new()
         capsule.radius = 0.42
         capsule.height = 1.8
