@@ -5,8 +5,8 @@ const COMBATANT_SCRIPT = preload("res://scripts/battle_royale_combatant.gd")
 const MATCH_FLOW_SCRIPT = preload("res://scripts/battle_royale_match_flow.gd")
 const SAFE_ZONE_SCRIPT = preload("res://scripts/battle_royale_safe_zone.gd")
 
-var match_flow: RefCounted
-var safe_zone: RefCounted
+var match_flow: Variant
+var safe_zone: Variant
 var combatants: Array[Node] = []
 
 func _ready() -> void:
@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
         return
     safe_zone.advance(delta)
     for combatant in combatants:
-        if not is_instance_valid(combatant) or combatant.is_eliminated:
+        if not is_instance_valid(combatant) or bool(combatant.get("is_eliminated")):
             continue
         var actor := combatant.get_parent() as Node3D
         if actor != null:
