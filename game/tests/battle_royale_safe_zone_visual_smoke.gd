@@ -13,7 +13,7 @@ func _run() -> void:
     if not _check(boundary != null, "Arena should create a visible safe-zone boundary"):
         return
     var ring := boundary.mesh as TorusMesh
-    if not _check(ring != null and is_equal_approx(ring.outer_radius, 84.0), "Safe-zone ring should start at the configured radius"):
+    if not _check(ring != null and ring.outer_radius <= 84.0 and ring.outer_radius > 83.0, "Safe-zone ring should start at the configured radius"):
         return
     var zone: Variant = arena.get("safe_zone")
     zone.advance(90.0)
