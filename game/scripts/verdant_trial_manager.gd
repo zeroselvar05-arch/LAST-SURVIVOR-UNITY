@@ -3,6 +3,7 @@ class_name VerdantTrialManager
 
 signal trial_completed(elapsed_seconds: float)
 
+const TRIAL_ID := "verdant_resonance_run"
 const TRIAL_DURATION := 180.0
 const GATE_RADIUS := 2.2
 const GATES := [
@@ -115,7 +116,9 @@ func _on_gate_body_entered(body: Node3D, gate_id: String) -> void:
     if collected.size() >= GATES.size():
         finished = true
         trial_completed.emit(elapsed)
-        status_label.text = "TRIAL COMPLETE  •  ALL WAYMARKS FOUND"
+        ProgressStore.complete_trial(TRIAL_ID, elapsed)
+        var best := ProgressStore.get_trial_best_time(TRIAL_ID)
+        status_label.text = "TRIAL COMPLETE  •  BEST %02d:%02d" % [int(best) / 60, int(best) % 60]
 
 func _refresh_hud() -> void:
     if time_label == null or status_label == null:
@@ -123,4 +126,6 @@ func _refresh_hud() -> void:
     var remaining := maxi(0, int(ceil(TRIAL_DURATION - elapsed)))
     time_label.text = "TIME  %02d:%02d" % [remaining / 60, remaining % 60]
     if not finished:
-        status_label.text = "RESONANCE WAYMARKS  %d / %d" % [collected.size(), GATES.size()]
+        var best := ProgressStore.get_trial_best_time(TRIAL_ID)
+        var best_text := "NO RECORD" if best <= 0.0 else "BEST %02d:%02d" % [int(best) / 60, int(best) % 60]
+        status_label.text = "RESONANCE WAYMARKS  %d / %d  •  %s" % [collected.size(), GATES.size(), best_text]
