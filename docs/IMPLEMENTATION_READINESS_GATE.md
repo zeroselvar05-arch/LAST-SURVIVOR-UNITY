@@ -1,6 +1,6 @@
 # Implementation Readiness Gate — LAST SURVIVOR
 
-Status: engineering decision record; no engine approved yet.  
+Status: implementation has begun; Godot 4.8 provisionally selected after a verified Android debug APK build.  
 Date: 2026-12-16
 
 ## 1. Why implementation is not started yet
@@ -95,13 +95,14 @@ A candidate cannot pass based on documentation alone if the critical APK path ha
 
 ## 7. Current status
 
-- Design documents: in progress and engine-neutral.
-- Resource library: cataloged; starter projects remain candidates.
-- Engine: open.
-- Android build path: research only; not yet proven for this project.
-- Gameplay implementation: not started.
-- APK: not built.
-- Device validation: intentionally deferred until a representative build and consolidated validation milestone.
+- Design documents: established; engine-neutral content remains the source of truth.
+- Resource library: cataloged; starter projects remain references, not integrated production bases.
+- Engine: Godot 4.8 provisionally selected, Compatibility renderer.
+- Android build path: proven for a minimal feasibility project through GitHub Actions.
+- Production gameplay: first region implementation is beginning; the isolated prototype is not the shipped project.
+- APK: feasibility debug APK built successfully; no production-game APK yet.
+- Device validation: intentionally deferred until a representative game slice is ready.
+- Local hotspot multiplayer: still unverified and remains behind the offline solo experience.
 
 ## Recommendation
 
