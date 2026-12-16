@@ -34,4 +34,10 @@ No engine is approved by this library. Existing Unity files in the parent reposi
 
 GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
 
-See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ASSET_INTAKE_TEMPLATE.md`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
+See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ASSET_INTAKE_TEMPLATE.md`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
+
+## Project design records
+
+- `../docs/GAME_DESIGN_BASELINE.md` records the established product direction, player journey, design-readiness gates, and open decisions.
+- `ENGINE_DECISION_FRAMEWORK.md` defines the evidence-based engine comparison process. No engine is selected.
+- `ENGINE_CANDIDATE_EVIDENCE_GODOT.md` records official documentation for Godot as a candidate only, including important Android-editor and browser-editor limitations.
