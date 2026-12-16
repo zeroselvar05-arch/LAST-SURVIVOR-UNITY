@@ -219,8 +219,20 @@ func _engage_target(delta: float) -> void:
         velocity.x = move_toward(velocity.x, desired.x, move_speed * 3.0 * delta)
         velocity.z = move_toward(velocity.z, desired.z, move_speed * 3.0 * delta)
         if _attack_cooldown <= 0.0 and visible:
-            _attack_cooldown = maxf(effective_interval, 0.2)
-            if target_combatant != null and target_combatant.has_method("apply_damage"):
+            if weapon != null and weapon.has_method("try_fire"):
+                var origin := global_position + Vector3.UP * 0.82
+                var aim_point := target.global_position + Vector3.UP * 0.82
+                var original_damage := float(weapon.get("damage"))
+                weapon.set("damage", effective_damage)
+                var fired: bool = weapon.try_fire(origin, aim_point - origin, get_world_3d(), combatant_id)
+                weapon.set("damage", original_damage)
+                if fired:
+                    _attack_cooldown = maxf(effective_interval, 0.2)
+                elif int(weapon.get("ammo_in_magazine")) <= 0 and int(weapon.get("reserve_ammo")) > 0:
+                    weapon.begin_reload()
+                    _attack_cooldown = 0.5
+            elif target_combatant != null and target_combatant.has_method("apply_damage"):
+                _attack_cooldown = maxf(effective_interval, 0.2)
                 target_combatant.apply_damage(effective_damage, combatant_id)
     if offset.length_squared() > 0.01:
         rotation.y = lerp_angle(rotation.y, atan2(-offset.x, -offset.z), minf(1.0, 7.0 * delta))
