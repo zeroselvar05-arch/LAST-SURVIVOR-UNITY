@@ -1,0 +1,37 @@
+# OVERLORD Game Library
+
+A reusable, engine-neutral library for LAST SURVIVOR and future OVERLORD game projects.
+
+This is a curated index and integration workspace, not a dump of copied assets. Actual third-party files should only be added after their source, exact license, attribution requirements, file size, and compatibility have been checked.
+
+## Library areas
+
+- `engines/` — engine evaluations, export notes, and approved integrations.
+- `templates/` — starter projects and reusable project structures.
+- `characters/` — character models, rigs, animation sets, and documentation.
+- `environments/` — terrain, buildings, props, vegetation, and world kits.
+- `animations/` — locomotion, combat, interaction, and cinematic animation.
+- `gameplay-systems/` — combat, inventory, AI, save/load, progression, and networking.
+- `audio/` — sound effects, ambience, voice, and music.
+- `vfx/` — particles, shaders, impacts, and visual effects.
+- `ui/` — menus, HUD elements, icons, and interaction patterns.
+- `tools/` — importers, converters, validators, and development utilities.
+
+## How to add a resource
+
+1. Find the official source or original creator page.
+2. Verify the exact license and whether modification, redistribution, and commercial use are permitted.
+3. Check maintenance, version, platform, engine compatibility, and known limitations.
+4. Add a record to `catalog.json` using `ASSET_INTAKE_TEMPLATE.md`.
+5. Keep required attribution and license notices with the resource.
+6. Add binary files only when redistribution is explicitly permitted. Otherwise store the source link and integration notes, not a copied download.
+
+## Engine neutrality
+
+No engine is approved by this library. Existing Unity files in the parent repository are treated as candidate material only. Every catalog record must declare compatibility honestly; use `engine_agnostic` only when that is verified.
+
+## Automated checks
+
+GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
+
+See `catalog.json`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
