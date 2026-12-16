@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "prototypes/godot-android-feasibility/**"
+      - "game/**"
       - ".github/workflows/godot-feasibility.yml"
   pull_request:
     paths:
       - "prototypes/godot-android-feasibility/**"
+      - "game/**"
       - ".github/workflows/godot-feasibility.yml"
   workflow_dispatch:
 
@@ -41,6 +43,14 @@ jobs:
 
       - name: Launch main scene smoke test
         working-directory: prototypes/godot-android-feasibility
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
+
+      - name: Import production game project
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Launch production game smoke test
+        working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
 
       - name: Upload Godot logs on failure
@@ -136,23 +146,23 @@ jobs:
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey" >> "$GITHUB_ENV"
           echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android" >> "$GITHUB_ENV"
 
-      - name: Import feasibility project
-        working-directory: prototypes/godot-android-feasibility
+      - name: Import production game project
+        working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
 
-      - name: Export Android debug APK
-        working-directory: prototypes/godot-android-feasibility
+      - name: Export production Android debug APK
+        working-directory: game
         run: |
           mkdir -p build
-          Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android Debug" build/LAST_SURVIVOR_feasibility.apk
-          test -s build/LAST_SURVIVOR_feasibility.apk
-          unzip -t build/LAST_SURVIVOR_feasibility.apk >/dev/null
-          sha256sum build/LAST_SURVIVOR_feasibility.apk
+          Godot_v4.8-stable_linux.x86_64 --headless --path . --export-debug "Android Debug" build/LAST_SURVIVOR_debug.apk
+          test -s build/LAST_SURVIVOR_debug.apk
+          unzip -t build/LAST_SURVIVOR_debug.apk >/dev/null
+          sha256sum build/LAST_SURVIVOR_debug.apk
 
-      - name: Upload feasibility APK
+      - name: Upload production Android debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: LAST-SURVIVOR-Godot-Feasibility-APK
-          path: prototypes/godot-android-feasibility/build/LAST_SURVIVOR_feasibility.apk
+          name: LAST-SURVIVOR-Android-Debug-APK
+          path: game/build/LAST_SURVIVOR_debug.apk
           if-no-files-found: error
           retention-days: 7
