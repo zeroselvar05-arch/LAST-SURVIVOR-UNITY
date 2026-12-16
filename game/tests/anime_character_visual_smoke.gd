@@ -13,6 +13,11 @@ func _run() -> void:
         if not _check(visual.get_node_or_null(required_node) != null, "Anime character missing visual component: " + required_node):
             return
 
+    if not _check(str(visual.call("get_character_asset_path", "aerin")) == "", "Missing character assets should retain the procedural fallback"):
+        return
+    if not _check(str(visual.call("get_character_asset_path", "../invalid")) == "", "Asset IDs must not resolve outside the character library"):
+        return
+
     var spike_count := 0
     for child in visual.get_children():
         if str(child.name).begins_with("HairSpike_"):
