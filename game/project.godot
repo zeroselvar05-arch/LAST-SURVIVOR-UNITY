@@ -4,7 +4,7 @@ config_version=5
 
 [application]
 config/name="LAST SURVIVOR"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/title_screen.tscn"
 
 [display]
 window/size/viewport_width=1280
@@ -24,6 +24,7 @@ environment/defaults/default_clear_color=Color(0.055, 0.09, 0.12, 1)
 ProgressStore="*res://scripts/progress_store.gd"
 QuestManager="*res://scripts/quest_manager.gd"
 CharacterAbilityManager="*res://scripts/character_ability_manager.gd"
+SettingsStore="*res://scripts/settings_store.gd"
 
 [input]
 move_forward={
