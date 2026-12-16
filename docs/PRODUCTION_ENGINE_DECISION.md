@@ -27,6 +27,17 @@ This is a provisional production decision, not a claim that all target-device ga
 - Source and version history stay in the existing public repository.
 - The project can be authored code-first, with Android-editor usability treated as an optional workflow gate rather than a hard dependency.
 
+## Latest production slice build — 2026-12-16
+
+- Run: https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49749207563
+- Production scene import and launch: passed.
+- Quest, reward, character-roster, and offline save regression test: passed.
+- Android debug APK export and artifact upload: passed.
+- APK size: 27,498,775 bytes.
+- SHA-256: `4844552f08bc1cc48744feb40e743ed0166f5e94acf23df97ef4d56113bb482d`.
+
+The build remains a debug vertical-slice build, not a release candidate and not yet device-validated.
+
 ## Remaining gates
 
 1. Build a representative Verdant Reach slice with real character and environment assets.
