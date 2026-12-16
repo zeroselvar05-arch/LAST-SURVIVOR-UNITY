@@ -14,6 +14,9 @@ Project location: `game/`
 - Five linked exploration quests with prerequisite gating and step progression.
 - Atlas discovery tracking and local save persistence under `user://last_survivor_save.json`.
 - Save schema migrations through version 4, including discovered locations, quest steps, completed quests, unlocked rewards, and selected character.
+- Title screen with new journey/continue, character selection, and settings.
+- Pause/resume/return-to-title flow.
+- Persistent master volume, camera sensitivity, and reduced-effects settings.
 - Four character profiles with safe traversal/discovery abilities:
   - Aerin — Breeze Step.
   - Rowan — Root Bridge.
@@ -23,7 +26,7 @@ Project location: `game/`
 - Automated regression test for the first quest, reward unlocks, character roster, character cycling, and offline save/reload.
 - Automated headless project import, scene launch, and Android debug APK export.
 
-## Verified build
+## Latest verified build — menu and settings update\n\n- GitHub Actions run: https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49750147819\n- Title, gameplay, character-selection, and settings scenes: passed headless smoke tests.\n- Quest, reward, character roster, settings, and offline save regression test: passed.\n- Android debug APK export and artifact upload: passed.\n- APK size: 27,516,509 bytes.\n- SHA-256: `f226396d330d758a91bf5d7aa093f05602e81bcd77157836a4e74d9604e0d4d1`.\n\n## Earlier verified build
 
 - GitHub Actions run: https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49749207563
 - Result: production project smoke test and quest/save regression test passed; Android debug APK export and artifact upload passed.
