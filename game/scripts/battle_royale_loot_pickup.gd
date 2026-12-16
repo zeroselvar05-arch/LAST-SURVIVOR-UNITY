@@ -10,6 +10,7 @@ enum LootType { HEALTH, SHIELD, AMMO, WEAPON }
 var _collected := false
 
 func _ready() -> void:
+    add_to_group("battle_loot")
     collision_layer = 0
     collision_mask = 1
     monitoring = true
@@ -17,7 +18,7 @@ func _ready() -> void:
     _build_visual()
 
 func apply_to(actor: Node) -> bool:
-    if _collected or actor == null or not actor.is_in_group("player"):
+    if _collected or actor == null or (not actor.is_in_group("player") and not actor.is_in_group("battle_bots")):
         return false
     var combatant := actor.get_node_or_null("Combatant")
     var restored := 0.0
