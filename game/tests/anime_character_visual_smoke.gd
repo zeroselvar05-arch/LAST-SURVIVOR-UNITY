@@ -8,19 +8,26 @@ func _run() -> void:
     visual.set_script(load("res://scripts/anime_character_visual.gd"))
     root.add_child(visual)
     await process_frame
-    if not _check(visual.get_node_or_null("Head") != null, "Anime character must build a head"):
+
+    for required_node in ["Body", "Head", "HairCap", "HairFringe", "Eye_Left", "Eye_Right", "Mouth", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
+        if not _check(visual.get_node_or_null(required_node) != null, "Anime character missing visual component: " + required_node):
+            return
+
+    var spike_count := 0
+    for child in visual.get_children():
+        if str(child.name).begins_with("HairSpike_"):
+            spike_count += 1
+            if not _check(child is MeshInstance3D and child.mesh is CylinderMesh, "Hair spikes must use supported tapered geometry"):
+                return
+    if not _check(spike_count == 3, "Anime hairstyle must contain three tapered silhouette spikes"):
         return
-    if not _check(visual.get_node_or_null("HairCap") != null, "Anime character must build stylized hair"):
-        return
-    if not _check(visual.get_node_or_null("Eye_1.0") != null, "Anime character must build facial details"):
-        return
-    if not _check(visual.get_node_or_null("LeftArm") != null and visual.get_node_or_null("RightLeg") != null, "Anime character must build articulated limbs"):
-        return
+
     for character_id in ["aerin", "rowan", "sora", "nami"]:
         visual.set_character_profile({"id": character_id})
         if not _check(str(visual.get("character_id")) == character_id, "Character profile must switch identity"):
             return
-    print("PASS: procedural anime models build facial, hair, outfit and articulated limb details for all playable identities")
+
+    print("PASS: anime character geometry, face, tapered hair, articulated limbs and four identity profiles")
     quit(0)
 
 func _check(condition: bool, message: String) -> bool:
