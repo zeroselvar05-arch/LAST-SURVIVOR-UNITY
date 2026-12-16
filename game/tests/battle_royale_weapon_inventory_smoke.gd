@@ -51,7 +51,51 @@ func _run_tests() -> void:
     pickup.set("display_name", "shotgun")
     if not _check(not pickup.apply_to(actor), "Full inventory should reject a weapon pickup"):
         return
-    print("PASS: weapon inventory, weapon profiles, switching, per-weapon ammo persistence, and pickup limits")
+    var bot := CharacterBody3D.new()
+    bot.name = "LootTestBot"
+    bot.add_to_group("battle_bots")
+    root.add_child(bot)
+    var combatant_script: Script = load("res://scripts/battle_royale_combatant.gd")
+    var bot_combatant: Node = combatant_script.new()
+    bot_combatant.name = "Combatant"
+    bot.add_child(bot_combatant)
+    var bot_weapon: Node = weapon_script.new()
+    bot_weapon.name = "Weapon"
+    bot.add_child(bot_weapon)
+    var bot_inventory: Node = inventory_script.new()
+    bot_inventory.name = "Inventory"
+    bot.add_child(bot_inventory)
+    await process_frame
+    bot_combatant.apply_damage(20.0, "test")
+    var shield_pickup: Node = loot_script.new()
+    shield_pickup.set("loot_type", 1)
+    shield_pickup.set("amount", 15.0)
+    root.add_child(shield_pickup)
+    await process_frame
+    if not _check(shield_pickup.apply_to(bot), "AI combatants should collect shield supplies"):
+        return
+    if not _check(float(bot_combatant.get("current_shield")) == 45.0, "AI shield supply should restore shield"):
+        return
+    var bot_weapon_pickup: Node = loot_script.new()
+    bot_weapon_pickup.set("loot_type", 3)
+    bot_weapon_pickup.set("display_name", "smg")
+    root.add_child(bot_weapon_pickup)
+    await process_frame
+    if not _check(bot_weapon_pickup.apply_to(bot), "AI combatants should collect weapon pickups"):
+        return
+    if not _check(bot_inventory.get_active_weapon_id() == "smg", "AI weapon pickup should equip the new weapon"):
+        return
+    var bot_ammo_pickup: Node = loot_script.new()
+    bot_ammo_pickup.set("loot_type", 2)
+    bot_ammo_pickup.set("amount", 20.0)
+    root.add_child(bot_ammo_pickup)
+    await process_frame
+    var reserve_before := int(bot_weapon.get("reserve_ammo"))
+    if not _check(bot_ammo_pickup.apply_to(bot), "AI combatants should collect ammunition"):
+        return
+    if not _check(int(bot_weapon.get("reserve_ammo")) == reserve_before + 20, "AI ammo supply should update active weapon reserve"):
+        return
+    print("PASS: player and AI loot collection, weapon profiles, switching, ammo persistence, and pickup limits")
     quit(0)
 
 func _check(condition: bool, message: String) -> bool:
