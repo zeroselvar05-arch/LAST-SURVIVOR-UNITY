@@ -66,6 +66,32 @@
       "status": "approved",
       "access_scope": "Public library; each asset page provides its files and metadata",
       "notes": "Official license page states all assets are CC0, including commercial use and redistribution. Strong source for materials, skies and selected environment models; not a unified stylized-anime art pack, so curate carefully."
+    },
+    {
+      "id": "kenney-3d-platformer-starter-kit",
+      "name": "Starter Kit 3D Platformer",
+      "category": "templates",
+      "source_url": "https://github.com/EthannYakabuski/3dplatformerStarterKit",
+      "creator": "Kenney (template and included assets)",
+      "license": "MIT (source code); CC0 1.0 (included art and audio)",
+      "license_url": "https://github.com/EthannYakabuski/3dplatformerStarterKit/blob/main/LICENSE.md",
+      "compatibility": "Godot project; README says Godot 4.3 while project.godot metadata indicates 4.5 Forward Plus; version mismatch and Android renderer compatibility require validation",
+      "status": "candidate",
+      "access_scope": "Public GitHub repository; no binaries copied",
+      "notes": "Reusable learning/reference base for 3D character movement, camera controls, double jump, simple pickups, moving platforms, gamepad input and audio. Not a survival game, not anime-styled, and no touch-control or APK-export proof was found. Inspect and adapt only after a clean import and mobile performance check."
+    },
+    {
+      "id": "hayward-simplest-third-person-controller",
+      "name": "Simplest Third-Person Controller Example",
+      "category": "gameplay-systems",
+      "source_url": "https://github.com/HaywardMorihara/simplest-third-person-controller-example",
+      "creator": "Hayward Morihara",
+      "license": "CC0 1.0",
+      "license_url": "https://github.com/HaywardMorihara/simplest-third-person-controller-example/blob/main/LICENSE",
+      "compatibility": "Godot project; exact supported engine version needs verification; keyboard/gamepad input shown; no mobile touch or Android export validation found",
+      "status": "candidate",
+      "access_scope": "Public GitHub repository; no binaries copied",
+      "notes": "Small educational example for third-person camera and character movement. Its README explicitly says the simplest branch is not ready to serve as a game base and the template branch is still in development. Use as a reference only unless separately validated."
     }
   ]
 }
