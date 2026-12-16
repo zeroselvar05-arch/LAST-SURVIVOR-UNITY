@@ -14,8 +14,9 @@ This is the production project, separate from the isolated feasibility prototype
 - Procedurally assembled Verdant Reach blockout using primitive geometry.
 - Five landmark discovery areas loaded from the structured region content pack.
 - Atlas discovery progress saved locally in `user://last_survivor_save.json`.
-- First tutorial quest: meet Tavi, inspect Riverglass Crossing's stone marker, then activate it.
-- Data-driven quest progression and local persistence for completed quest steps and unlocks.
+- Five linked exploration quests: the first waymark, Canopy Observatory lens, Forgotten Shrine symbols, Mistfall Basin route lights, and the Great Root restoration.
+- Two NPC interactions: Tavi introduces the first waymark; Keeper Elin explains the shrine symbols.
+- Data-driven quest progression, prerequisite gating, reward unlocks, and local persistence for discoveries and completed steps.
 - Android debug export preset for the public GitHub Actions build workflow.
 
 ## Controls
