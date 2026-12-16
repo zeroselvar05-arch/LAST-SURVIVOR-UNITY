@@ -4,6 +4,8 @@ class_name BattleRoyaleHUD
 var status_label: Label
 var health_label: Label
 var ammo_label: Label
+var weapon_label: Label
+var inventory: Node
 var result_label: Label
 var restart_button: Button
 var player: Node
@@ -24,9 +26,11 @@ func _ready() -> void:
     status_label = _make_label("LAST SURVIVOR  •  DEPLOYING")
     health_label = _make_label("HP 100  |  SHIELD 50")
     ammo_label = _make_label("AMMO 24 / 120")
+    weapon_label = _make_label("VANGUARD AR  |  SLOT 2 EMPTY")
     layout.add_child(status_label)
     layout.add_child(health_label)
     layout.add_child(ammo_label)
+    layout.add_child(weapon_label)
 
     var result_panel := PanelContainer.new()
     result_panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -48,6 +52,10 @@ func _ready() -> void:
     if player != null:
         combatant = player.get_node_or_null("Combatant")
         weapon = player.get_node_or_null("Weapon")
+        inventory = player.get_node_or_null("Inventory")
+        if inventory != null:
+            inventory.weapon_changed.connect(_on_weapon_changed)
+            inventory.inventory_changed.connect(_on_inventory_changed)
         if combatant != null:
             combatant.health_changed.connect(_on_health_changed)
             combatant.shield_changed.connect(_on_shield_changed)
@@ -89,6 +97,7 @@ func _refresh() -> void:
         health_label.text = "HP %d  |  SHIELD %d" % [int(combatant.get("current_health")), int(combatant.get("current_shield"))]
     if weapon != null:
         ammo_label.text = "AMMO %d / %d" % [int(weapon.get("ammo_in_magazine")), int(weapon.get("reserve_ammo"))]
+    _refresh_weapon_label()
 
 func _on_alive_count_changed(alive_count: int) -> void:
     status_label.text = "LAST SURVIVOR  •  %d ALIVE" % alive_count
@@ -102,6 +111,26 @@ func _on_shield_changed(current: float, maximum: float) -> void:
 
 func _on_ammo_changed(_ammo: int) -> void:
     _refresh()
+
+func _on_weapon_changed(_weapon_id: String, _weapon_name: String) -> void:
+    _refresh_weapon_label()
+    _refresh()
+
+func _on_inventory_changed(_weapon_ids: Array) -> void:
+    _refresh_weapon_label()
+
+func _refresh_weapon_label() -> void:
+    if inventory == null:
+        return
+    var active_name := str(inventory.get_active_weapon_name())
+    var ids: Array = inventory.get("owned_weapons")
+    var second_name := "EMPTY"
+    if ids.size() > 1:
+        var definitions: Dictionary = inventory.get("WEAPON_DEFINITIONS")
+        var second_id := str(ids[1] if str(ids[0]) == str(inventory.get_active_weapon_id()) else ids[0])
+        var definition: Dictionary = definitions.get(second_id, {})
+        second_name = str(definition.get("name", second_id.to_upper()))
+    weapon_label.text = "%s  |  ALT: %s" % [active_name, second_name]
 
 func _on_player_eliminated(_id: String, _attacker_id: String) -> void:
     result_label.text = "ELIMINATED"
