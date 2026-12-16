@@ -9,7 +9,7 @@ func _run() -> void:
     root.add_child(visual)
     await process_frame
 
-    for required_node in ["Body", "Head", "HairCap", "HairFringe", "Eye_Left", "Eye_Right", "Mouth", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
+    for required_node in ["Body", "Head", "HairCap", "HairFringe", "Eye_White_Left", "Eye_Iris_Left", "Eye_Pupil_Right", "Eye_Glint_Right", "Nose", "Mouth", "Chest_Emblem", "Shoulder_Guard_L", "LeftArm", "RightArm", "LeftLeg", "RightLeg"]:
         if not _check(visual.get_node_or_null(required_node) != null, "Anime character missing visual component: " + required_node):
             return
 
