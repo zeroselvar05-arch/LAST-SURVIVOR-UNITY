@@ -131,10 +131,37 @@ func _move_toward_position(destination: Vector3, delta: float, speed_ratio: floa
     if direction.length_squared() < 0.04:
         return
     direction = direction.normalized()
+    direction = _avoid_obstacle_direction(direction)
     var speed := move_speed * speed_ratio
     velocity.x = move_toward(velocity.x, direction.x * speed, move_speed * 4.0 * delta)
     velocity.z = move_toward(velocity.z, direction.z * speed, move_speed * 4.0 * delta)
     rotation.y = lerp_angle(rotation.y, atan2(-direction.x, -direction.z), minf(1.0, 7.0 * delta))
+
+func _avoid_obstacle_direction(direction: Vector3) -> Vector3:
+    var origin := global_position + Vector3.UP * 0.85
+    var forward_end := origin + direction * 3.4
+    if not _ray_is_blocked(origin, forward_end):
+        return direction
+    var side := Vector3(-direction.z, 0.0, direction.x).normalized()
+    var left_origin := origin + side * 0.85
+    var right_origin := origin - side * 0.85
+    var left_blocked := _ray_is_blocked(left_origin, left_origin + direction * 3.4)
+    var right_blocked := _ray_is_blocked(right_origin, right_origin + direction * 3.4)
+    var chosen_side := side
+    if left_blocked and not right_blocked:
+        chosen_side = -side
+    elif right_blocked and not left_blocked:
+        chosen_side = side
+    else:
+        chosen_side = side * _strafe_direction
+    return (direction + chosen_side * 1.15).normalized()
+
+func _ray_is_blocked(origin: Vector3, destination: Vector3) -> bool:
+    var query := PhysicsRayQueryParameters3D.create(origin, destination)
+    query.exclude = [get_rid()]
+    query.collide_with_areas = false
+    query.collide_with_bodies = true
+    return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 func _find_cover_position(threat: Node3D) -> Vector3:
     var best_position := global_position
