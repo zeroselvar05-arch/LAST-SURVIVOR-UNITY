@@ -1,6 +1,7 @@
 extends Node3D
 
 const DISCOVERY_SCRIPT = preload("res://scripts/discovery_marker.gd")
+const NPC_SCRIPT = preload("res://scripts/npc_interaction.gd")
 
 const FOREST_DARK := Color(0.10, 0.22, 0.17)
 const FOREST_LIGHT := Color(0.20, 0.39, 0.27)
@@ -16,6 +17,7 @@ func _ready() -> void:
     _create_river()
     _create_trees()
     _load_landmarks()
+    _create_tavi()
 
 func _create_environment() -> void:
     var environment := Environment.new()
@@ -159,8 +161,12 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
     marker.set("marker_id", marker_id)
     marker.set("display_name", marker_name)
     marker.set("discovery_text", discovery_text)
+    if marker_id == "riverglass_crossing":
+        marker.set("inspect_step_id", "inspect_marker")
+        marker.set("activate_step_id", "activate_waymark")
     marker.position = Vector3(0, 1.4, 0)
     marker.add_to_group("discoveries")
+    marker.add_to_group("interactables")
     var marker_shape := CollisionShape3D.new()
     var sphere := SphereShape3D.new()
     sphere.radius = 5.0
@@ -207,3 +213,30 @@ func _add_mesh(parent: Node3D, mesh: Mesh, material: Material, local_position: V
     instance.rotation = local_rotation
     parent.add_child(instance)
     return instance
+
+func _create_tavi() -> void:
+    var tavi := Node3D.new()
+    tavi.name = "Tavi"
+    tavi.position = Vector3(4.0, 0.0, 5.0)
+    add_child(tavi)
+
+    _add_mesh(tavi, _cylinder_mesh(0.48, 1.5), _material(Color(0.24, 0.48, 0.48)), Vector3(0, 0.85, 0))
+    _add_mesh(tavi, _sphere_mesh(0.42), _material(Color(0.82, 0.67, 0.52)), Vector3(0, 1.9, 0))
+    _add_mesh(tavi, _sphere_mesh(0.48), _material(Color(0.22, 0.28, 0.24)), Vector3(0, 2.25, 0))
+
+    var interaction := Area3D.new()
+    interaction.name = "TaviInteraction"
+    interaction.set_script(NPC_SCRIPT)
+    interaction.set("npc_id", "tavi")
+    interaction.set("display_name", "Tavi")
+    interaction.set("quest_step_id", "meet_tavi")
+    interaction.set("dialogue", "Tavi: The old waymark is still listening. Inspect the stone beside the river, then activate it to record your first discovery.")
+    interaction.position = Vector3(0, 1.2, 0)
+    interaction.add_to_group("interactables")
+
+    var interaction_shape := CollisionShape3D.new()
+    var interaction_sphere := SphereShape3D.new()
+    interaction_sphere.radius = 4.5
+    interaction_shape.shape = interaction_sphere
+    interaction.add_child(interaction_shape)
+    tavi.add_child(interaction)
