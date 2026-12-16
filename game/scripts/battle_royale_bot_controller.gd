@@ -221,7 +221,7 @@ func _engage_target(delta: float) -> void:
         if _attack_cooldown <= 0.0 and visible:
             if weapon != null and weapon.has_method("try_fire"):
                 var origin := global_position + Vector3.UP * 0.82
-                var aim_point := target.global_position + Vector3.UP * 0.82
+                var aim_point := target.global_position + Vector3.UP * 0.3
                 var fired: bool
                 if weapon.has_method("try_fire_with_damage"):
                     fired = weapon.try_fire_with_damage(origin, aim_point - origin, get_world_3d(), combatant_id, effective_damage)
