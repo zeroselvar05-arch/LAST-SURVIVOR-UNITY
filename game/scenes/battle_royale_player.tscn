@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_royale_player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/battle_royale_combatant.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/battle_royale_hitscan_weapon.gd" id="3_weapon"]
 [ext_resource type="Script" path="res://scripts/battle_royale_weapon_inventory.gd" id="4_inventory"]
+[ext_resource type="Script" path="res://scripts/anime_character_visual.gd" id="5_anime_visual"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.42
@@ -19,7 +20,11 @@ groups = ["player"]
 script = ExtResource("1_player")
 
 [node name="Visual" type="MeshInstance3D" parent="."]
+visible = false
 mesh = SubResource("PlayerMesh")
+
+[node name="AnimeVisual" type="Node3D" parent="."]
+script = ExtResource("5_anime_visual")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("PlayerShape")
