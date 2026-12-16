@@ -120,6 +120,8 @@ func _add_box(node_name: String, position: Vector3, dimensions: Vector3, color: 
     var body := StaticBody3D.new()
     body.name = node_name
     body.position = position
+    if node_name.begins_with("Cover_"):
+        body.add_to_group("battle_cover")
     var mesh_instance := MeshInstance3D.new()
     var mesh := BoxMesh.new()
     mesh.size = dimensions
