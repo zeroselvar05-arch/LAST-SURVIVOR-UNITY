@@ -36,6 +36,9 @@ func _ready() -> void:
         if weapon != null:
             weapon.shot_fired.connect(_on_ammo_changed)
             weapon.weapon_reloaded.connect(_on_ammo_changed)
+    var touch_controls := preload("res://scripts/touch_controls.gd").new()
+    touch_controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(touch_controls)
     _refresh()
 
 func _process(_delta: float) -> void:
