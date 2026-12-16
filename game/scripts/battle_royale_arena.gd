@@ -59,8 +59,8 @@ func _create_safe_zone_visual(initial_radius: float) -> void:
     var ring := TorusMesh.new()
     ring.inner_radius = initial_radius - 0.55
     ring.outer_radius = initial_radius
-    ring.ring_segments = 96
-    ring.tubular_segments = 8
+    ring.rings = 96
+    ring.ring_segments = 8
     safe_zone_visual.mesh = ring
     safe_zone_visual.position.y = 0.18
     var material := StandardMaterial3D.new()
