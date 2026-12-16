@@ -59,6 +59,9 @@ func _build_model() -> void:
         spike.rotation.z = deg_to_rad(float(index - 1) * 17.0)
     for side in [-1.0, 1.0]:
         _add_sphere("Eye_%s" % str(side), Vector3(side * 0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
+    _add_box("Mouth", Vector3(0.0, 1.82, -0.292), Vector3(0.085, 0.018, 0.025), Color(0.42, 0.16, 0.18))
+    _add_sphere("HairSide_L", Vector3(-0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
+    _add_sphere("HairSide_R", Vector3(0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
     _add_capsule("AccentCollar", Vector3(0.0, 1.48, -0.015), Vector3(0.58, 0.13, 0.36), _accent_color)
     _add_box("AccentBelt", Vector3(0.0, 0.73, 0.0), Vector3(0.57, 0.1, 0.38), _accent_color)
     _left_arm = _build_limb("LeftArm", Vector3(-0.39, 1.22, 0.0), Vector3(0.16, 0.56, 0.17), _outfit_color)
@@ -106,7 +109,11 @@ func _add_sphere(node_name: String, at: Vector3, dimensions: Vector3, color: Col
 func _add_cone(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
     var instance := MeshInstance3D.new()
     instance.name = node_name
-    instance.mesh = ConeMesh.new()
+    var mesh := ConeMesh.new()
+    mesh.top_radius = 0.015
+    mesh.bottom_radius = 0.5
+    mesh.height = 1.0
+    instance.mesh = mesh
     instance.position = at
     instance.scale = dimensions
     instance.material_override = _material(color)
