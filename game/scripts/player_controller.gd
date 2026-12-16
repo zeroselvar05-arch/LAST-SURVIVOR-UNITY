@@ -9,12 +9,18 @@ class_name LastSurvivorPlayerController
 @export var max_pitch_degrees: float = 25.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
-@onready var body_mesh: MeshInstance3D = $BodyMesh
+@onready var body_mesh: MeshInstance3D = _resolve_body_mesh()
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 
 func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _resolve_body_mesh() -> MeshInstance3D:
+    var mesh := get_node_or_null("BodyMesh") as MeshInstance3D
+    if mesh == null:
+        mesh = get_node_or_null("Visual") as MeshInstance3D
+    return mesh
 
 func _physics_process(delta: float) -> void:
     if not is_on_floor():
@@ -79,7 +85,8 @@ func apply_character_profile(profile: Dictionary) -> void:
     var material := StandardMaterial3D.new()
     material.albedo_color = accent
     material.roughness = 0.72
-    body_mesh.material_override = material
+    if is_instance_valid(body_mesh):
+        body_mesh.material_override = material
 
 func perform_breeze_step() -> bool:
     var forward := -camera_pivot.global_transform.basis.z
