@@ -13,6 +13,7 @@ var cycle_touch_index: int = -1
 var weapon_touch_index: int = -1
 var fire_touch_index: int = -1
 var reload_touch_index: int = -1
+var sprint_touch_index: int = -1
 var move_origin := Vector2.ZERO
 var move_vector := Vector2.ZERO
 var player: Node = null
@@ -40,7 +41,11 @@ func _begin_touch(event: InputEventScreenTouch) -> void:
     var weapon_center := Vector2(size.x - 112.0, 224.0)
     var fire_center := Vector2(size.x - 220.0, size.y - 112.0)
     var reload_center := Vector2(size.x - 220.0, size.y - 232.0)
-    if point.distance_to(fire_center) <= button_radius * 1.4 and fire_touch_index == -1:
+    var sprint_center := Vector2(size.x * 0.43, size.y - 112.0)
+    if point.distance_to(sprint_center) <= button_radius * 1.4 and sprint_touch_index == -1:
+        sprint_touch_index = event.index
+        Input.action_press("sprint")
+    elif point.distance_to(fire_center) <= button_radius * 1.4 and fire_touch_index == -1:
         fire_touch_index = event.index
         Input.action_press("fire")
     elif point.distance_to(reload_center) <= button_radius * 1.4 and reload_touch_index == -1:
@@ -111,6 +116,9 @@ func _end_touch(index: int) -> void:
     if index == reload_touch_index:
         reload_touch_index = -1
         Input.action_release("reload")
+    if index == sprint_touch_index:
+        sprint_touch_index = -1
+        Input.action_release("sprint")
     queue_redraw()
 
 func _apply_move_actions() -> void:
@@ -143,6 +151,10 @@ func _draw() -> void:
     var weapon_center := Vector2(size.x - 112.0, 224.0)
     var fire_center := Vector2(size.x - 220.0, size.y - 112.0)
     var reload_center := Vector2(size.x - 220.0, size.y - 232.0)
+    var sprint_center := Vector2(size.x * 0.43, size.y - 112.0)
+    draw_circle(sprint_center, button_radius * 0.82, Color(0.10, 0.25, 0.20, 0.42))
+    draw_arc(sprint_center, button_radius * 0.82, 0.0, TAU, 48, Color(0.48, 0.92, 0.67, 0.78), 3.0)
+    draw_string(ThemeDB.fallback_font, sprint_center + Vector2(-29.0, 6.0), "SPRINT", HORIZONTAL_ALIGNMENT_CENTER, -1, 13, Color.WHITE)
     draw_circle(fire_center, button_radius, Color(0.45, 0.12, 0.12, 0.42))
     draw_arc(fire_center, button_radius, 0.0, TAU, 48, Color(1.0, 0.58, 0.48, 0.78), 3.0)
     draw_string(ThemeDB.fallback_font, fire_center + Vector2(-23.0, 6.0), "FIRE", HORIZONTAL_ALIGNMENT_CENTER, -1, 15, Color.WHITE)

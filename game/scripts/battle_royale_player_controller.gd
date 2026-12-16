@@ -17,8 +17,6 @@ func _process(_delta: float) -> void:
         fire_weapon()
     elif trigger_mode != "automatic" and Input.is_action_just_pressed("fire"):
         fire_weapon()
-    if Input.is_action_just_pressed("reload"):
-        weapon.begin_reload()
 
 func _unhandled_input(event: InputEvent) -> void:
     super._unhandled_input(event)
@@ -41,4 +39,5 @@ func fire_weapon() -> bool:
 
 func _on_eliminated(_id: String, _attacker_id: String) -> void:
     set_physics_process(false)
+    set_process(false)
     set_process_unhandled_input(false)

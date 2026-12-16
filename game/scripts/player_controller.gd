@@ -2,7 +2,9 @@ extends CharacterBody3D
 class_name LastSurvivorPlayerController
 
 @export var move_speed: float = 5.2
+@export var sprint_speed: float = 7.4
 @export var acceleration: float = 18.0
+@export var sprint_acceleration: float = 24.0
 @export var jump_velocity: float = 6.5
 @export var mouse_sensitivity: float = 0.003
 @export var min_pitch_degrees: float = -55.0
@@ -45,9 +47,12 @@ func _physics_process(delta: float) -> void:
     right = right.normalized()
 
     var direction := (right * input_vector.x + forward * -input_vector.y).normalized()
-    var target_velocity := direction * move_speed
-    velocity.x = move_toward(velocity.x, target_velocity.x, acceleration * delta)
-    velocity.z = move_toward(velocity.z, target_velocity.z, acceleration * delta)
+    var sprinting := Input.is_action_pressed("sprint") and input_vector.length_squared() > 0.01
+    var current_speed := sprint_speed if sprinting else move_speed
+    var current_acceleration := sprint_acceleration if sprinting else acceleration
+    var target_velocity := direction * current_speed
+    velocity.x = move_toward(velocity.x, target_velocity.x, current_acceleration * delta)
+    velocity.z = move_toward(velocity.z, target_velocity.z, current_acceleration * delta)
 
     if direction.length_squared() > 0.001:
         var target_yaw := atan2(-direction.x, -direction.z)
