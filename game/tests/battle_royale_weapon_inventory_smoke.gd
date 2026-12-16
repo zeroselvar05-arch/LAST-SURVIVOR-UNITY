@@ -30,9 +30,17 @@ func _run_tests() -> void:
         return
     weapon.set("ammo_in_magazine", 17)
     weapon.set("reserve_ammo", 93)
+    weapon.set("reload_duration", 0.5)
+    if not _check(weapon.begin_reload(), "Active SMG should begin reloading before switch test"):
+        return
     if not _check(inventory.switch_weapon(), "Weapon switching should succeed"):
         return
     if not _check(inventory.get_active_weapon_id() == "assault_rifle", "Switching should return to the rifle"):
+        return
+    if not _check(not bool(weapon.get("_is_reloading")), "Switching weapons must cancel the outgoing weapon reload"):
+        return
+    await create_timer(0.6).timeout
+    if not _check(int(weapon.get("ammo_in_magazine")) == 24, "An outgoing reload timer must not mutate the newly equipped rifle"):
         return
     if not _check(int(weapon.get("ammo_in_magazine")) == 24, "Rifle magazine state should be preserved"):
         return
