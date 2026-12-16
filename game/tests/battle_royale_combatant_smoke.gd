@@ -33,10 +33,16 @@ func _run_tests() -> void:
         return
     if not _check(is_equal_approx(combatant.apply_damage(10.0, "player"), 0.0), "Eliminated combatants must not take further damage"):
         return
+    if not _check(is_equal_approx(combatant.apply_damage(-500.0, "player"), 0.0), "Negative damage must be ignored"):
+        return
+    if not _check(is_equal_approx(combatant.restore_health(-50.0), 0.0), "Negative healing must be ignored"):
+        return
+    if not _check(is_equal_approx(combatant.restore_shield(-50.0), 0.0), "Negative shield restoration must be ignored"):
+        return
     combatant.reset_combatant()
     if not _check(not combatant.is_eliminated and is_equal_approx(combatant.current_health, 100.0) and is_equal_approx(combatant.current_shield, 40.0), "Reset should restore health and shield"):
         return
-    print("PASS: Battle Royale combatant health, shield, healing, elimination, and reset tests")
+    print("PASS: combatant damage clamping, shield overflow, healing bounds, elimination, invalid values and reset")
     quit(0)
 
 func _check(condition: bool, message: String) -> bool:
