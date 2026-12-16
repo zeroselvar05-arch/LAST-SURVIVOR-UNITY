@@ -129,3 +129,11 @@ The weapon profiles now apply distinct handling: the Vanguard AR and Phantom SMG
 
 - Added an emissive boundary ring that follows the live safe-zone radius as the circle contracts.
 - Added a dedicated integration smoke test that advances the safe-zone simulation and verifies the visible ring shrinks with it.
+
+
+### AI combat weapon integration
+
+- Tactical bots now use the same hitscan weapon component as the player instead of applying abstract direct-damage calls.
+- Bot fire consumes magazine ammunition, respects weapon cooldowns and spread, and reloads when the magazine is empty and reserve ammunition remains.
+- AI damage is scaled through the weapon profile for balance while retaining real raycast collision and hit confirmation.
+- Added a dedicated headless combat smoke test that verifies a bot expends ammunition and damages a target through the weapon system.
