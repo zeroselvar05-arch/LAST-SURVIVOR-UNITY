@@ -46,6 +46,24 @@ func _run_tests() -> void:
         return
     if not _check(inventory.add_ammo(100) > 0, "Ammo pickups should work through inventory"):
         return
+    var shotgun_actor := CharacterBody3D.new()
+    shotgun_actor.name = "ShotgunProfileTest"
+    root.add_child(shotgun_actor)
+    var shotgun_weapon: Node = weapon_script.new()
+    shotgun_weapon.name = "Weapon"
+    shotgun_actor.add_child(shotgun_weapon)
+    var shotgun_inventory: Node = inventory_script.new()
+    shotgun_inventory.name = "Inventory"
+    shotgun_actor.add_child(shotgun_inventory)
+    await process_frame
+    if not _check(shotgun_inventory.pickup_weapon("shotgun"), "Shotgun profile should be equipable"):
+        return
+    if not _check(int(shotgun_weapon.get("pellet_count")) == 8, "Shotgun should fire eight pellets per shell"):
+        return
+    if not _check(str(shotgun_weapon.get("trigger_mode")) == "pump_action", "Shotgun should use pump-action trigger behavior"):
+        return
+    if not _check(float(shotgun_weapon.get("spread_degrees")) > 5.0, "Shotgun should have a wide pellet spread"):
+        return
     var pickup: Node = loot_script.new()
     pickup.set("loot_type", 3)
     pickup.set("display_name", "shotgun")
