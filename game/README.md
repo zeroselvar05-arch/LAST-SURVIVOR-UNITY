@@ -85,7 +85,7 @@ These are functional greybox systems. Pickup presentation, balancing, loot rarit
 - Desktop weapon switching is bound to F. Existing touch fire/reload/movement/look controls remain in place; a dedicated touch weapon-switch affordance is a remaining UX task.
 - CI includes a weapon-inventory smoke test for profile application, switching, ammo persistence, capacity limits, duplicate rejection, and ammo pickups.
 
-The weapon profiles currently share the hitscan implementation. Distinct projectile simulation, recoil/spread tuning, animations, audio, weapon-specific VFX, and final art are later production tasks.
+The weapon profiles now apply distinct handling: the Vanguard AR and Phantom SMG are automatic with different spread/recoil behavior; the Eclipse DMR is semi-automatic with a tight precision cone; the Breach Shotgun is pump-action and fires eight individually spread pellets whose combined damage is capped by its profile. Recoil accumulates into shot dispersion and recovers over time. The core implementation remains hitscan; projectile weapons, camera recoil animation, weapon-specific audio/VFX, reload animations, and final art remain later production tasks.
 
 ### Tactical Battle Royale bot AI
 
@@ -105,3 +105,12 @@ The weapon profiles currently share the hitscan implementation. Distinct project
 - Added atmospheric distance fog and a dedicated smoke test for landmark presence, water features, foliage, waymarks, and AI cover.
 - The environment is assembled from native low-cost Godot primitives and cached materials so it remains self-contained while final art assets are being produced.
 - This is a substantial environment greybox, not final art: detailed character models, foliage atlases, terrain textures, ambient effects, and device performance profiling remain active production milestones.
+
+
+### Distinct weapon handling pass
+
+- Added per-profile spread, recoil accumulation/recovery, pellet count, and trigger mode.
+- AR and SMG support automatic fire with different handling; DMR requires individual trigger presses; shotgun uses pump-action cadence and eight-pellet spread.
+- Shotgun shell damage is divided across pellets, so the total damage at a perfect close-range hit remains bounded by its profile.
+- Player input now respects automatic versus semi-auto/pump-action trigger behavior.
+- CI verifies the shotgun pellet count, spread, and pump-action configuration alongside existing inventory and ammo tests.
