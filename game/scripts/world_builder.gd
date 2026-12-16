@@ -238,7 +238,7 @@ func _create_shrine_symbol_puzzle(parent: Node3D, marker_id: String, marker_name
     puzzle.set("marker_id", marker_id)
     puzzle.set("display_name", marker_name)
     puzzle.set("discovery_text", discovery_text)
-    puzzle.set("target_sequence", [2, 0, 1])
+    puzzle.set("target_sequence", [0, 2, 1])
     puzzle.set_meta("beacon_mesh", beacon_instance)
     puzzle.position = Vector3(0, 1.4, 0)
     puzzle.add_to_group("discoveries")
