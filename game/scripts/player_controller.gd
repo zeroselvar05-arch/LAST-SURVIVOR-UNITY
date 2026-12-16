@@ -15,6 +15,8 @@ var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravi
 
 func _ready() -> void:
     Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+    if CharacterAbilityManager != null:
+        apply_character_profile(CharacterAbilityManager.get_current_profile())
 
 func _resolve_body_mesh() -> MeshInstance3D:
     var mesh := get_node_or_null("BodyMesh") as MeshInstance3D
