@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "content_status": "proposed",
+  "project": "LAST SURVIVOR",
+  "experience_slice": "verdant_reach_exploration",
+  "design_scope": "offline-first, non-combat exploration and environmental discovery",
+  "world_story": {
+    "direction": "the_shattered_atlas",
+    "summary": "The Atlas once connected distant regions through ancient paths. When its links faded, the regions became isolated. The player explores Verdant Reach, restores its wayfinding network, and discovers why the Atlas was broken.",
+    "canon_status": "proposal"
+  },
+  "region": {
+    "id": "verdant_reach",
+    "name": "Verdant Reach",
+    "summary": "A layered forest region of river crossings, overgrown ruins, misty lowlands, and a colossal ancient root.",
+    "navigation_bands": [
+      {"id": "outer_wilds", "name": "Outer Wilds", "purpose": "Arrival, orientation, and first route choice."},
+      {"id": "middle_ruins", "name": "Middle Ruins", "purpose": "Optional discoveries, sheltered routes, and Atlas clues."},
+      {"id": "central_landmark", "name": "Central Landmark Zone", "purpose": "The Great Root and the region's main restoration objective."}
+    ],
+    "landmarks": [
+      {
+        "id": "riverglass_crossing",
+        "name": "Riverglass Crossing",
+        "band": "outer_wilds",
+        "kind": "route_landmark",
+        "description": "A clear turquoise river with two safe crossing routes and old stone markers.",
+        "discovery": "The first surviving Atlas marker responds to a nearby echo."
+      },
+      {
+        "id": "canopy_observatory",
+        "name": "Canopy Observatory",
+        "band": "middle_ruins",
+        "kind": "viewpoint",
+        "description": "A high observatory above the canopy, built to align distant route beacons.",
+        "discovery": "Its lens reveals the old path network through the forest."
+      },
+      {
+        "id": "forgotten_shrine",
+        "name": "The Forgotten Shrine",
+        "band": "middle_ruins",
+        "kind": "story_site",
+        "description": "A quiet stone shrine with repeated geometric symbols and a sealed Atlas record.",
+        "discovery": "The shrine preserves a fragment of the Atlas origin story."
+      },
+      {
+        "id": "mistfall_basin",
+        "name": "Mistfall Basin",
+        "band": "middle_ruins",
+        "kind": "environmental_route",
+        "description": "A low basin with gentle mist, shallow pools, and visible route lights.",
+        "discovery": "A forgotten side path reconnects the basin to the central ruins."
+      },
+      {
+        "id": "great_root",
+        "name": "The Great Root",
+        "band": "central_landmark",
+        "kind": "main_objective",
+        "description": "A vast ancient root arch that once carried the Atlas signal between regions.",
+        "discovery": "Restoring its signal opens the first complete Atlas route."
+      }
+    ],
+    "routes": [
+      {"from": "riverglass_crossing", "to": "canopy_observatory", "route_type": "main"},
+      {"from": "riverglass_crossing", "to": "forgotten_shrine", "route_type": "alternate"},
+      {"from": "canopy_observatory", "to": "great_root", "route_type": "main"},
+      {"from": "forgotten_shrine", "to": "mistfall_basin", "route_type": "alternate"},
+      {"from": "mistfall_basin", "to": "great_root", "route_type": "main"}
+    ]
+  },
+  "characters": [
+    {
+      "id": "aerin",
+      "name": "Aerin",
+      "role": "Wind Pathfinder",
+      "personality": "Curious, quick-thinking, and observant.",
+      "visual_motif": "Flowing ribbons, feather-like shapes, and pale sky accents.",
+      "utility_ability": {
+        "id": "breeze_step",
+        "name": "Breeze Step",
+        "purpose": "A short controlled air-current boost for reaching broad traversal gaps and catching gentle updrafts.",
+        "feedback": "A compact spiral of pale wind lines around the feet."
+      }
+    },
+    {
+      "id": "rowan",
+      "name": "Rowan",
+      "role": "Grove Warden",
+      "personality": "Patient, dependable, and protective.",
+      "visual_motif": "Leaf forms, layered natural fabrics, and warm green accents.",
+      "utility_ability": {
+        "id": "root_bridge",
+        "name": "Root Bridge",
+        "purpose": "Encourages nearby ancient roots to form a temporary walking path across a marked gap.",
+        "feedback": "Soft green lines travel along the ground before roots rise into place."
+      }
+    },
+    {
+      "id": "sora",
+      "name": "Sora",
+      "role": "Echo Seeker",
+      "personality": "Quiet, analytical, and perceptive.",
+      "visual_motif": "Concentric patterns, small crystal details, and cool violet accents.",
+      "utility_ability": {
+        "id": "echo_reveal",
+        "name": "Echo Reveal",
+        "purpose": "Highlights nearby hidden Atlas symbols and points of interest for a brief moment.",
+        "feedback": "A soft expanding ring reveals symbols without obscuring the environment."
+      }
+    },
+    {
+      "id": "nami",
+      "name": "Nami",
+      "role": "Tide Weaver",
+      "personality": "Calm, adaptable, and inventive.",
+      "visual_motif": "Wave curves, flowing hems, and turquoise accents.",
+      "utility_ability": {
+        "id": "tide_steps",
+        "name": "Tide Steps",
+        "purpose": "Raises a short sequence of stable water platforms at designated shallow-water puzzle points.",
+        "feedback": "Small turquoise ripples mark each platform before it becomes solid."
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "tavi",
+      "name": "Tavi",
+      "location": "riverglass_crossing",
+      "role": "Wayfinder apprentice",
+      "story_function": "Introduces the first route marker and teaches the player to read environmental navigation cues."
+    },
+    {
+      "id": "keeper_elin",
+      "name": "Keeper Elin",
+      "location": "forgotten_shrine",
+      "role": "Atlas archivist",
+      "story_function": "Explains the shrine symbols and provides context for the Shattered Atlas."
+    }
+  ],
+  "quests": [
+    {
+      "id": "first_waymark",
+      "name": "The First Waymark",
+      "type": "tutorial_exploration",
+      "summary": "Learn to read the river markers and activate the first Atlas signal.",
+      "prerequisites": [],
+      "steps": [
+        {"id": "meet_tavi", "objective": "Speak with Tavi at Riverglass Crossing."},
+        {"id": "inspect_marker", "objective": "Inspect the old stone marker beside the river."},
+        {"id": "activate_waymark", "objective": "Activate the marker and record the discovery in the Atlas."}
+      ],
+      "completion_rewards": ["atlas_entry_riverglass", "cosmetic_leaf_pin"]
+    },
+    {
+      "id": "eyes_above_canopy",
+      "name": "Eyes Above the Canopy",
+      "type": "navigation_puzzle",
+      "summary": "Reach the observatory and align its route lens.",
+      "prerequisites": ["first_waymark"],
+      "steps": [
+        {"id": "reach_observatory", "objective": "Find a route to the Canopy Observatory."},
+        {"id": "align_lens", "objective": "Rotate the observatory lens until the distant beacons align."},
+        {"id": "record_route", "objective": "Record the revealed route in the Atlas."}
+      ],
+      "completion_rewards": ["atlas_entry_observatory", "character_note_aerin"]
+    },
+    {
+      "id": "symbols_in_stone",
+      "name": "Symbols in Stone",
+      "type": "optional_story_discovery",
+      "summary": "Decode the repeated symbols inside the Forgotten Shrine.",
+      "prerequisites": ["first_waymark"],
+      "steps": [
+        {"id": "find_shrine", "objective": "Locate the Forgotten Shrine using the repeated stone motifs."},
+        {"id": "speak_keeper", "objective": "Speak with Keeper Elin."},
+        {"id": "decode_symbols", "objective": "Match the shrine symbols to the Atlas record."}
+      ],
+      "completion_rewards": ["atlas_fragment_origin", "cosmetic_shrine_pattern"]
+    },
+    {
+      "id": "through_the_mist",
+      "name": "Through the Mist",
+      "type": "environmental_navigation",
+      "summary": "Find the safe route through Mistfall Basin and reconnect it to the ruins.",
+      "prerequisites": ["first_waymark"],
+      "steps": [
+        {"id": "enter_basin", "objective": "Reach Mistfall Basin from the middle ruins."},
+        {"id": "follow_lights", "objective": "Follow the visible route lights to the old side path."},
+        {"id": "restore_beacon", "objective": "Restore the basin beacon and reveal the return route."}
+      ],
+      "completion_rewards": ["atlas_entry_mistfall", "character_note_nami"]
+    },
+    {
+      "id": "the_great_roots_signal",
+      "name": "The Great Root's Signal",
+      "type": "region_completion",
+      "summary": "Bring the restored waymarks together and awaken the Great Root's Atlas signal.",
+      "prerequisites": ["eyes_above_canopy", "symbols_in_stone", "through_the_mist"],
+      "steps": [
+        {"id": "reach_great_root", "objective": "Reach the Great Root using any restored route."},
+        {"id": "place_fragments", "objective": "Place the recovered Atlas fragments in their matching spaces."},
+        {"id": "complete_signal", "objective": "Confirm the restored signal and record Verdant Reach as complete."}
+      ],
+      "completion_rewards": ["atlas_entry_great_root", "verdant_reach_complete", "cosmetic_root_circlet"]
+    }
+  ],
+  "rewards": [
+    {"id": "atlas_entry_riverglass", "kind": "atlas_entry", "name": "Riverglass Crossing"},
+    {"id": "atlas_entry_observatory", "kind": "atlas_entry", "name": "Canopy Observatory"},
+    {"id": "atlas_fragment_origin", "kind": "story_fragment", "name": "The First Atlas Record"},
+    {"id": "atlas_entry_mistfall", "kind": "atlas_entry", "name": "Mistfall Basin"},
+    {"id": "atlas_entry_great_root", "kind": "atlas_entry", "name": "The Great Root"},
+    {"id": "verdant_reach_complete", "kind": "region_completion", "name": "Verdant Reach Restored"},
+    {"id": "cosmetic_leaf_pin", "kind": "cosmetic", "name": "Leaf Wayfinder Pin"},
+    {"id": "cosmetic_shrine_pattern", "kind": "cosmetic", "name": "Shrine Pattern"},
+    {"id": "cosmetic_root_circlet", "kind": "cosmetic", "name": "Root Circlet"},
+    {"id": "character_note_aerin", "kind": "character_note", "name": "Aerin's Field Note"},
+    {"id": "character_note_nami", "kind": "character_note", "name": "Nami's Field Note"}
+  ]
+}
