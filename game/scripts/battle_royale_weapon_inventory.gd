@@ -5,10 +5,10 @@ signal weapon_changed(weapon_id: String, weapon_name: String)
 signal inventory_changed(weapon_ids: Array)
 
 const WEAPON_DEFINITIONS := {
-    "assault_rifle": {"name": "VANGUARD AR", "damage": 24.0, "range": 120.0, "magazine": 24, "reserve": 120, "fire_interval": 0.16, "reload": 1.45},
-    "smg": {"name": "PHANTOM SMG", "damage": 15.0, "range": 72.0, "magazine": 36, "reserve": 180, "fire_interval": 0.085, "reload": 1.7},
-    "marksman": {"name": "ECLIPSE DMR", "damage": 42.0, "range": 190.0, "magazine": 12, "reserve": 60, "fire_interval": 0.48, "reload": 1.9},
-    "shotgun": {"name": "BREACH SHOTGUN", "damage": 68.0, "range": 28.0, "magazine": 6, "reserve": 36, "fire_interval": 0.72, "reload": 2.1}
+    "assault_rifle": {"name": "VANGUARD AR", "damage": 24.0, "range": 120.0, "magazine": 24, "reserve": 120, "fire_interval": 0.16, "reload": 1.45, "spread": 0.75, "recoil": 0.32, "pellets": 1, "trigger": "automatic"},
+    "smg": {"name": "PHANTOM SMG", "damage": 15.0, "range": 72.0, "magazine": 36, "reserve": 180, "fire_interval": 0.085, "reload": 1.7, "spread": 1.55, "recoil": 0.18, "pellets": 1, "trigger": "automatic"},
+    "marksman": {"name": "ECLIPSE DMR", "damage": 42.0, "range": 190.0, "magazine": 12, "reserve": 60, "fire_interval": 0.48, "reload": 1.9, "spread": 0.18, "recoil": 0.85, "pellets": 1, "trigger": "semi_auto"},
+    "shotgun": {"name": "BREACH SHOTGUN", "damage": 68.0, "range": 28.0, "magazine": 6, "reserve": 36, "fire_interval": 0.72, "reload": 2.1, "spread": 5.4, "recoil": 1.15, "pellets": 8, "trigger": "pump_action"}
 }
 
 @export var weapon_path: NodePath = NodePath("../Weapon")
@@ -87,6 +87,10 @@ func _equip_active() -> void:
     weapon_node.set("maximum_reserve_ammo", definition["reserve"])
     weapon_node.set("fire_interval", definition["fire_interval"])
     weapon_node.set("reload_duration", definition["reload"])
+    weapon_node.set("spread_degrees", definition["spread"])
+    weapon_node.set("recoil_degrees", definition["recoil"])
+    weapon_node.set("pellet_count", definition["pellets"])
+    weapon_node.set("trigger_mode", definition["trigger"])
     var saved: Dictionary = _ammo_state.get(weapon_id, {})
     weapon_node.set("ammo_in_magazine", int(saved.get("magazine", definition["magazine"])))
     weapon_node.set("reserve_ammo", int(saved.get("reserve", definition["reserve"])))
