@@ -6,6 +6,7 @@ var prompt_label: Label
 var message_label: Label
 var message_time_left: float = 0.0
 var touch_controls: Control
+var pause_panel: PanelContainer
 
 func _ready() -> void:
     process_mode = Node.PROCESS_MODE_ALWAYS
@@ -53,7 +54,7 @@ func _ready() -> void:
     pause_button.pressed.connect(_toggle_pause)
     overlay.add_child(pause_button)
 
-    var pause_panel := PanelContainer.new()
+    pause_panel = PanelContainer.new()
     pause_panel.name = "PausePanel"
     pause_panel.set_anchors_preset(Control.PRESET_CENTER)
     pause_panel.offset_left = -220.0
@@ -155,15 +156,17 @@ func _toggle_pause() -> void:
         _resume_game()
         return
     get_tree().paused = true
-    var panel := get_node_or_null("PausePanel")
-    if panel != null:
-        panel.visible = true
+    if pause_panel != null:
+        pause_panel.visible = true
+    if touch_controls != null:
+        touch_controls.visible = false
 
 func _resume_game() -> void:
-    var panel := get_node_or_null("PausePanel")
-    if panel != null:
-        panel.visible = false
+    if pause_panel != null:
+        pause_panel.visible = false
     get_tree().paused = false
+    if touch_controls != null:
+        touch_controls.visible = true
 
 func _return_to_title() -> void:
     get_tree().paused = false
