@@ -80,6 +80,9 @@ jobs:
       - name: Test Battle Royale safe-zone behavior
         working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_safe_zone_smoke.gd
+      - name: Test Battle Royale safe-zone visual
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_safe_zone_visual_smoke.gd
 
       - name: Test Battle Royale combatant health and shield
         working-directory: game
