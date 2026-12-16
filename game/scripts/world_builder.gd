@@ -2,6 +2,7 @@ extends Node3D
 
 const DISCOVERY_SCRIPT = preload("res://scripts/discovery_marker.gd")
 const NPC_SCRIPT = preload("res://scripts/npc_interaction.gd")
+const QUEST_SEQUENCE_SCRIPT = preload("res://scripts/quest_sequence_interactable.gd")
 
 const FOREST_DARK := Color(0.10, 0.22, 0.17)
 const FOREST_LIGHT := Color(0.20, 0.39, 0.27)
@@ -18,6 +19,7 @@ func _ready() -> void:
     _create_trees()
     _load_landmarks()
     _create_tavi()
+    _create_elin()
 
 func _create_environment() -> void:
     var environment := Environment.new()
@@ -155,24 +157,86 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
     var beacon := _sphere_mesh(0.55)
     _add_mesh(landmark, beacon, _glow_material(GOLD), Vector3(0, 2.0, 0))
 
-    var marker := Area3D.new()
-    marker.name = "AtlasDiscovery"
-    marker.set_script(DISCOVERY_SCRIPT)
-    marker.set("marker_id", marker_id)
-    marker.set("display_name", marker_name)
-    marker.set("discovery_text", discovery_text)
     if marker_id == "riverglass_crossing":
+        var marker := Area3D.new()
+        marker.name = "AtlasDiscovery"
+        marker.set_script(DISCOVERY_SCRIPT)
+        marker.set("marker_id", marker_id)
+        marker.set("display_name", marker_name)
+        marker.set("discovery_text", discovery_text)
         marker.set("inspect_step_id", "inspect_marker")
         marker.set("activate_step_id", "activate_waymark")
-    marker.position = Vector3(0, 1.4, 0)
-    marker.add_to_group("discoveries")
-    marker.add_to_group("interactables")
-    var marker_shape := CollisionShape3D.new()
-    var sphere := SphereShape3D.new()
-    sphere.radius = 5.0
-    marker_shape.shape = sphere
-    marker.add_child(marker_shape)
-    landmark.add_child(marker)
+        marker.position = Vector3(0, 1.4, 0)
+        marker.add_to_group("discoveries")
+        marker.add_to_group("interactables")
+        var marker_shape := CollisionShape3D.new()
+        var sphere := SphereShape3D.new()
+        sphere.radius = 5.0
+        marker_shape.shape = sphere
+        marker.add_child(marker_shape)
+        landmark.add_child(marker)
+    else:
+        _create_quest_sequence(landmark, marker_id, marker_name, discovery_text)
+
+func _create_quest_sequence(parent: Node3D, marker_id: String, marker_name: String, discovery_text: String) -> void:
+    var sequence := Area3D.new()
+    sequence.name = "QuestSequence"
+    sequence.set_script(QUEST_SEQUENCE_SCRIPT)
+    sequence.set("marker_id", marker_id)
+    sequence.set("display_name", marker_name)
+    sequence.set("discovery_text", discovery_text)
+    sequence.set("auto_complete_first_step", true)
+
+    var steps: Array[String] = []
+    var messages: Array[String] = []
+    var required_quests: Array[String] = ["first_waymark"]
+    var required_steps: Array[String] = []
+
+    match marker_id:
+        "canopy_observatory":
+            steps = ["reach_observatory", "align_lens", "record_route"]
+            messages = [
+                "You reach the Canopy Observatory. The route lens is waiting to be aligned.",
+                "The lens turns and the distant beacons begin to line up.",
+                "The old route is clear. The observatory record is now in your Atlas."
+            ]
+        "forgotten_shrine":
+            steps = ["find_shrine", "decode_symbols"]
+            messages = [
+                "You find the Forgotten Shrine. Its symbols repeat a pattern from the old Atlas.",
+                "The symbols match. The shrine's origin record is now understood."
+            ]
+            required_steps = ["speak_keeper"]
+        "mistfall_basin":
+            steps = ["enter_basin", "follow_lights", "restore_beacon"]
+            messages = [
+                "You enter Mistfall Basin. Small lights mark a safe path through the mist.",
+                "You follow the lights to the old side path.",
+                "The basin beacon glows again and the route reconnects."
+            ]
+        "great_root":
+            steps = ["reach_great_root", "place_fragments", "complete_signal"]
+            messages = [
+                "You reach the Great Root. The restored Atlas fragments are ready to be placed.",
+                "The fragments settle into their matching spaces.",
+                "The Great Root's signal returns. Verdant Reach is restored."
+            ]
+            required_quests = ["eyes_above_canopy", "symbols_in_stone", "through_the_mist"]
+
+    sequence.set("step_ids", steps)
+    sequence.set("step_messages", messages)
+    sequence.set("required_quest_ids", required_quests)
+    sequence.set("required_step_ids", required_steps)
+    sequence.position = Vector3(0, 1.4, 0)
+    sequence.add_to_group("discoveries")
+    sequence.add_to_group("interactables")
+
+    var sequence_shape := CollisionShape3D.new()
+    var sequence_sphere := SphereShape3D.new()
+    sequence_sphere.radius = 5.0
+    sequence_shape.shape = sequence_sphere
+    sequence.add_child(sequence_shape)
+    parent.add_child(sequence)
 
 func _material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
@@ -240,3 +304,30 @@ func _create_tavi() -> void:
     interaction_shape.shape = interaction_sphere
     interaction.add_child(interaction_shape)
     tavi.add_child(interaction)
+
+func _create_elin() -> void:
+    var elin := Node3D.new()
+    elin.name = "KeeperElin"
+    elin.position = Vector3(38.0, 0.0, -24.0)
+    add_child(elin)
+
+    _add_mesh(elin, _cylinder_mesh(0.5, 1.6), _material(Color(0.42, 0.38, 0.58)), Vector3(0, 0.9, 0))
+    _add_mesh(elin, _sphere_mesh(0.42), _material(Color(0.82, 0.68, 0.56)), Vector3(0, 1.95, 0))
+    _add_mesh(elin, _sphere_mesh(0.5), _material(Color(0.24, 0.24, 0.36)), Vector3(0, 2.28, 0))
+
+    var interaction := Area3D.new()
+    interaction.name = "ElinInteraction"
+    interaction.set_script(NPC_SCRIPT)
+    interaction.set("npc_id", "keeper_elin")
+    interaction.set("display_name", "Keeper Elin")
+    interaction.set("quest_step_id", "speak_keeper")
+    interaction.set("dialogue", "Keeper Elin: These marks describe the first paths of the Shattered Atlas. Match the repeated symbols and the shrine will reveal its record.")
+    interaction.position = Vector3(0, 1.2, 0)
+    interaction.add_to_group("interactables")
+
+    var interaction_shape := CollisionShape3D.new()
+    var interaction_sphere := SphereShape3D.new()
+    interaction_sphere.radius = 4.5
+    interaction_shape.shape = interaction_sphere
+    interaction.add_child(interaction_shape)
+    elin.add_child(interaction)
