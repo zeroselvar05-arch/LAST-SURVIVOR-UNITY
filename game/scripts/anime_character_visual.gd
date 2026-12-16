@@ -1,0 +1,149 @@
+extends Node3D
+class_name LastSurvivorAnimeCharacterVisual
+
+@export var character_id: String = "aerin"
+
+var _body: MeshInstance3D
+var _head: MeshInstance3D
+var _left_arm: Node3D
+var _right_arm: Node3D
+var _left_leg: Node3D
+var _right_leg: Node3D
+var _hair_color := Color(0.12, 0.19, 0.28)
+var _outfit_color := Color(0.16, 0.38, 0.48)
+var _accent_color := Color(0.42, 0.83, 0.9)
+var _clock := 0.0
+var _base_position := Vector3.ZERO
+
+func _ready() -> void:
+    _build_model()
+    set_character_profile({"id": character_id})
+
+func set_character_profile(profile: Dictionary) -> void:
+    character_id = str(profile.get("id", character_id))
+    match character_id:
+        "rowan":
+            _hair_color = Color(0.28, 0.2, 0.14)
+            _outfit_color = Color(0.16, 0.34, 0.2)
+            _accent_color = Color(0.7, 0.82, 0.42)
+        "sora":
+            _hair_color = Color(0.16, 0.12, 0.28)
+            _outfit_color = Color(0.28, 0.19, 0.43)
+            _accent_color = Color(0.76, 0.61, 0.96)
+        "nami":
+            _hair_color = Color(0.08, 0.25, 0.34)
+            _outfit_color = Color(0.1, 0.34, 0.42)
+            _accent_color = Color(0.36, 0.87, 0.9)
+        _:
+            _hair_color = Color(0.13, 0.2, 0.31)
+            _outfit_color = Color(0.17, 0.34, 0.48)
+            _accent_color = Color(0.56, 0.84, 0.96)
+    if _body != null:
+        _apply_material(_body, _outfit_color)
+        _apply_material(_head, Color(0.91, 0.72, 0.61))
+        for node in get_children():
+            if node is MeshInstance3D and str(node.name).begins_with("Hair"):
+                _apply_material(node, _hair_color)
+            elif node is MeshInstance3D and str(node.name).begins_with("Accent"):
+                _apply_material(node, _accent_color)
+
+func _build_model() -> void:
+    if _body != null:
+        return
+    _body = _add_capsule("Body", Vector3(0.0, 1.02, 0.0), Vector3(0.54, 0.78, 0.34), _outfit_color)
+    _head = _add_sphere("Head", Vector3(0.0, 1.92, 0.0), Vector3(0.34, 0.39, 0.32), Color(0.91, 0.72, 0.61))
+    _add_sphere("HairCap", Vector3(0.0, 2.17, 0.025), Vector3(0.36, 0.24, 0.34), _hair_color)
+    _add_capsule("HairFringe", Vector3(0.0, 2.04, -0.245), Vector3(0.42, 0.15, 0.16), _hair_color)
+    for index in range(3):
+        var spike := _add_cone("HairSpike_%d" % index, Vector3(-0.19 + index * 0.19, 2.32 + (0.05 if index == 1 else 0.0), -0.015), Vector3(0.15, 0.35, 0.14), _hair_color)
+        spike.rotation.z = deg_to_rad(float(index - 1) * 17.0)
+    for side in [-1.0, 1.0]:
+        _add_sphere("Eye_%s" % str(side), Vector3(side * 0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
+    _add_capsule("AccentCollar", Vector3(0.0, 1.48, -0.015), Vector3(0.58, 0.13, 0.36), _accent_color)
+    _add_box("AccentBelt", Vector3(0.0, 0.73, 0.0), Vector3(0.57, 0.1, 0.38), _accent_color)
+    _left_arm = _build_limb("LeftArm", Vector3(-0.39, 1.22, 0.0), Vector3(0.16, 0.56, 0.17), _outfit_color)
+    _right_arm = _build_limb("RightArm", Vector3(0.39, 1.22, 0.0), Vector3(0.16, 0.56, 0.17), _outfit_color)
+    _left_leg = _build_limb("LeftLeg", Vector3(-0.16, 0.43, 0.0), Vector3(0.18, 0.55, 0.2), Color(0.12, 0.17, 0.24))
+    _right_leg = _build_limb("RightLeg", Vector3(0.16, 0.43, 0.0), Vector3(0.18, 0.55, 0.2), Color(0.12, 0.17, 0.24))
+    _add_box("LeftBoot", Vector3(-0.16, 0.12, -0.08), Vector3(0.22, 0.2, 0.38), Color(0.08, 0.11, 0.16))
+    _add_box("RightBoot", Vector3(0.16, 0.12, -0.08), Vector3(0.22, 0.2, 0.38), Color(0.08, 0.11, 0.16))
+    _base_position = position
+
+func _build_limb(node_name: String, limb_position: Vector3, limb_scale: Vector3, color: Color) -> Node3D:
+    var pivot := Node3D.new()
+    pivot.name = node_name
+    pivot.position = limb_position
+    add_child(pivot)
+    _add_capsule_to(pivot, "Segment", Vector3(0.0, -0.23, 0.0), limb_scale, color)
+    return pivot
+
+func _add_capsule(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    return _add_capsule_to(self, node_name, at, dimensions, color)
+
+func _add_capsule_to(parent: Node3D, node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    var mesh := CapsuleMesh.new()
+    mesh.radius = 0.5
+    mesh.height = 1.0
+    instance.mesh = mesh
+    instance.position = at
+    instance.scale = dimensions
+    instance.material_override = _material(color)
+    parent.add_child(instance)
+    return instance
+
+func _add_sphere(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    instance.mesh = SphereMesh.new()
+    instance.position = at
+    instance.scale = dimensions
+    instance.material_override = _material(color)
+    add_child(instance)
+    return instance
+
+func _add_cone(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    instance.mesh = PrismMesh.new()
+    instance.position = at
+    instance.scale = dimensions
+    instance.material_override = _material(color)
+    add_child(instance)
+    return instance
+
+func _add_box(node_name: String, at: Vector3, dimensions: Vector3, color: Color) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.name = node_name
+    var mesh := BoxMesh.new()
+    mesh.size = dimensions
+    instance.mesh = mesh
+    instance.position = at
+    instance.material_override = _material(color)
+    add_child(instance)
+    return instance
+
+func _material(color: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.68
+    return material
+
+func _apply_material(instance: MeshInstance3D, color: Color) -> void:
+    var material := _material(color)
+    instance.material_override = material
+
+func _process(delta: float) -> void:
+    _clock += delta
+    var movement := 0.0
+    var actor := get_parent()
+    if actor is CharacterBody3D:
+        movement = Vector2(actor.velocity.x, actor.velocity.z).length()
+    var gait := clampf(movement / 4.5, 0.0, 1.0)
+    position.y = _base_position.y + sin(_clock * (2.4 + gait * 7.0)) * (0.018 + gait * 0.035)
+    if _left_arm != null:
+        _left_arm.rotation.x = sin(_clock * (2.4 + gait * 7.0)) * gait * 0.62
+        _right_arm.rotation.x = -_left_arm.rotation.x
+        _left_leg.rotation.x = -_left_arm.rotation.x * 0.72
+        _right_leg.rotation.x = _left_arm.rotation.x * 0.72
