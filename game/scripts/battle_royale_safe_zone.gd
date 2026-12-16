@@ -7,6 +7,7 @@ signal shrink_completed(phase_index: int)
 var center: Vector3 = Vector3.ZERO
 var current_radius: float = 180.0
 var target_radius: float = 180.0
+var shrink_start_radius: float = 180.0
 var outside_damage_per_second: float = 5.0
 var shrink_duration: float = 0.0
 var shrink_elapsed: float = 0.0
@@ -19,6 +20,7 @@ func configure(zone_center: Vector3, starting_radius: float, damage_per_second: 
     center = zone_center
     current_radius = starting_radius
     target_radius = starting_radius
+    shrink_start_radius = starting_radius
     outside_damage_per_second = damage_per_second
     shrink_duration = 0.0
     shrink_elapsed = 0.0
@@ -32,6 +34,7 @@ func begin_shrink(next_radius: float, duration_seconds: float) -> bool:
         return false
     if duration_seconds <= 0.0:
         return false
+    shrink_start_radius = current_radius
     target_radius = next_radius
     shrink_duration = duration_seconds
     shrink_elapsed = 0.0
@@ -44,12 +47,7 @@ func advance(delta_seconds: float) -> void:
         return
     shrink_elapsed = minf(shrink_elapsed + delta_seconds, shrink_duration)
     var progress := clampf(shrink_elapsed / shrink_duration, 0.0, 1.0)
-    current_radius = lerpf(current_radius, target_radius, progress) if progress >= 1.0 else lerpf(
-        _radius_at_previous_progress(),
-        target_radius,
-        delta_seconds / maxf(shrink_duration - (shrink_elapsed - delta_seconds), 0.0001)
-    )
-    current_radius = maxf(target_radius, current_radius)
+    current_radius = lerpf(shrink_start_radius, target_radius, progress)
     radius_changed.emit(current_radius)
     if shrink_elapsed >= shrink_duration:
         current_radius = target_radius
@@ -65,10 +63,3 @@ func get_damage_for_position(world_position: Vector3, delta_seconds: float) -> f
     if is_position_safe(world_position) or delta_seconds <= 0.0:
         return 0.0
     return outside_damage_per_second * delta_seconds
-
-func _radius_at_previous_progress() -> float:
-    if shrink_duration <= 0.0:
-        return current_radius
-    var previous_elapsed := maxf(0.0, shrink_elapsed - 0.000001)
-    var previous_progress := clampf(previous_elapsed / shrink_duration, 0.0, 1.0)
-    return lerpf(current_radius if previous_progress >= 1.0 else current_radius, target_radius, previous_progress)
