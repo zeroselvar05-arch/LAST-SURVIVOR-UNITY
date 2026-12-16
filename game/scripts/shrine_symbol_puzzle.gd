@@ -8,7 +8,7 @@ signal discovered(display_name: String, discovery_text: String)
 @export var marker_id: String = "forgotten_shrine"
 @export var display_name: String = "The Forgotten Shrine"
 @export_multiline var discovery_text: String = "The shrine's origin record is now preserved in the Atlas."
-@export var target_sequence: Array[int] = [2, 0, 1]
+@export var target_sequence: Array[int] = [0, 2, 1]
 
 var player_in_range: bool = false
 var current_index: int = 0
