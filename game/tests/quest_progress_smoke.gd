@@ -144,6 +144,32 @@ func _run_tests() -> void:
         return
     basin_puzzle.queue_free()
 
+    var root_script: Script = load("res://scripts/great_root_puzzle.gd")
+    var root_puzzle: Variant = root_script.new()
+    root_puzzle.marker_id = "great_root"
+    root_puzzle.display_name = "The Great Root"
+    root_puzzle.discovery_text = "Verdant Reach is restored."
+    root.add_child(root_puzzle)
+    if not _check(not root_puzzle.submit_fragment(0), "Incorrect first Atlas record should reset the finale"):
+        return
+    if not _check(root_puzzle.submit_fragment(1), "Canopy record should be placed first"):
+        return
+    if not _check(root_puzzle.submit_fragment(0), "Origin record should be placed second"):
+        return
+    if not _check(root_puzzle.submit_fragment(2), "Mist record should be placed third"):
+        return
+    if not _check(progress.has_completed_quest_step("place_fragments"), "All records should complete the placement step"):
+        return
+    if not _check(root_puzzle.submit_fragment(3), "Placed records should allow final signal confirmation"):
+        return
+    if not _check(progress.is_quest_completed("the_great_roots_signal"), "Great Root finale should complete the region quest"):
+        return
+    if not _check(progress.has_unlocked_reward("verdant_reach_complete"), "Region finale should unlock completion reward"):
+        return
+    if not _check(progress.is_discovered("great_root"), "Restored Great Root should be added to Atlas"):
+        return
+    root_puzzle.queue_free()
+
     if not _check(progress.discover_marker("riverglass_crossing"), "First waymark should be added to the Atlas"):
         return
     progress.save_game()
