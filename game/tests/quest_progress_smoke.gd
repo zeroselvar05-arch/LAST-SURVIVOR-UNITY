@@ -106,9 +106,9 @@ func _run_tests() -> void:
     root.add_child(shrine_puzzle)
     if not _check(not shrine_puzzle.submit_symbol(1), "Incorrect shrine symbol should reset the sequence"):
         return
-    if not _check(shrine_puzzle.submit_symbol(2), "River seal should be accepted first"):
+    if not _check(shrine_puzzle.submit_symbol(0), "Moon seal should be accepted first"):
         return
-    if not _check(shrine_puzzle.submit_symbol(0), "Moon seal should be accepted second"):
+    if not _check(shrine_puzzle.submit_symbol(2), "River seal should be accepted second"):
         return
     if not _check(shrine_puzzle.submit_symbol(1), "Leaf seal should complete the shrine sequence"):
         return
