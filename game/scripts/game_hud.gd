@@ -51,6 +51,8 @@ func _ready() -> void:
         if item.has_signal("discovered"):
             item.discovered.connect(_on_discovered)
 
+    QuestManager.quest_completed.connect(_on_quest_completed)
+
     touch_controls = preload("res://scripts/touch_controls.gd").new()
     touch_controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     add_child(touch_controls)
@@ -83,3 +85,9 @@ func _on_message_requested(message: String) -> void:
     message_label.text = message
     message_time_left = 5.0
     _refresh_status()
+
+func _on_quest_completed(quest_name: String, reward_names: Array[String]) -> void:
+    var message := "QUEST COMPLETE  •  " + quest_name
+    if not reward_names.is_empty():
+        message += "\nRewards unlocked: " + str(reward_names.size())
+    _on_message_requested(message)
