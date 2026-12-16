@@ -98,7 +98,8 @@ func reveal_for(duration: float) -> void:
     var material := beacon.material_override as StandardMaterial3D
     if material == null:
         return
-    material.emission_energy_multiplier = 2.4
-    await get_tree().create_timer(duration).timeout
+    material.emission_energy_multiplier = 1.4 if SettingsStore.reduced_effects else 2.4
+    var effect_duration := minf(duration, 2.0) if SettingsStore.reduced_effects else duration
+    await get_tree().create_timer(effect_duration).timeout
     if is_instance_valid(material):
         material.emission_energy_multiplier = 0.7
