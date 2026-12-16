@@ -103,18 +103,10 @@ func _build_environment() -> void:
     add_child(sun)
 
 func _build_arena() -> void:
-    _add_box("ArenaFloor", Vector3(0.0, -0.6, 0.0), Vector3(180.0, 1.0, 180.0), Color(0.12, 0.20, 0.19))
-    for index in range(28):
-        var angle := TAU * float(index) / 28.0
-        var radius := 82.0
-        var position := Vector3(cos(angle) * radius, 3.0, sin(angle) * radius)
-        _add_box("OuterRuin_%02d" % index, position, Vector3(3.5, 6.0 + float(index % 3) * 2.0, 3.5), Color(0.31, 0.34, 0.32))
-    for index in range(18):
-        var angle := TAU * float(index) / 18.0
-        var radius := 28.0 + float(index % 4) * 5.0
-        var position := Vector3(cos(angle) * radius, 1.1, sin(angle) * radius)
-        _add_box("Cover_%02d" % index, position, Vector3(5.0, 2.2, 4.0), Color(0.25, 0.31, 0.29))
-    _add_box("CentralLandmark", Vector3(0.0, 5.0, -8.0), Vector3(14.0, 10.0, 8.0), Color(0.37, 0.42, 0.36))
+    var world_builder := Node3D.new()
+    world_builder.name = "VerdantReachBattlefield"
+    world_builder.set_script(preload("res://scripts/battle_royale_world_builder.gd"))
+    add_child(world_builder)
 
 func _add_box(node_name: String, position: Vector3, dimensions: Vector3, color: Color) -> void:
     var body := StaticBody3D.new()
