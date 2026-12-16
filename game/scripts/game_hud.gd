@@ -52,6 +52,9 @@ func _ready() -> void:
             item.discovered.connect(_on_discovered)
 
     QuestManager.quest_completed.connect(_on_quest_completed)
+    CharacterAbilityManager.character_changed.connect(_on_character_changed)
+    CharacterAbilityManager.ability_feedback.connect(_on_ability_feedback)
+    CharacterAbilityManager.apply_selected_character()
 
     touch_controls = preload("res://scripts/touch_controls.gd").new()
     touch_controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -66,8 +69,10 @@ func _process(delta: float) -> void:
     _refresh_status()
 
 func _refresh_status() -> void:
-    status_label.text = "VERDANT REACH   •   ATLAS %d / 5\n%s\n%s" % [
+    status_label.text = "VERDANT REACH   •   ATLAS %d / 5\n%s  •  %s\n%s\n%s" % [
         ProgressStore.get_discovered_count(),
+        CharacterAbilityManager.get_current_character_name(),
+        CharacterAbilityManager.get_current_ability_name(),
         QuestManager.get_current_quest_name(),
         QuestManager.get_current_objective()
     ]
@@ -90,4 +95,10 @@ func _on_quest_completed(quest_name: String, reward_names: Array[String]) -> voi
     var message := "QUEST COMPLETE  •  " + quest_name
     if not reward_names.is_empty():
         message += "\nRewards unlocked: " + str(reward_names.size())
+    _on_message_requested(message)
+
+func _on_character_changed(character_name: String, ability_name: String) -> void:
+    _on_message_requested(character_name + " selected  •  " + ability_name)
+
+func _on_ability_feedback(message: String) -> void:
     _on_message_requested(message)
