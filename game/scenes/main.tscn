@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/world_builder.gd" id="1_world"]
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="2_player"]
 [ext_resource type="Script" path="res://scripts/game_hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://scripts/verdant_trial_manager.gd" id="4_trial"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
 radius = 0.42
@@ -38,3 +39,6 @@ current = true
 
 [node name="HUD" type="CanvasLayer" parent="."]
 script = ExtResource("3_hud")
+
+[node name="VerdantTrial" type="Node3D" parent="."]
+script = ExtResource("4_trial")
