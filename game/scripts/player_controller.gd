@@ -9,6 +9,7 @@ class_name LastSurvivorPlayerController
 @export var max_pitch_degrees: float = 25.0
 
 @onready var camera_pivot: Node3D = $CameraPivot
+@onready var body_mesh: MeshInstance3D = $BodyMesh
 
 var gravity: float = float(ProjectSettings.get_setting("physics/3d/default_gravity"))
 
@@ -63,3 +64,88 @@ func _apply_look(relative_motion: Vector2) -> void:
         deg_to_rad(min_pitch_degrees),
         deg_to_rad(max_pitch_degrees)
     )
+
+func apply_character_profile(profile: Dictionary) -> void:
+    var character_id := str(profile.get("id", "aerin"))
+    var accent := Color(0.66, 0.82, 0.91)
+    match character_id:
+        "rowan":
+            accent = Color(0.34, 0.62, 0.39)
+        "sora":
+            accent = Color(0.62, 0.49, 0.82)
+        "nami":
+            accent = Color(0.22, 0.72, 0.78)
+    var material := StandardMaterial3D.new()
+    material.albedo_color = accent
+    material.roughness = 0.72
+    body_mesh.material_override = material
+
+func perform_breeze_step() -> bool:
+    var forward := -camera_pivot.global_transform.basis.z
+    forward.y = 0.0
+    forward = forward.normalized()
+    velocity.x += forward.x * 7.5
+    velocity.z += forward.z * 7.5
+    velocity.y = maxf(velocity.y, 2.0)
+    return true
+
+func perform_root_bridge() -> bool:
+    var forward := -camera_pivot.global_transform.basis.z
+    forward.y = 0.0
+    forward = forward.normalized()
+    var bridge_position := global_position + forward * 4.0
+    bridge_position.y = 0.22
+    _spawn_temporary_platform(bridge_position, Vector3(6.0, 0.4, 2.2), Color(0.35, 0.58, 0.32), 8.0)
+    return true
+
+func perform_echo_reveal() -> bool:
+    var revealed_count := 0
+    for marker in get_tree().get_nodes_in_group("discoveries"):
+        if marker.has_method("reveal_for"):
+            marker.reveal_for(5.0)
+            revealed_count += 1
+    return revealed_count > 0
+
+func perform_tide_steps() -> bool:
+    var forward := -camera_pivot.global_transform.basis.z
+    var right := camera_pivot.global_transform.basis.x
+    forward.y = 0.0
+    right.y = 0.0
+    forward = forward.normalized()
+    right = right.normalized()
+    for index in range(1, 4):
+        var side_offset := 0.0 if index == 2 else (0.55 if index == 1 else -0.55)
+        var platform_position := global_position + forward * (2.5 * float(index)) + right * side_offset
+        platform_position.y = 0.18
+        _spawn_temporary_platform(platform_position, Vector3(2.2, 0.38, 2.2), Color(0.18, 0.67, 0.76), 8.0)
+    return true
+
+func _spawn_temporary_platform(world_position: Vector3, platform_size: Vector3, color: Color, lifetime: float) -> void:
+    var platform := StaticBody3D.new()
+    platform.name = "TemporaryTraversalPlatform"
+
+    var platform_mesh := MeshInstance3D.new()
+    var box_mesh := BoxMesh.new()
+    box_mesh.size = platform_size
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.65
+    platform_mesh.mesh = box_mesh
+    platform_mesh.material_override = material
+    platform.add_child(platform_mesh)
+
+    var collision := CollisionShape3D.new()
+    var box_shape := BoxShape3D.new()
+    box_shape.size = platform_size
+    collision.shape = box_shape
+    platform.add_child(collision)
+
+    get_tree().current_scene.add_child(platform)
+    platform.global_position = world_position
+    platform.global_rotation.y = rotation.y
+    _remove_platform_after(platform, lifetime)
+
+func _remove_platform_after(platform: Node, lifetime: float) -> void:
+    await get_tree().create_timer(lifetime).timeout
+    if is_instance_valid(platform):
+        platform.queue_free()
