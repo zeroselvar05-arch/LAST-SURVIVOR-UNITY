@@ -18,7 +18,7 @@ permissions:
 
 concurrency:
   group: godot-feasibility-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   import-and-smoke-test:
