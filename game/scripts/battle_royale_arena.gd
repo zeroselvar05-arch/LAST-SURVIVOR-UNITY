@@ -166,6 +166,14 @@ func _spawn_bots() -> void:
         health.set_script(COMBATANT_SCRIPT)
         health.set("combatant_id", bot.name)
         bot.add_child(health)
+        var weapon := Node.new()
+        weapon.name = "Weapon"
+        weapon.set_script(preload("res://scripts/battle_royale_hitscan_weapon.gd"))
+        bot.add_child(weapon)
+        var inventory := Node.new()
+        inventory.name = "Inventory"
+        inventory.set_script(preload("res://scripts/battle_royale_weapon_inventory.gd"))
+        bot.add_child(inventory)
         add_child(bot)
 
 func _spawn_loot() -> void:
