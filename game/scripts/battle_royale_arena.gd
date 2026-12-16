@@ -4,6 +4,7 @@ const BOT_SCRIPT = preload("res://scripts/battle_royale_bot_controller.gd")
 const COMBATANT_SCRIPT = preload("res://scripts/battle_royale_combatant.gd")
 const MATCH_FLOW_SCRIPT = preload("res://scripts/battle_royale_match_flow.gd")
 const SAFE_ZONE_SCRIPT = preload("res://scripts/battle_royale_safe_zone.gd")
+const LOOT_SCRIPT = preload("res://scripts/battle_royale_loot_pickup.gd")
 
 var match_flow: Variant
 var safe_zone: Variant
@@ -13,12 +14,15 @@ func _ready() -> void:
     _build_environment()
     _build_arena()
     _spawn_bots()
+    _spawn_loot()
     _start_match_session()
 
 func _physics_process(delta: float) -> void:
     if safe_zone == null or match_flow == null or match_flow.phase == 4:
         return
     safe_zone.advance(delta)
+    if match_flow.phase == 2 and match_flow.get_alive_count() <= 4:
+        match_flow.enter_final_circle(4)
     for combatant in combatants:
         if not is_instance_valid(combatant) or bool(combatant.get("is_eliminated")):
             continue
@@ -141,3 +145,23 @@ func _spawn_bots() -> void:
         health.set("combatant_id", bot.name)
         bot.add_child(health)
         add_child(bot)
+
+func _spawn_loot() -> void:
+    var loot_points := [
+        Vector3(-48.0, 1.0, -28.0), Vector3(-24.0, 1.0, 42.0),
+        Vector3(22.0, 1.0, -44.0), Vector3(48.0, 1.0, 24.0),
+        Vector3(-8.0, 1.0, -58.0), Vector3(8.0, 1.0, 58.0),
+        Vector3(-58.0, 1.0, 8.0), Vector3(58.0, 1.0, -8.0),
+        Vector3(-34.0, 1.0, 0.0), Vector3(34.0, 1.0, 0.0),
+        Vector3(0.0, 1.0, -34.0), Vector3(0.0, 1.0, 34.0)
+    ]
+    var loot_types := [0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1, 2]
+    for index in range(loot_points.size()):
+        var pickup := Area3D.new()
+        pickup.name = "Loot_%02d" % index
+        pickup.set_script(LOOT_SCRIPT)
+        pickup.set("loot_type", loot_types[index])
+        pickup.set("amount", 35.0 if loot_types[index] != 2 else 48.0)
+        pickup.set("display_name", ["MED KIT", "SHIELD CELL", "AMMO"][loot_types[index]])
+        pickup.position = loot_points[index]
+        add_child(pickup)
