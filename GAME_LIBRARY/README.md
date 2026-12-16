@@ -34,4 +34,4 @@ No engine is approved by this library. Existing Unity files in the parent reposi
 
 GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
 
-See `catalog.json`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
+See `catalog.json`, `RESOURCE_SHORTLIST.md`, `ASSET_INTAKE_TEMPLATE.md`, `LICENSE_POLICY.md`, and `../.github/workflows/game-library.yml`.
