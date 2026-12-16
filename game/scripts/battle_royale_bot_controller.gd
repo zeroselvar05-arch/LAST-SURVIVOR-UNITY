@@ -34,12 +34,17 @@ func _physics_process(delta: float) -> void:
 
 func _acquire_target() -> void:
     if target != null and is_instance_valid(target):
-        if global_position.distance_to(target.global_position) <= detection_range * 1.35:
+        var current_component := target.get_node_or_null("Combatant")
+        if (current_component == null or not bool(current_component.get("is_eliminated"))) and global_position.distance_to(target.global_position) <= detection_range * 1.35:
             return
     target = null
     var best_distance := detection_range
-    for candidate in get_tree().get_nodes_in_group("player"):
+    var candidates := get_tree().get_nodes_in_group("player") + get_tree().get_nodes_in_group("battle_bots")
+    for candidate in candidates:
         if candidate is Node3D and candidate != self:
+            var candidate_component := candidate.get_node_or_null("Combatant")
+            if candidate_component == null or bool(candidate_component.get("is_eliminated")):
+                continue
             var distance := global_position.distance_to(candidate.global_position)
             if distance < best_distance:
                 best_distance = distance
