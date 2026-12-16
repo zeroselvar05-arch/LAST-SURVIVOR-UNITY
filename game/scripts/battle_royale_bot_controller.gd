@@ -222,10 +222,11 @@ func _engage_target(delta: float) -> void:
             if weapon != null and weapon.has_method("try_fire"):
                 var origin := global_position + Vector3.UP * 0.82
                 var aim_point := target.global_position + Vector3.UP * 0.82
-                var original_damage := float(weapon.get("damage"))
-                weapon.set("damage", effective_damage)
-                var fired: bool = weapon.try_fire(origin, aim_point - origin, get_world_3d(), combatant_id)
-                weapon.set("damage", original_damage)
+                var fired: bool
+                if weapon.has_method("try_fire_with_damage"):
+                    fired = weapon.try_fire_with_damage(origin, aim_point - origin, get_world_3d(), combatant_id, effective_damage)
+                else:
+                    fired = weapon.try_fire(origin, aim_point - origin, get_world_3d(), combatant_id)
                 if fired:
                     _attack_cooldown = maxf(effective_interval, 0.2)
                 elif int(weapon.get("ammo_in_magazine")) <= 0 and int(weapon.get("reserve_ammo")) > 0:
