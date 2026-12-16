@@ -58,6 +58,15 @@ func cycle_character() -> void:
     ProgressStore.set_selected_character_id(str(profile.get("id", "aerin")))
     apply_selected_character()
 
+func select_character(character_id: String) -> bool:
+    for index in range(characters.size()):
+        if str(characters[index].get("id", "")) == character_id:
+            selected_index = index
+            ProgressStore.set_selected_character_id(character_id)
+            apply_selected_character()
+            return true
+    return false
+
 func activate_current_ability() -> void:
     if cooldown_timer != null and cooldown_timer.time_left > 0.0:
         ability_feedback.emit("Your ability is recharging.")
