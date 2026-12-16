@@ -2,7 +2,7 @@
 
 Research date: 2026-12-16
 
-Status: **candidate only; not selected**. This record captures official documentation relevant to the project's Android-first and phone/browser constraints. It is not a final engine comparison.
+Status: **provisionally selected for the code-first production path; device/editor validation remains open**. This record captures official documentation relevant to the project's Android-first and phone/browser constraints. It is not a final engine comparison.
 
 ## Current release snapshot
 
@@ -63,18 +63,32 @@ This is a release snapshot, not a promise that every plugin or project created o
 
 Godot's Android editor is the strongest current candidate for a phone-first native workflow, but the touch UI and early-access status are real risks. It should not be treated as selected until the project can be edited, saved, reopened, and exported reliably. The browser editor's missing export and debugging capabilities make it unsuitable as the main production route.
 
+## Automated proof completed — 2026-12-16
+
+An isolated Godot 4.8 project was committed under `prototypes/godot-android-feasibility/` and passed:
+
+- Headless project import and main-scene smoke test in GitHub Actions.
+- Android SDK/JDK setup using JDK 17 and the Godot 4.8 documented SDK component versions.
+- Installation of the matching Godot 4.8 export templates.
+- Android debug APK export, archive integrity check, and artifact upload.
+
+Verified workflow run: https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49746689097
+
+The feasibility APK was 27,452,130 bytes. SHA-256: `5943958f7e926257b28fb901ff7ea5b88025491202c69530c2d6862515b454af`.
+
+This proves the remote APK pipeline for a minimal project. It does **not** prove the Android editor is comfortable on the target phone, that touch controls work on-device, or that a complete 3D game meets performance targets. The APK is a debug feasibility build, not a release build.
+
 ## Decision
 
-Godot remains a **candidate worth testing**, not the chosen engine.
+Godot 4.8 is **provisionally selected** for the code-first production project because the repository now has a repeatable Android debug APK export path. The Compatibility renderer is the baseline for the first mobile slice. The decision can be revisited only if the target-device performance or project workflow fails a defined gate.
 
-A neutral validation project should be used before the production project is tied to this editor:
+The following validation gates remain open:
 
-1. Create and save a small 3D scene in the Android editor.
-2. Reopen it after closing the editor to verify project persistence.
-3. Export an APK using the documented Android-editor workflow.
-4. Install and launch the APK on the target phone at the final device-validation stage.
-5. Record editor stability, export time, APK size, memory use, thermal behavior, and frame stability.
-6. Compare the result with at least one other candidate using the same criteria.
+1. Confirm whether the Android editor can be used comfortably if manual visual editing becomes necessary; the production workflow can remain code-first through GitHub.
+2. Keep the remote build pinned to the tested Godot version and matching export templates.
+3. Install and launch the representative game build on the target phone at the consolidated device-validation stage.
+4. Record editor stability if used, APK size, memory use, thermal behavior, touch response, and frame stability.
+5. Revisit the engine choice only if a measured failure makes the current route unsuitable.
 
 To avoid interrupting the main game work, keep this as a contained technical gate. Do not repeatedly ask the owner to test unfinished gameplay on their phone.
 
