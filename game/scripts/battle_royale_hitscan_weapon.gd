@@ -9,6 +9,7 @@ signal hit_confirmed(target_id: String, damage: float)
 @export var range_meters: float = 120.0
 @export var magazine_capacity: int = 24
 @export var reserve_ammo: int = 120
+@export var maximum_reserve_ammo: int = 240
 @export var fire_interval: float = 0.16
 @export var reload_duration: float = 1.45
 
@@ -54,6 +55,13 @@ func try_fire(origin: Vector3, direction: Vector3, world: World3D, attacker_id: 
         if applied > 0.0:
             hit_confirmed.emit(target_id, applied)
     return true
+
+func add_reserve_ammo(amount: int) -> int:
+    if amount <= 0:
+        return 0
+    var accepted := mini(amount, maxi(0, maximum_reserve_ammo - reserve_ammo))
+    reserve_ammo += accepted
+    return accepted
 
 func begin_reload() -> bool:
     if _is_reloading or ammo_in_magazine >= magazine_capacity or reserve_ammo <= 0:
