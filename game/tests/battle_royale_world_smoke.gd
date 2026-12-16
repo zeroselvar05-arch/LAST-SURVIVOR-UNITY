@@ -22,7 +22,7 @@ func _run() -> void:
         if str(node.name).begins_with("Atlas_Waymark_"):
             waymark_count += 1
 
-    if not _check(landmarks.size() >= 1, "Great Root landmark should be registered"):
+    if not _check(landmarks.size() >= 4, "Major Verdant Reach landmarks should be registered for discovery"):
         return
     if not _check(cover.size() >= 35, "World should expose tactical cover for AI"):
         return
@@ -37,6 +37,8 @@ func _run() -> void:
     if not _check(world.get_node_or_null("Landmark_Forgotten_Shrine_Floor") != null, "Forgotten Shrine should exist"):
         return
     if not _check(world.get_node_or_null("Riverglass_River") != null, "Riverglass river should exist"):
+        return
+    if not _check(world.get_node("Landmark_GreatRoot").get_meta("landmark_id") == "great_root", "Great Root should expose its discovery identifier"):
         return
     print("PASS: Verdant Reach battlefield biomes, landmarks, river crossings, foliage, waymarks, and tactical cover")
     quit(0)
