@@ -1,0 +1,36 @@
+# LAST SURVIVOR — Production Game Project
+
+**Engine:** Godot 4.8 stable  
+**Renderer:** Compatibility  
+**Status:** First production implementation slice in progress.
+
+This is the production project, separate from the isolated feasibility prototype in `prototypes/godot-android-feasibility/`.
+
+## Current implementation
+
+- Offline-first 3D exploration scene.
+- Third-person placeholder player and camera.
+- Keyboard and initial mobile touch controls.
+- Procedurally assembled Verdant Reach blockout using primitive geometry.
+- Five landmark discovery areas loaded from the structured region content pack.
+- Atlas discovery progress saved locally in `user://last_survivor_save.json`.
+- Android debug export preset for the public GitHub Actions build workflow.
+
+## Controls
+
+- Desktop: WASD / arrow keys to move, right mouse button to capture the camera, Space to jump, E to activate a nearby waymark.
+- Touch: left virtual joystick to move, drag the right side to look, ACT to record a waymark, JUMP to jump.
+
+Touch input is code-level implementation and still requires the consolidated Android device validation milestone.
+
+## Build
+
+Open this folder in Godot 4.8 stable, or use the repository's GitHub Actions workflow to export a debug APK. The workflow uses matching official Godot export templates, JDK 17, Android SDK components, and a temporary debug signing key.
+
+The debug APK is not a release build. Never use the temporary CI debug key as a production signing identity.
+
+## Content and assets
+
+- `data/verdant_reach.json` mirrors the engine-neutral content pack in `GAME_CONTENT/verdant_reach.json`.
+- The current region uses placeholder primitive geometry only.
+- Third-party art assets are not yet integrated. Add them only after source, license, attribution, format, and mobile performance are checked in `GAME_LIBRARY/catalog.json`.
