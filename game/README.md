@@ -137,3 +137,8 @@ The weapon profiles now apply distinct handling: the Vanguard AR and Phantom SMG
 - Bot fire consumes magazine ammunition, respects weapon cooldowns and spread, and reloads when the magazine is empty and reserve ammunition remains.
 - AI damage is scaled through the weapon profile for balance while retaining real raycast collision and hit confirmation.
 - Added a dedicated headless combat smoke test that verifies a bot expends ammunition and damages a target through the weapon system.
+
+
+### Verdant Resonance Trial
+
+The offline exploration scene now includes an optional, non-combat timed traversal challenge. Find five glowing resonance waymarks across Verdant Reach before the three-minute timer expires. The gates use proximity detection, a compact on-screen timer and progress counter, and a completion signal. The dedicated `verdant-trial.yml` workflow imports the production exploration project and tests all five gate activations without running the separate combat arena.
