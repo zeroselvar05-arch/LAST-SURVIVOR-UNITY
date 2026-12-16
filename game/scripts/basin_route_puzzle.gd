@@ -52,7 +52,12 @@ func _on_body_exited(body: Node3D) -> void:
         focus_changed.emit(display_name, false)
 
 func _on_pad_activated(pad_id: int, _pad_name: String) -> void:
-    if not player_in_range or route_complete:
+    if not player_in_range:
+        return
+    if pad_id == 3:
+        restore_beacon()
+        return
+    if route_complete:
         return
     if not ProgressStore.is_quest_completed("first_waymark"):
         message_requested.emit("The basin is waiting for the first waymark to be restored.")
