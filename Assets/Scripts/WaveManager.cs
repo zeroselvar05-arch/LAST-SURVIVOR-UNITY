@@ -27,6 +27,12 @@ public class WaveManager : MonoBehaviour
             yield return new WaitForSeconds(.65f);
         }
         spawning = false;
+        if (alive == 0 && (GameManager.Instance == null || !GameManager.Instance.isGameOver))
+        {
+            wave++;
+            if (GameManager.Instance != null) GameManager.Instance.HealPlayer(12);
+            StartCoroutine(BeginWave());
+        }
     }
 
     void SpawnEnemy()
