@@ -126,10 +126,8 @@ func _refresh_weapon_label() -> void:
     var ids: Array = inventory.get("owned_weapons")
     var second_name := "EMPTY"
     if ids.size() > 1:
-        var definitions: Dictionary = inventory.get("WEAPON_DEFINITIONS")
         var second_id := str(ids[1] if str(ids[0]) == str(inventory.get_active_weapon_id()) else ids[0])
-        var definition: Dictionary = definitions.get(second_id, {})
-        second_name = str(definition.get("name", second_id.to_upper()))
+        second_name = str(inventory.get_weapon_name(second_id))
     weapon_label.text = "%s  |  ALT: %s" % [active_name, second_name]
 
 func _on_player_eliminated(_id: String, _attacker_id: String) -> void:
