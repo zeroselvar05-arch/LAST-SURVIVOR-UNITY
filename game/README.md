@@ -73,3 +73,16 @@ The current arena slice now also includes:
 - A dedicated loot smoke test covering healing, shield restoration, ammunition capacity, duplicate collection protection, and full-health pickup rejection.
 
 These are functional greybox systems. Pickup presentation, balancing, loot rarity, tactical bot behavior, and final art remain active production work.
+
+
+### Weapon inventory expansion
+
+- Data-driven weapon profiles: Vanguard AR, Phantom SMG, Eclipse DMR, and Breach Shotgun.
+- Two-slot inventory with pickup-based unlocks and active weapon switching.
+- Per-weapon magazine and reserve-ammo state is preserved when switching.
+- Weapon pickups are distributed into the arena loot field; full inventories reject additional weapons instead of silently deleting a slot.
+- Ammo pickups route through the active inventory and respect that weapon's reserve cap.
+- Desktop weapon switching is bound to F. Existing touch fire/reload/movement/look controls remain in place; a dedicated touch weapon-switch affordance is a remaining UX task.
+- CI includes a weapon-inventory smoke test for profile application, switching, ammo persistence, capacity limits, duplicate rejection, and ammo pickups.
+
+The weapon profiles currently share the hitscan implementation. Distinct projectile simulation, recoil/spread tuning, animations, audio, weapon-specific VFX, and final art are later production tasks.
