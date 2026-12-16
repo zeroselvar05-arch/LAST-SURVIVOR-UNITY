@@ -36,7 +36,7 @@ GitHub Actions validates the resource catalog and the engine-neutral game conten
 
 See `catalog.json`, `RESOURCE_SHORTLIST.md`, `STARTER_PROJECT_EVALUATION.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ANDROID_BUILD_WORKSPACE_RESEARCH.md`, `ASSET_INTAKE_TEMPLATE.md`, and `LICENSE_POLICY.md`.
 
-## Engine-neutral game content\n\nThe `../GAME_CONTENT/` folder contains structured region, character, NPC, quest, route, and reward data. The first pack is `../GAME_CONTENT/verdant_reach.json`. It is proposed content, not a playable level; see `../GAME_CONTENT/README.md` and run `python tools/validate_game_content.py` to validate its references.\n\n## Project design records
+## Production game project\n\n- `../game/README.md` describes the current Godot production project and its build instructions.\n- `../docs/PRODUCTION_ENGINE_DECISION.md` records the provisional Godot 4.8 decision and verified Android build path.\n- `../docs/VERDANT_REACH_IMPLEMENTATION_STATUS.md` records implemented systems, the latest verified APK, and remaining vertical-slice gates.\n\n## Engine-neutral game content\n\nThe `../GAME_CONTENT/` folder contains structured region, character, NPC, quest, route, and reward data. The first pack is `../GAME_CONTENT/verdant_reach.json`. It is proposed content, not a playable level; see `../GAME_CONTENT/README.md` and run `python tools/validate_game_content.py` to validate its references.\n\n## Project design records
 
 - `../docs/GAME_DESIGN_BASELINE.md` records the established product direction, player journey, design-readiness gates, and open decisions.
 - `../docs/CORE_EXPERIENCE_AND_WORLD_DESIGN_PROPOSALS.md` records story, world, and experience proposals without treating them as final canon.
