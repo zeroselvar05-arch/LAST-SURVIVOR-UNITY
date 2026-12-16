@@ -22,6 +22,7 @@ environment/defaults/default_clear_color=Color(0.055, 0.09, 0.12, 1)
 
 [autoload]
 ProgressStore="*res://scripts/progress_store.gd"
+QuestManager="*res://scripts/quest_manager.gd"
 
 [input]
 move_forward={
