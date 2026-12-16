@@ -25,6 +25,8 @@ func _ready() -> void:
 
 func get_character_asset_path(profile_id: String) -> String:
     var normalized_id := profile_id.strip_edges().to_lower()
+    if normalized_id.is_empty() or normalized_id.contains("/") or normalized_id.contains("\\") or normalized_id == "." or normalized_id == "..":
+        return ""
     var specific_path := "res://assets/characters/%s/character.glb" % normalized_id
     if ResourceLoader.exists(specific_path):
         return specific_path
