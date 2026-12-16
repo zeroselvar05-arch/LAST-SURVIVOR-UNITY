@@ -41,3 +41,22 @@ The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest
 - `data/verdant_reach.json` mirrors the engine-neutral content pack in `GAME_CONTENT/verdant_reach.json`.
 - The current region uses placeholder primitive geometry only.
 - Third-party art assets are not yet integrated. Add them only after source, license, attribution, format, and mobile performance are checked in `GAME_LIBRARY/catalog.json`.
+
+## Battle Royale foundation
+
+The project now includes an integrated Battle Royale arena scene at `res://scenes/battle_royale_arena.tscn`, reachable from the title screen through **ENTER BATTLE ARENA**. This is part of the same game project, not a separate product or release.
+
+Current connected systems:
+- Five arena AI combatants and one player combatant.
+- Reusable health/shield component with healing, restoration, elimination, and reset behavior.
+- Hitscan weapon foundation with magazine, reserve ammunition, fire cadence, reload, raycast hit resolution, and damage application.
+- Match phase/roster/elimination/winner state machine.
+- Shrinking safe-zone simulation with time-scaled outside damage.
+- Combat HUD for alive count, health, shield, and ammunition.
+- Desktop fire/reload inputs and touch fire/reload controls in the shared touch layer.
+
+Battle controls: desktop uses right mouse button to capture the camera, left mouse button to fire, and R to reload. Mobile uses the on-screen FIRE and LOAD controls, the left movement joystick, and right-side look drag.
+
+The arena currently uses a procedural greybox and capsule combatant placeholders. These establish the connected gameplay loop and are not final anime character art or final environment assets. The current bots are first-pass combat AI; navigation, cover tactics, animation, and advanced behavior remain to be developed.
+
+CI imports and launches the arena scene and runs dedicated match-flow, safe-zone, and combatant health tests. Passing headless tests confirms project/script/scene startup and tested logic, not full real-device gameplay or performance.
