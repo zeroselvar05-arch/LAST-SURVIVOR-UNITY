@@ -54,3 +54,15 @@ func _unhandled_input(event: InputEvent) -> void:
         discovered.emit(display_name, discovery_text)
         message_requested.emit("Atlas updated: " + display_name + ".")
     get_viewport().set_input_as_handled()
+
+func reveal_for(duration: float) -> void:
+    var beacon: Variant = get_meta("beacon_mesh", null)
+    if not is_instance_valid(beacon) or not beacon is MeshInstance3D:
+        return
+    var material := beacon.material_override as StandardMaterial3D
+    if material == null:
+        return
+    material.emission_energy_multiplier = 2.4
+    await get_tree().create_timer(duration).timeout
+    if is_instance_valid(material):
+        material.emission_energy_multiplier = 0.7
