@@ -103,3 +103,7 @@ jobs:
             game/.godot/
           if-no-files-found: ignore
           retention-days: 7
+
+      - name: Test Verdant Reach Battle Royale world assembly
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_world_smoke.gd
