@@ -9,6 +9,7 @@ const LOOT_SCRIPT = preload("res://scripts/battle_royale_loot_pickup.gd")
 var match_flow: Variant
 var safe_zone: Variant
 var combatants: Array[Node] = []
+var safe_zone_visual: MeshInstance3D
 
 func _ready() -> void:
     _build_environment()
@@ -37,6 +38,8 @@ func _start_match_session() -> void:
     safe_zone = SAFE_ZONE_SCRIPT.new()
     safe_zone.configure(Vector3.ZERO, 84.0, 6.0)
     safe_zone.begin_shrink(24.0, 180.0)
+    safe_zone.radius_changed.connect(_on_safe_zone_radius_changed)
+    _create_safe_zone_visual(84.0)
 
     var player := get_node_or_null("Player")
     if player != null:
@@ -48,6 +51,37 @@ func _start_match_session() -> void:
     match_flow.begin_match()
     match_flow.alive_count_changed.connect(_on_alive_count_changed)
     match_flow.match_completed.connect(_on_match_completed)
+
+func _create_safe_zone_visual(initial_radius: float) -> void:
+    safe_zone_visual = MeshInstance3D.new()
+    safe_zone_visual.name = "SafeZoneBoundary"
+    safe_zone_visual.add_to_group("battle_safe_zone_visual")
+    var ring := TorusMesh.new()
+    ring.inner_radius = initial_radius - 0.55
+    ring.outer_radius = initial_radius
+    ring.ring_segments = 96
+    ring.tubular_segments = 8
+    safe_zone_visual.mesh = ring
+    safe_zone_visual.position.y = 0.18
+    var material := StandardMaterial3D.new()
+    material.albedo_color = Color(0.16, 0.72, 0.91, 0.72)
+    material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+    material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+    material.emission_enabled = true
+    material.emission = Color(0.08, 0.42, 0.72)
+    material.emission_energy_multiplier = 1.3
+    safe_zone_visual.material_override = material
+    add_child(safe_zone_visual)
+
+func _on_safe_zone_radius_changed(current_radius: float) -> void:
+    if safe_zone_visual == null or not is_instance_valid(safe_zone_visual):
+        return
+    var ring := safe_zone_visual.mesh as TorusMesh
+    if ring == null:
+        return
+    ring.inner_radius = maxf(0.1, current_radius - 0.55)
+    ring.outer_radius = current_radius
+    safe_zone_visual.mesh = ring
 
 func _register_actor(actor: Node, actor_id: String) -> void:
     var component := actor.get_node_or_null("Combatant")
