@@ -10,6 +10,7 @@ var jump_touch_index: int = -1
 var interact_touch_index: int = -1
 var ability_touch_index: int = -1
 var cycle_touch_index: int = -1
+var weapon_touch_index: int = -1
 var fire_touch_index: int = -1
 var reload_touch_index: int = -1
 var move_origin := Vector2.ZERO
@@ -36,6 +37,7 @@ func _begin_touch(event: InputEventScreenTouch) -> void:
     var interact_center := Vector2(size.x - 105.0, size.y - 225.0)
     var ability_center := Vector2(size.x - 105.0, size.y - 345.0)
     var cycle_center := Vector2(size.x - 112.0, 104.0)
+    var weapon_center := Vector2(size.x - 112.0, 224.0)
     var fire_center := Vector2(size.x - 220.0, size.y - 112.0)
     var reload_center := Vector2(size.x - 220.0, size.y - 232.0)
     if point.distance_to(fire_center) <= button_radius * 1.4 and fire_touch_index == -1:
@@ -44,6 +46,12 @@ func _begin_touch(event: InputEventScreenTouch) -> void:
     elif point.distance_to(reload_center) <= button_radius * 1.4 and reload_touch_index == -1:
         reload_touch_index = event.index
         Input.action_press("reload")
+    elif point.distance_to(weapon_center) <= button_radius * 1.4 and weapon_touch_index == -1:
+        weapon_touch_index = event.index
+        if player != null:
+            var inventory := player.get_node_or_null("Inventory")
+            if inventory != null:
+                inventory.switch_weapon()
     elif point.distance_to(cycle_center) <= button_radius * 1.4 and cycle_touch_index == -1:
         cycle_touch_index = event.index
         CharacterAbilityManager.cycle_character()
@@ -91,6 +99,8 @@ func _end_touch(index: int) -> void:
         ability_touch_index = -1
     if index == cycle_touch_index:
         cycle_touch_index = -1
+    if index == weapon_touch_index:
+        weapon_touch_index = -1
     if index == fire_touch_index:
         fire_touch_index = -1
         Input.action_release("fire")
@@ -126,6 +136,7 @@ func _draw() -> void:
     var interact_center := Vector2(size.x - 105.0, size.y - 225.0)
     var ability_center := Vector2(size.x - 105.0, size.y - 345.0)
     var cycle_center := Vector2(size.x - 112.0, 104.0)
+    var weapon_center := Vector2(size.x - 112.0, 224.0)
     var fire_center := Vector2(size.x - 220.0, size.y - 112.0)
     var reload_center := Vector2(size.x - 220.0, size.y - 232.0)
     draw_circle(fire_center, button_radius, Color(0.45, 0.12, 0.12, 0.42))
@@ -137,6 +148,9 @@ func _draw() -> void:
     draw_circle(cycle_center, button_radius, Color(0.08, 0.13, 0.17, 0.38))
     draw_arc(cycle_center, button_radius, 0.0, TAU, 48, Color(0.76, 0.72, 0.92, 0.72), 3.0)
     draw_string(ThemeDB.fallback_font, cycle_center + Vector2(-22.0, 6.0), "CHAR", HORIZONTAL_ALIGNMENT_CENTER, -1, 14, Color.WHITE)
+    draw_circle(weapon_center, button_radius, Color(0.08, 0.13, 0.17, 0.42))
+    draw_arc(weapon_center, button_radius, 0.0, TAU, 48, Color(0.72, 0.82, 1.0, 0.78), 3.0)
+    draw_string(ThemeDB.fallback_font, weapon_center + Vector2(-25.0, 6.0), "WEAPON", HORIZONTAL_ALIGNMENT_CENTER, -1, 12, Color.WHITE)
     draw_circle(ability_center, button_radius, Color(0.08, 0.13, 0.17, 0.38))
     draw_arc(ability_center, button_radius, 0.0, TAU, 48, Color(0.92, 0.84, 0.60, 0.72), 3.0)
     draw_string(ThemeDB.fallback_font, ability_center + Vector2(-23.0, 6.0), "SKILL", HORIZONTAL_ALIGNMENT_CENTER, -1, 14, Color.WHITE)
