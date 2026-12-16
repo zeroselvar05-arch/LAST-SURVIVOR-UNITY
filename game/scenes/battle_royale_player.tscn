@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/battle_royale_player_controller.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/battle_royale_combatant.gd" id="2_health"]
 [ext_resource type="Script" path="res://scripts/battle_royale_hitscan_weapon.gd" id="3_weapon"]
+[ext_resource type="Script" path="res://scripts/battle_royale_weapon_inventory.gd" id="4_inventory"]
 
 [sub_resource type="CapsuleShape3D" id="PlayerShape"]
 radius = 0.42
@@ -36,3 +37,6 @@ combatant_id = "player"
 
 [node name="Weapon" type="Node" parent="."]
 script = ExtResource("3_weapon")
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("4_inventory")
