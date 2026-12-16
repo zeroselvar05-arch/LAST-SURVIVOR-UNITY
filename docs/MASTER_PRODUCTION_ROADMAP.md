@@ -36,7 +36,7 @@ This roadmap is the execution source of truth. Each phase is planned before impl
 **Exit checks**
 - Production project imports cleanly.
 - All key scenes launch headlessly.
-- CI tests pass and debug APK export succeeds.
+- CI import, scene, progression, and content validation tests pass. APK export is deliberately disabled until the entire game reaches final completion.
 - No unresolved critical parse errors.
 
 ## Phase 1 — Core gameplay foundation
@@ -237,8 +237,8 @@ Before touching code:
 
 After implementation:
 1. Run the narrow test first.
-2. Run the complete CI suite and Android export.
-3. Inspect logs for warnings/errors; do not equate APK export with gameplay correctness.
+2. Run the complete CI suite. Do not export any APK during development; APK creation is reserved for the final completed-game release gate in Phase 8.
+3. Inspect logs for warnings/errors; passing automated checks does not by itself establish final-game readiness.
 4. Update status and roadmap checkboxes only with verified outcomes.
 5. If a test fails, stop adding features, diagnose the failure, fix it, and rerun.
 
@@ -255,3 +255,12 @@ After implementation:
 ## Current next action
 
 Fix the shrine puzzle test to match the authored clue order (Moon → River → Leaf), verify the Keeper Elin prerequisite and quest progression, then rerun the full workflow. Do not proceed to new puzzle content until the regression suite is green.
+
+
+## APK export hold (user requirement)
+
+- **No APK may be exported during development**, including debug, preview, or test APKs.
+- The Android APK export job has been removed from the development workflow.
+- Automated validation may continue without producing installable packages.
+- APK export is permitted only after all game content, visual production, UX/audio/accessibility, Android device validation, and release-engineering exit checks are complete and the game is ready for handoff.
+- Do not re-enable or manually invoke APK export before that final completion gate.
