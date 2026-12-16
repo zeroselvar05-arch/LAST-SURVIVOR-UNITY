@@ -33,6 +33,7 @@ func pickup_weapon(weapon_id: String) -> bool:
         return false
     if owned_weapons.size() >= slot_capacity:
         return false
+    _cancel_active_reload()
     _store_active_ammo()
     owned_weapons.append(weapon_id)
     active_index = owned_weapons.size() - 1
@@ -43,6 +44,7 @@ func pickup_weapon(weapon_id: String) -> bool:
 func switch_weapon(direction: int = 1) -> bool:
     if owned_weapons.size() < 2 or direction == 0:
         return false
+    _cancel_active_reload()
     _store_active_ammo()
     active_index = posmod(active_index + signi(direction), owned_weapons.size())
     _equip_active()
@@ -66,6 +68,10 @@ func add_ammo(amount: int) -> int:
     var accepted: int = weapon_node.add_reserve_ammo(amount)
     _store_active_ammo()
     return accepted
+
+func _cancel_active_reload() -> void:
+    if weapon_node != null and weapon_node.has_method("cancel_reload"):
+        weapon_node.cancel_reload()
 
 func _store_active_ammo() -> void:
     if weapon_node == null or owned_weapons.is_empty():
