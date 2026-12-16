@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "library_name": "OVERLORD Game Library",
+  "engine_selection": "open",
+  "categories": [
+    "engines",
+    "templates",
+    "characters",
+    "environments",
+    "animations",
+    "gameplay-systems",
+    "audio",
+    "vfx",
+    "ui",
+    "tools"
+  ],
+  "resources": [
+    {
+      "id": "quaternius-universal-base-characters",
+      "name": "Universal Base Characters",
+      "category": "characters",
+      "source_url": "https://quaternius.com/packs/universalbasecharacters.html",
+      "creator": "Quaternius",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "compatibility": "Engine-neutral FBX and glTF; humanoid rig; retargetable; verify import and mobile performance in the selected engine",
+      "status": "approved",
+      "access_scope": "Free subset available; use the pack page to confirm the exact download edition",
+      "notes": "Six stylized game-ready base models and modular hairstyles. Useful as prototype bases; not a finished anime art style. The source page identifies the pack as CC0 and lists FBX/glTF compatibility. No files copied into this repository."
+    },
+    {
+      "id": "quaternius-modular-character-outfits-fantasy",
+      "name": "Modular Character Outfits - Fantasy",
+      "category": "characters",
+      "source_url": "https://quaternius.com/packs/modularcharacteroutfitsfantasy.html",
+      "creator": "Quaternius",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "compatibility": "Designed for Quaternius Universal Base Characters; humanoid rig; FBX and glTF; verify import in selected engine",
+      "status": "approved",
+      "access_scope": "Free subset available; verify which outfit files are included before use",
+      "notes": "Twelve modular outfits made from 62 parts, with three texture variations each. Can support fantasy character prototyping; custom anime-specific design work will still be needed. Source page identifies CC0."
+    },
+    {
+      "id": "quaternius-stylized-nature-megakit",
+      "name": "Stylized Nature MegaKit",
+      "category": "environments",
+      "source_url": "https://quaternius.com/packs/stylizednaturemegakit",
+      "creator": "Quaternius",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "compatibility": "FBX, OBJ and glTF; source project integrations listed for Godot, Unity URP and Unreal; engine selection remains open",
+      "status": "approved",
+      "access_scope": "A portion is free; check the exact free subset on the pack page",
+      "notes": "116 stylized nature models including trees, plants, flowers, rocks and grass. Potential base for fantasy regions; visual consistency and Android optimization need evaluation. Source page identifies CC0."
+    },
+    {
+      "id": "polyhaven-cc0-library",
+      "name": "Poly Haven CC0 Library",
+      "category": "environments",
+      "source_url": "https://polyhaven.com/",
+      "creator": "Poly Haven contributors",
+      "license": "CC0 1.0",
+      "license_url": "https://polyhaven.com/en/license",
+      "compatibility": "Engine-neutral HDRI, PBR textures and 3D models; choose suitable resolutions and formats for Android",
+      "status": "approved",
+      "access_scope": "Public library; each asset page provides its files and metadata",
+      "notes": "Official license page states all assets are CC0, including commercial use and redistribution. Strong source for materials, skies and selected environment models; not a unified stylized-anime art pack, so curate carefully."
+    },
+    {
+      "id": "kenney-3d-platformer-starter-kit",
+      "name": "Starter Kit 3D Platformer",
+      "category": "templates",
+      "source_url": "https://github.com/EthannYakabuski/3dplatformerStarterKit",
+      "creator": "Kenney (template and included assets)",
+      "license": "MIT (source code); CC0 1.0 (included art and audio)",
+      "license_url": "https://github.com/EthannYakabuski/3dplatformerStarterKit/blob/main/LICENSE.md",
+      "compatibility": "Godot project; README says Godot 4.3 while project.godot metadata indicates 4.5 Forward Plus; version mismatch and Android renderer compatibility require validation",
+      "status": "candidate",
+      "access_scope": "Public GitHub repository; no binaries copied",
+      "notes": "Reusable learning/reference base for 3D character movement, camera controls, double jump, simple pickups, moving platforms, gamepad input and audio. Not a survival game, not anime-styled, and no touch-control or APK-export proof was found. Inspect and adapt only after a clean import and mobile performance check."
+    },
+    {
+      "id": "hayward-simplest-third-person-controller",
+      "name": "Simplest Third-Person Controller Example",
+      "category": "gameplay-systems",
+      "source_url": "https://github.com/HaywardMorihara/simplest-third-person-controller-example",
+      "creator": "Hayward Morihara",
+      "license": "CC0 1.0",
+      "license_url": "https://github.com/HaywardMorihara/simplest-third-person-controller-example/blob/main/LICENSE",
+      "compatibility": "Godot project; exact supported engine version needs verification; keyboard/gamepad input shown; no mobile touch or Android export validation found",
+      "status": "candidate",
+      "access_scope": "Public GitHub repository; no binaries copied",
+      "notes": "Small educational example for third-person camera and character movement. Its README explicitly says the simplest branch is not ready to serve as a game base and the template branch is still in development. Use as a reference only unless separately validated."
+    }
+  ]
+}

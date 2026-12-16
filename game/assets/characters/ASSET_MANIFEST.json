@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "runtime_loader": "res://scripts/anime_character_visual.gd",
+  "character_asset_pattern": "res://assets/characters/{character_id}/character.glb",
+  "shared_fallback_pattern": "res://assets/characters/shared/character.glb",
+  "required_root_type": "Node3D",
+  "recommended_skeleton": "humanoid",
+  "animation_player_clips": ["idle", "walk", "run"],
+  "scale_meters_per_unit": 1.0,
+  "assets": [],
+  "candidate_sources": [
+    {
+      "name": "Broadside2037 50 Free 3D Anime Characters",
+      "url": "https://broadside2037.itch.io/free-3d-anime-characters",
+      "license": "CC0 1.0 (creator profile statement; verify pack page on acquisition)",
+      "formats": ["GLB", "VRM", "FBX"],
+      "status": "candidate_not_imported"
+    },
+    {
+      "name": "Broadside2037 Cyberpunk Anime Pack",
+      "url": "https://broadside2037.itch.io/free-vrchat-avatars-cyberpunk",
+      "license": "CC0 1.0",
+      "formats": ["GLB", "VRM", "FBX"],
+      "status": "candidate_not_imported"
+    }
+  ]
+}

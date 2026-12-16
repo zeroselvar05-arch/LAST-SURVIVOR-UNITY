@@ -1,0 +1,39 @@
+name: Verdant Trial Safe Gameplay Test
+
+on:
+  push:
+    paths:
+      - "game/scripts/verdant_trial_manager.gd"
+      - "game/scenes/main.tscn"
+      - "game/tests/verdant_trial_smoke.gd"
+      - ".github/workflows/verdant-trial.yml"
+  pull_request:
+    paths:
+      - "game/scripts/verdant_trial_manager.gd"
+      - "game/scenes/main.tscn"
+      - "game/tests/verdant_trial_smoke.gd"
+      - ".github/workflows/verdant-trial.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verdant-trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.8
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
+            --output godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.8-stable_linux.x86_64
+          echo "$PWD/godot-bin" >> "$GITHUB_PATH"
+      - name: Import safe exploration project
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
+      - name: Test resonance gate collection and completion
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/verdant_trial_smoke.gd

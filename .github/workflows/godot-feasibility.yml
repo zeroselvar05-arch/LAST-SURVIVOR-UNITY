@@ -1,0 +1,125 @@
+name: Godot Feasibility Smoke Test
+
+on:
+  push:
+    paths:
+      - "prototypes/godot-android-feasibility/**"
+      - "game/**"
+      - ".github/workflows/godot-feasibility.yml"
+  pull_request:
+    paths:
+      - "prototypes/godot-android-feasibility/**"
+      - "game/**"
+      - ".github/workflows/godot-feasibility.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-feasibility-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  import-and-smoke-test:
+    name: Import and launch prototype headlessly
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download pinned Godot 4.8 stable
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
+            --output godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.8-stable_linux.x86_64
+          echo "$PWD/godot-bin" >> "$GITHUB_PATH"
+
+      - name: Import project resources
+        working-directory: prototypes/godot-android-feasibility
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Launch main scene smoke test
+        working-directory: prototypes/godot-android-feasibility
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
+
+      - name: Import production game project
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Launch production game smoke test
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
+
+      - name: Launch gameplay scene smoke test
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/main.tscn --quit-after 5
+
+      - name: Launch character selection screen smoke test
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/character_select_screen.tscn --quit-after 5
+
+      - name: Launch settings screen smoke test
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/settings_screen.tscn --quit-after 5
+
+      - name: Launch Battle Royale arena scene
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/battle_royale_arena.tscn --quit-after 5
+
+      - name: Test first quest and offline save progression
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/quest_progress_smoke.gd
+
+      - name: Test Battle Royale match flow
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_match_flow_smoke.gd
+
+      - name: Test Battle Royale safe-zone behavior
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_safe_zone_smoke.gd
+      - name: Test Battle Royale safe-zone visual
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_safe_zone_visual_smoke.gd
+
+      - name: Test Battle Royale combatant health and shield
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_combatant_smoke.gd
+
+      - name: Test Battle Royale loot collection and resource caps
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_loot_smoke.gd
+
+      - name: Test Battle Royale weapon inventory and switching
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_weapon_inventory_smoke.gd
+
+      - name: Test Battle Royale AI weapon firing
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_bot_combat_smoke.gd
+
+      - name: Test Battle Royale weapon reload lifecycle and ammo caps
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_weapon_reload_smoke.gd
+
+
+      - name: Test procedural anime character visuals
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/anime_character_visual_smoke.gd
+
+      - name: Upload Godot logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-feasibility-logs
+          path: |
+            prototypes/godot-android-feasibility/.godot/
+            game/.godot/
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Test Verdant Reach Battle Royale world assembly
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_world_smoke.gd
