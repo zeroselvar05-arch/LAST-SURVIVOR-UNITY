@@ -118,6 +118,30 @@ func _run_tests() -> void:
         return
     shrine_puzzle.queue_free()
 
+    var basin_script: Script = load("res://scripts/basin_route_puzzle.gd")
+    var basin_puzzle: Variant = basin_script.new()
+    basin_puzzle.marker_id = "mistfall_basin"
+    basin_puzzle.display_name = "Mistfall Basin"
+    basin_puzzle.discovery_text = "The basin route is restored."
+    root.add_child(basin_puzzle)
+    if not _check(not basin_puzzle.submit_light(0), "Incorrect basin light should reset the route"):
+        return
+    if not _check(basin_puzzle.submit_light(2), "Tide light should be accepted first"):
+        return
+    if not _check(basin_puzzle.submit_light(0), "Moon light should be accepted second"):
+        return
+    if not _check(basin_puzzle.submit_light(1), "Leaf light should complete the route"):
+        return
+    if not _check(progress.has_completed_quest_step("follow_lights"), "Aligned basin lights should complete the route step"):
+        return
+    if not _check(basin_puzzle.restore_beacon(), "Restored route should allow beacon activation"):
+        return
+    if not _check(progress.is_quest_completed("through_the_mist"), "Restored basin beacon should complete the basin quest"):
+        return
+    if not _check(progress.is_discovered("mistfall_basin"), "Restored basin should be added to the Atlas"):
+        return
+    basin_puzzle.queue_free()
+
     if not _check(progress.discover_marker("riverglass_crossing"), "First waymark should be added to the Atlas"):
         return
     progress.save_game()
