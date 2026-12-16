@@ -8,6 +8,8 @@ var move_touch_index: int = -1
 var look_touch_index: int = -1
 var jump_touch_index: int = -1
 var interact_touch_index: int = -1
+var ability_touch_index: int = -1
+var cycle_touch_index: int = -1
 var move_origin := Vector2.ZERO
 var move_vector := Vector2.ZERO
 var player: Node = null
@@ -30,7 +32,15 @@ func _begin_touch(event: InputEventScreenTouch) -> void:
     var point := event.position
     var jump_center := Vector2(size.x - 105.0, size.y - 105.0)
     var interact_center := Vector2(size.x - 105.0, size.y - 225.0)
-    if point.distance_to(jump_center) <= button_radius * 1.4 and jump_touch_index == -1:
+    var ability_center := Vector2(size.x - 105.0, size.y - 345.0)
+    var cycle_center := Vector2(size.x - 112.0, 104.0)
+    if point.distance_to(cycle_center) <= button_radius * 1.4 and cycle_touch_index == -1:
+        cycle_touch_index = event.index
+        CharacterAbilityManager.cycle_character()
+    elif point.distance_to(ability_center) <= button_radius * 1.4 and ability_touch_index == -1:
+        ability_touch_index = event.index
+        CharacterAbilityManager.activate_current_ability()
+    elif point.distance_to(jump_center) <= button_radius * 1.4 and jump_touch_index == -1:
         jump_touch_index = event.index
         Input.action_press("jump")
     elif point.distance_to(interact_center) <= button_radius * 1.4 and interact_touch_index == -1:
@@ -67,6 +77,10 @@ func _end_touch(index: int) -> void:
     if index == interact_touch_index:
         interact_touch_index = -1
         Input.action_release("interact")
+    if index == ability_touch_index:
+        ability_touch_index = -1
+    if index == cycle_touch_index:
+        cycle_touch_index = -1
     queue_redraw()
 
 func _apply_move_actions() -> void:
@@ -94,6 +108,14 @@ func _draw() -> void:
 
     var jump_center := Vector2(size.x - 105.0, size.y - 105.0)
     var interact_center := Vector2(size.x - 105.0, size.y - 225.0)
+    var ability_center := Vector2(size.x - 105.0, size.y - 345.0)
+    var cycle_center := Vector2(size.x - 112.0, 104.0)
+    draw_circle(cycle_center, button_radius, Color(0.08, 0.13, 0.17, 0.38))
+    draw_arc(cycle_center, button_radius, 0.0, TAU, 48, Color(0.76, 0.72, 0.92, 0.72), 3.0)
+    draw_string(ThemeDB.fallback_font, cycle_center + Vector2(-22.0, 6.0), "CHAR", HORIZONTAL_ALIGNMENT_CENTER, -1, 14, Color.WHITE)
+    draw_circle(ability_center, button_radius, Color(0.08, 0.13, 0.17, 0.38))
+    draw_arc(ability_center, button_radius, 0.0, TAU, 48, Color(0.92, 0.84, 0.60, 0.72), 3.0)
+    draw_string(ThemeDB.fallback_font, ability_center + Vector2(-23.0, 6.0), "SKILL", HORIZONTAL_ALIGNMENT_CENTER, -1, 14, Color.WHITE)
     draw_circle(interact_center, button_radius, Color(0.08, 0.13, 0.17, 0.38))
     draw_arc(interact_center, button_radius, 0.0, TAU, 48, Color(0.92, 0.84, 0.60, 0.72), 3.0)
     draw_string(ThemeDB.fallback_font, interact_center + Vector2(-25.0, 6.0), "ACT", HORIZONTAL_ALIGNMENT_CENTER, -1, 15, Color.WHITE)
