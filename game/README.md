@@ -21,8 +21,9 @@ This is the production project, separate from the isolated feasibility prototype
 
 ## Controls
 
-- Desktop: WASD / arrow keys to move, right mouse button to capture the camera, Space to jump, E to activate a nearby waymark.
-- Touch: left virtual joystick to move, drag the right side to look, ACT to record a waymark, JUMP to jump.
+- Desktop: WASD / arrow keys to move, right mouse button to capture the camera, Space to jump, E to interact, Q to use the current utility ability, C to cycle characters.
+- Touch: left virtual joystick to move, drag the right side to look, ACT to interact, JUMP to jump, SKILL to use the current utility ability, CHAR to cycle characters.
+- Aerin: Breeze Step; Rowan: Root Bridge; Sora: Echo Reveal; Nami: Tide Steps. These are traversal and discovery abilities, not combat abilities.
 
 Touch input is code-level implementation and still requires the consolidated Android device validation milestone.
 
@@ -32,7 +33,7 @@ Open this folder in Godot 4.8 stable, or use the repository's GitHub Actions wor
 
 The debug APK is not a release build. Never use the temporary CI debug key as a production signing identity.
 
-The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest's step order, unlock behavior, Atlas discovery, and save/reload persistence.
+The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest's step order, unlock behavior, Atlas discovery, reward persistence, four-character roster loading, character cycling, and selected-character save/reload.
 
 ## Content and assets
 
