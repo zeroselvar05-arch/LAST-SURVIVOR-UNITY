@@ -14,6 +14,8 @@ class_name BattleRoyaleBotController
 
 @onready var navigation_agent: NavigationAgent3D = get_node_or_null("NavigationAgent3D")
 @onready var combatant: Node = get_node_or_null("Combatant")
+@onready var inventory: Node = get_node_or_null("Inventory")
+@onready var weapon: Node = get_node_or_null("Weapon")
 
 var target: Node3D
 var _attack_cooldown: float = 0.0
@@ -40,7 +42,8 @@ func _physics_process(delta: float) -> void:
     if target != null and is_instance_valid(target):
         _engage_target(delta)
     else:
-        _patrol(delta)
+        if not _seek_loot(delta):
+            _patrol(delta)
     move_and_slide()
 
 func _acquire_target() -> void:
@@ -69,6 +72,45 @@ func _acquire_target() -> void:
             best_score = score
             target = candidate
     _cover_target = null
+
+func _seek_loot(delta: float) -> bool:
+    if inventory == null or combatant == null:
+        return false
+    var best_pickup: Area3D
+    var best_score := INF
+    for candidate in get_tree().get_nodes_in_group("battle_loot"):
+        if not candidate is Area3D or not is_instance_valid(candidate):
+            continue
+        var distance := global_position.distance_to(candidate.global_position)
+        if distance > detection_range * 1.8:
+            continue
+        var loot_type := int(candidate.get("loot_type"))
+        var useful := false
+        match loot_type:
+            0:
+                useful = float(combatant.get("current_health")) < float(combatant.get("maximum_health")) * 0.78
+            1:
+                useful = float(combatant.get("current_shield")) < float(combatant.get("maximum_shield")) * 0.78
+            2:
+                useful = weapon != null and int(weapon.get("reserve_ammo")) < int(weapon.get("maximum_reserve_ammo"))
+            3:
+                var owned: Array = inventory.get("owned_weapons")
+                useful = owned.size() < int(inventory.get("slot_capacity")) and not owned.has(str(candidate.get("display_name")).to_lower())
+        if not useful:
+            continue
+        var priority := 0.72 if loot_type == 0 else (0.9 if loot_type == 1 else 1.0)
+        var score := distance * priority
+        if score < best_score:
+            best_score = score
+            best_pickup = candidate
+    if best_pickup == null:
+        return false
+    if global_position.distance_to(best_pickup.global_position) <= 2.0:
+        if best_pickup.has_method("apply_to") and best_pickup.apply_to(self):
+            best_pickup.queue_free()
+        return true
+    _move_toward_position(best_pickup.global_position, delta, 0.82)
+    return true
 
 func _patrol(delta: float) -> void:
     _patrol_wait = maxf(0.0, _patrol_wait - delta)
@@ -117,6 +159,13 @@ func _engage_target(delta: float) -> void:
     offset.y = 0.0
     var distance := offset.length()
     var target_combatant := target.get_node_or_null("Combatant")
+    var effective_range := attack_range
+    var effective_damage := attack_damage
+    var effective_interval := attack_interval
+    if weapon != null:
+        effective_range = float(weapon.get("range_meters")) * 0.72
+        effective_damage = float(weapon.get("damage")) * 0.42
+        effective_interval = float(weapon.get("fire_interval")) * 2.2
     var health_ratio := 1.0
     if combatant != null:
         health_ratio = float(combatant.get("current_health")) / maxf(1.0, float(combatant.get("maximum_health")))
@@ -131,7 +180,7 @@ func _engage_target(delta: float) -> void:
         else:
             var retreat_position := _cover_target.global_position + (global_position - target.global_position).normalized() * 3.2
             _move_toward_position(retreat_position, delta, 0.9)
-    elif distance > attack_range:
+    elif distance > effective_range:
         _move_toward_position(target.global_position, delta)
     else:
         _strafe_clock += delta
@@ -143,9 +192,9 @@ func _engage_target(delta: float) -> void:
         velocity.x = move_toward(velocity.x, desired.x, move_speed * 3.0 * delta)
         velocity.z = move_toward(velocity.z, desired.z, move_speed * 3.0 * delta)
         if _attack_cooldown <= 0.0 and visible:
-            _attack_cooldown = maxf(attack_interval, 0.2)
+            _attack_cooldown = maxf(effective_interval, 0.2)
             if target_combatant != null and target_combatant.has_method("apply_damage"):
-                target_combatant.apply_damage(attack_damage, combatant_id)
+                target_combatant.apply_damage(effective_damage, combatant_id)
     if offset.length_squared() > 0.01:
         rotation.y = lerp_angle(rotation.y, atan2(-offset.x, -offset.z), minf(1.0, 7.0 * delta))
 
