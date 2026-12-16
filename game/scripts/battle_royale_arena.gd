@@ -83,6 +83,6 @@ func _spawn_bots() -> void:
         var health := Node.new()
         health.name = "Combatant"
         health.set_script(COMBATANT_SCRIPT)
-        health.combatant_id = bot.name
+        health.set("combatant_id", bot.name)
         bot.add_child(health)
         add_child(bot)
