@@ -14,6 +14,8 @@ This is the production project, separate from the isolated feasibility prototype
 - Procedurally assembled Verdant Reach blockout using primitive geometry.
 - Five landmark discovery areas loaded from the structured region content pack.
 - Atlas discovery progress saved locally in `user://last_survivor_save.json`.
+- First tutorial quest: meet Tavi, inspect Riverglass Crossing's stone marker, then activate it.
+- Data-driven quest progression and local persistence for completed quest steps and unlocks.
 - Android debug export preset for the public GitHub Actions build workflow.
 
 ## Controls
@@ -28,6 +30,8 @@ Touch input is code-level implementation and still requires the consolidated And
 Open this folder in Godot 4.8 stable, or use the repository's GitHub Actions workflow to export a debug APK. The workflow uses matching official Godot export templates, JDK 17, Android SDK components, and a temporary debug signing key.
 
 The debug APK is not a release build. Never use the temporary CI debug key as a production signing identity.
+
+The CI suite also runs `tests/quest_progress_smoke.gd` to verify the first quest's step order, unlock behavior, Atlas discovery, and save/reload persistence.
 
 ## Content and assets
 
