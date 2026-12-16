@@ -3,6 +3,8 @@ extends Node3D
 const DISCOVERY_SCRIPT = preload("res://scripts/discovery_marker.gd")
 const NPC_SCRIPT = preload("res://scripts/npc_interaction.gd")
 const QUEST_SEQUENCE_SCRIPT = preload("res://scripts/quest_sequence_interactable.gd")
+const CANOPY_LENS_SCRIPT = preload("res://scripts/canopy_lens_puzzle.gd")
+const PUZZLE_PAD_SCRIPT = preload("res://scripts/puzzle_pad.gd")
 
 const FOREST_DARK := Color(0.10, 0.22, 0.17)
 const FOREST_LIGHT := Color(0.20, 0.39, 0.27)
@@ -176,8 +178,54 @@ func _build_landmark(marker_id: String, marker_name: String, discovery_text: Str
         marker_shape.shape = sphere
         marker.add_child(marker_shape)
         landmark.add_child(marker)
+    elif marker_id == "canopy_observatory":
+        _create_canopy_lens_puzzle(landmark, marker_id, marker_name, discovery_text, beacon_instance)
     else:
         _create_quest_sequence(landmark, marker_id, marker_name, discovery_text, beacon_instance)
+
+func _create_canopy_lens_puzzle(parent: Node3D, marker_id: String, marker_name: String, discovery_text: String, beacon_instance: MeshInstance3D) -> void:
+    var puzzle := Area3D.new()
+    puzzle.name = "CanopyLensPuzzle"
+    puzzle.set_script(CANOPY_LENS_SCRIPT)
+    puzzle.set("marker_id", marker_id)
+    puzzle.set("display_name", marker_name)
+    puzzle.set("discovery_text", discovery_text)
+    puzzle.set("target_sequence", [1, 2, 0])
+    puzzle.set_meta("beacon_mesh", beacon_instance)
+    puzzle.position = Vector3(0, 1.4, 0)
+    puzzle.add_to_group("discoveries")
+    puzzle.add_to_group("interactables")
+
+    var puzzle_shape := CollisionShape3D.new()
+    var puzzle_sphere := SphereShape3D.new()
+    puzzle_sphere.radius = 8.0
+    puzzle_shape.shape = puzzle_sphere
+    puzzle.add_child(puzzle_shape)
+
+    var pad_specs: Array[Dictionary] = [
+        {"id": 0, "name": "Sky", "position": Vector3(-5.0, -1.1, 0.0), "color": Color(0.55, 0.78, 0.94)},
+        {"id": 1, "name": "Leaf", "position": Vector3(5.0, -1.1, 0.0), "color": Color(0.42, 0.72, 0.40)},
+        {"id": 2, "name": "Tide", "position": Vector3(0.0, -1.1, 5.0), "color": TURQUOISE}
+    ]
+    for spec in pad_specs:
+        var pad := Area3D.new()
+        pad.name = "LensPad_" + str(spec["name"])
+        pad.set_script(PUZZLE_PAD_SCRIPT)
+        pad.set("pad_id", int(spec["id"]))
+        pad.set("display_name", str(spec["name"]))
+        pad.position = spec["position"]
+
+        _add_mesh(pad, _box_mesh(Vector3(2.0, 0.38, 2.0)), _material(spec["color"]), Vector3(0, -0.12, 0))
+        _add_mesh(pad, _sphere_mesh(0.42), _glow_material(spec["color"]), Vector3(0, 0.55, 0))
+
+        var pad_shape := CollisionShape3D.new()
+        var pad_sphere := SphereShape3D.new()
+        pad_sphere.radius = 1.8
+        pad_shape.shape = pad_sphere
+        pad.add_child(pad_shape)
+        puzzle.add_child(pad)
+
+    parent.add_child(puzzle)
 
 func _create_quest_sequence(parent: Node3D, marker_id: String, marker_name: String, discovery_text: String, beacon_instance: MeshInstance3D) -> void:
     var sequence := Area3D.new()
