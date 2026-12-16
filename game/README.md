@@ -60,3 +60,16 @@ Battle controls: desktop uses right mouse button to capture the camera, left mou
 The arena currently uses a procedural greybox and capsule combatant placeholders. These establish the connected gameplay loop and are not final anime character art or final environment assets. The current bots are first-pass combat AI; navigation, cover tactics, animation, and advanced behavior remain to be developed.
 
 CI imports and launches the arena scene and runs dedicated match-flow, safe-zone, and combatant health tests. Passing headless tests confirms project/script/scene startup and tested logic, not full real-device gameplay or performance.
+
+
+### Battle Royale combat loop expansion
+
+The current arena slice now also includes:
+- Twelve distributed pickup points with health kits, shield cells, and ammunition crates.
+- Automatic proximity collection with no waste when a health/shield pool or ammunition reserve is already full.
+- Capped reserve ammunition and a reusable ammunition grant API.
+- Bot-versus-bot target acquisition in addition to player targeting, with eliminated actors excluded from target selection.
+- A final-circle phase transition when the roster reaches four living combatants.
+- A dedicated loot smoke test covering healing, shield restoration, ammunition capacity, duplicate collection protection, and full-health pickup rejection.
+
+These are functional greybox systems. Pickup presentation, balancing, loot rarity, tactical bot behavior, and final art remain active production work.
