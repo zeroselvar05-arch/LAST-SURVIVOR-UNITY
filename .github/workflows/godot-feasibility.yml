@@ -96,6 +96,10 @@ jobs:
         working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_weapon_inventory_smoke.gd
 
+      - name: Test Battle Royale AI weapon firing
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/battle_royale_bot_combat_smoke.gd
+
       - name: Upload Godot logs on failure
         if: failure()
         uses: actions/upload-artifact@v4
