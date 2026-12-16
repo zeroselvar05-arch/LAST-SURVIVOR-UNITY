@@ -1,7 +1,7 @@
 extends Area3D
 class_name BattleRoyaleLootPickup
 
-enum LootType { HEALTH, SHIELD, AMMO }
+enum LootType { HEALTH, SHIELD, AMMO, WEAPON }
 
 @export var loot_type: LootType = LootType.HEALTH
 @export_range(1.0, 100.0, 1.0) var amount: float = 25.0
@@ -29,9 +29,17 @@ func apply_to(actor: Node) -> bool:
             if combatant != null and combatant.has_method("restore_shield"):
                 restored = combatant.restore_shield(amount)
         LootType.AMMO:
-            var weapon := actor.get_node_or_null("Weapon")
-            if weapon != null and weapon.has_method("add_reserve_ammo"):
-                restored = float(weapon.add_reserve_ammo(int(amount)))
+            var inventory := actor.get_node_or_null("Inventory")
+            if inventory != null and inventory.has_method("add_ammo"):
+                restored = float(inventory.add_ammo(int(amount)))
+            else:
+                var weapon := actor.get_node_or_null("Weapon")
+                if weapon != null and weapon.has_method("add_reserve_ammo"):
+                    restored = float(weapon.add_reserve_ammo(int(amount)))
+        LootType.WEAPON:
+            var inventory := actor.get_node_or_null("Inventory")
+            if inventory != null and inventory.has_method("pickup_weapon"):
+                restored = 1.0 if inventory.pickup_weapon(display_name.to_lower()) else 0.0
     if restored <= 0.0:
         return false
     _collected = true
@@ -69,4 +77,6 @@ func _loot_color() -> Color:
             return Color(0.28, 0.72, 1.0)
         LootType.AMMO:
             return Color(1.0, 0.72, 0.22)
+        LootType.WEAPON:
+            return Color(0.82, 0.42, 1.0)
     return Color.WHITE
