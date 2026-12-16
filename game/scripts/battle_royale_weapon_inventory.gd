@@ -54,7 +54,10 @@ func get_active_weapon_id() -> String:
     return owned_weapons[active_index]
 
 func get_active_weapon_name() -> String:
-    var definition: Dictionary = WEAPON_DEFINITIONS.get(get_active_weapon_id(), {})
+    return get_weapon_name(get_active_weapon_id())
+
+func get_weapon_name(weapon_id: String) -> String:
+    var definition: Dictionary = WEAPON_DEFINITIONS.get(weapon_id, {})
     return str(definition.get("name", "UNARMED"))
 
 func add_ammo(amount: int) -> int:
