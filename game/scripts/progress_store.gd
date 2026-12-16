@@ -1,12 +1,14 @@
 extends Node
 
 const SAVE_PATH := "user://last_survivor_save.json"
-const SAVE_SCHEMA_VERSION := 4
+const SAVE_SCHEMA_VERSION := 5
 
 var discovered_markers: Array[String] = []
 var completed_quest_steps: Array[String] = []
 var completed_quests: Array[String] = []
 var unlocked_rewards: Array[String] = []
+var completed_trials: Array[String] = []
+var trial_best_times: Dictionary = {}
 var selected_character_id: String = "aerin"
 
 func _ready() -> void:
@@ -52,6 +54,23 @@ func unlock_reward(reward_id: String) -> bool:
 func has_unlocked_reward(reward_id: String) -> bool:
     return unlocked_rewards.has(reward_id)
 
+func complete_trial(trial_id: String, elapsed_seconds: float) -> bool:
+    if trial_id.is_empty() or elapsed_seconds <= 0.0:
+        return false
+    var previous := get_trial_best_time(trial_id)
+    if not completed_trials.has(trial_id):
+        completed_trials.append(trial_id)
+    if previous <= 0.0 or elapsed_seconds < previous:
+        trial_best_times[trial_id] = elapsed_seconds
+    save_game()
+    return previous <= 0.0 or elapsed_seconds < previous
+
+func has_completed_trial(trial_id: String) -> bool:
+    return completed_trials.has(trial_id)
+
+func get_trial_best_time(trial_id: String) -> float:
+    return float(trial_best_times.get(trial_id, 0.0))
+
 func set_selected_character_id(character_id: String) -> void:
     if character_id.is_empty() or selected_character_id == character_id:
         return
@@ -72,6 +91,8 @@ func reset_progress() -> void:
     completed_quest_steps.clear()
     completed_quests.clear()
     unlocked_rewards.clear()
+    completed_trials.clear()
+    trial_best_times.clear()
     save_game()
 
 func save_game() -> void:
@@ -85,6 +106,8 @@ func save_game() -> void:
         "completed_quest_steps": completed_quest_steps,
         "completed_quests": completed_quests,
         "unlocked_rewards": unlocked_rewards,
+        "completed_trials": completed_trials,
+        "trial_best_times": trial_best_times,
         "selected_character_id": selected_character_id
     }
     file.store_string(JSON.stringify(payload))
@@ -94,6 +117,8 @@ func load_game() -> void:
     completed_quest_steps.clear()
     completed_quests.clear()
     unlocked_rewards.clear()
+    completed_trials.clear()
+    trial_best_times.clear()
     selected_character_id = "aerin"
     if not FileAccess.file_exists(SAVE_PATH):
         return
@@ -117,6 +142,14 @@ func load_game() -> void:
         _append_valid_strings(unlocked_rewards, parsed.get("unlocked_rewards", []))
     if schema_version >= 4:
         selected_character_id = str(parsed.get("selected_character_id", "aerin"))
+    if schema_version >= 5:
+        _append_valid_strings(completed_trials, parsed.get("completed_trials", []))
+        var saved_times = parsed.get("trial_best_times", {})
+        if typeof(saved_times) == TYPE_DICTIONARY:
+            for trial_id in saved_times:
+                var seconds := float(saved_times[trial_id])
+                if typeof(trial_id) == TYPE_STRING and seconds > 0.0:
+                    trial_best_times[trial_id] = seconds
 
 func _append_valid_strings(target: Array[String], values: Variant) -> void:
     if typeof(values) != TYPE_ARRAY:
