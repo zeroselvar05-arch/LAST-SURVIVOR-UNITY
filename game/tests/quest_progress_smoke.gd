@@ -1,0 +1,63 @@
+extends SceneTree
+
+func _initialize() -> void:
+    call_deferred("_run_tests")
+
+func _run_tests() -> void:
+    await process_frame
+    var progress := root.get_node_or_null("ProgressStore")
+    var quest_manager := root.get_node_or_null("QuestManager")
+    if not _check(progress != null, "ProgressStore autoload is missing"):
+        return
+    if not _check(quest_manager != null, "QuestManager autoload is missing"):
+        return
+
+    progress.discovered_markers.clear()
+    progress.completed_quest_steps.clear()
+    progress.completed_quests.clear()
+    progress.save_game()
+
+    if not _check(quest_manager.get_current_quest_name() == "The First Waymark", "First tutorial quest should be active"):
+        return
+    if not _check(quest_manager.get_current_objective() == "Speak with Tavi at Riverglass Crossing.", "First objective should direct the player to Tavi"):
+        return
+
+    if not _check(quest_manager.complete_step("meet_tavi"), "Tavi step should complete once"):
+        return
+    if not _check(not quest_manager.complete_step("meet_tavi"), "A completed quest step must not complete twice"):
+        return
+    if not _check(quest_manager.get_current_objective() == "Inspect the old stone marker beside the river.", "Quest should advance to marker inspection"):
+        return
+
+    if not _check(quest_manager.complete_step("inspect_marker"), "Marker inspection step should complete"):
+        return
+    if not _check(quest_manager.get_current_objective() == "Activate the marker and record the discovery in the Atlas.", "Quest should advance to waymark activation"):
+        return
+
+    if not _check(quest_manager.complete_step("activate_waymark"), "Waymark activation step should complete"):
+        return
+    if not _check(progress.is_quest_completed("first_waymark"), "First Waymark quest should complete after its three steps"):
+        return
+    if not _check(quest_manager.get_current_quest_name() == "Eyes Above the Canopy", "Next quest should unlock after the first quest"):
+        return
+
+    if not _check(progress.discover_marker("riverglass_crossing"), "First waymark should be added to the Atlas"):
+        return
+    progress.save_game()
+    progress.load_game()
+    if not _check(progress.is_discovered("riverglass_crossing"), "Atlas discovery should survive save and reload"):
+        return
+    if not _check(progress.is_quest_completed("first_waymark"), "Quest completion should survive save and reload"):
+        return
+    if not _check(progress.has_completed_quest_step("inspect_marker"), "Quest step progress should survive save and reload"):
+        return
+
+    print("PASS: first quest progression, unlocks, Atlas discovery, and offline save/reload.")
+    quit(0)
+
+func _check(condition: bool, message: String) -> bool:
+    if not condition:
+        push_error("FAIL: " + message)
+        quit(1)
+        return false
+    return true
