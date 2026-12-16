@@ -67,3 +67,51 @@ This record compares practical ways to author a 3D Android game when the project
 ## Decision
 
 **OPEN — no engine or workspace is approved.** This document records research, not a final selection, installation, working build, or APK delivery.
+
+
+## Additional finding: GitHub Actions as a remote APK build worker
+
+A browser-accessible editor and a remote build worker solve different problems. GitHub Actions can provide the second part without requiring the owner to install an Android SDK or own a computer.
+
+- Official billing guidance says standard GitHub-hosted runners are free and unlimited for public repositories. This applies to standard runner labels such as `ubuntu-latest`; larger runners are not included in that rule.
+- The current standard Ubuntu runner documentation lists a 4-CPU, 16-GB RAM virtual machine with 14 GB SSD for `ubuntu-latest`.
+- Godot's official command-line documentation explicitly supports headless export for CI, including an Android export command using a named Android export preset.
+- Godot's Android export documentation explains that an Android export preset and matching export templates/configuration are required. Release signing credentials must be handled as protected secrets and must never be committed to the repository.
+- GitHub Codespaces is not a truly unlimited free computer: personal accounts receive monthly included compute and storage quotas, and access to billable usage can be restricted when the quota is exhausted unless billing is configured.
+
+Official sources:
+- GitHub Actions billing: https://docs.github.com/en/actions/concepts/billing-and-usage
+- Standard runner specifications: https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job
+- Godot command-line export for CI: https://docs.godotengine.org/en/latest/tutorials/editor/command_line_tutorial.html
+- Godot Android export requirements: https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html
+- Codespaces included usage: https://docs.github.com/en/codespaces/troubleshooting/troubleshooting-included-usage
+
+### What this means for LAST SURVIVOR
+
+The most promising low-cost architecture is a **hybrid workflow**, not a claim that one website is a complete game-development computer:
+
+1. Use an Android-native editor for visual scene and asset work if the phone workflow passes the usability gate.
+2. Keep the project source and version history in the existing GitHub repository.
+3. Use GitHub Actions on the public repository as a repeatable remote build worker once a real engine project, export preset, and pinned tool versions exist.
+4. Publish the APK as a short-retention workflow artifact for download and final installation checks.
+5. Keep the build workflow manual or triggered by deliberate project changes; avoid unnecessary scheduled APK builds.
+
+This does not remove the need for an editor capable of creating and maintaining the game project. GitHub Actions is a build service, not a visual game editor. Nor does it prove that a full game build will fit within runner disk, memory, or execution constraints; that must be measured with the first representative project.
+
+### Current repository evidence
+
+- The existing Game Library automation workflow ran successfully on the current pull-request head `c37bb42f11d05050680243085bac2086ef914ec1` (run `49736865622`, conclusion `success`).
+- That workflow only validates the resource catalog and uploads its JSON index. It does **not** build a game or APK.
+- Pull request #1 remains open and unmerged. The working branch is `feature/overlord-game-library-automation`, targeting `production/unity-foundation`.
+
+### Revised assessment
+
+| Need | Best-supported route at this stage |
+|---|---|
+| Visual 3D authoring without a PC | Godot Android Editor remains the leading candidate, subject to a neutral project test |
+| Browser-only visual authoring | PlayCanvas is a candidate for web output, but a native APK route remains unproven |
+| Remote repeatable Android build | A project-owned GitHub Actions workflow is promising for this public repository |
+| Free, persistent cloud computer for everyday editing | Not established; Codespaces free usage is quota-limited |
+| Complete production pipeline | Not yet proven; engine/editor usability, project sync, export preset, CI build, and final APK installation all remain gates |
+
+**Decision remains OPEN.** The next implementation-enabling task is to create a minimal, isolated Godot Android project only after confirming the target editor/version and then add a project-owned CI export workflow. Do not add an APK workflow to the current repository until the actual project structure and export preset exist; a placeholder workflow would give false confidence.
