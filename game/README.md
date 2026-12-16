@@ -114,3 +114,12 @@ The weapon profiles now apply distinct handling: the Vanguard AR and Phantom SMG
 - Shotgun shell damage is divided across pellets, so the total damage at a perfect close-range hit remains bounded by its profile.
 - Player input now respects automatic versus semi-auto/pump-action trigger behavior.
 - CI verifies the shotgun pellet count, spread, and pump-action configuration alongside existing inventory and ammo tests.
+
+
+### Distinct weapon handling pass
+
+- Added per-profile spread, recoil accumulation/recovery, pellet count, and trigger mode.
+- AR and SMG support automatic fire with different handling; DMR requires individual trigger presses; shotgun uses pump-action cadence and eight-pellet spread.
+- Shotgun shell damage is divided across pellets, so the total damage at a perfect close-range hit remains bounded by its profile.
+- Player input now respects automatic versus semi-auto/pump-action trigger behavior.
+- CI verifies the shotgun pellet count, spread, and pump-action configuration alongside existing inventory and ammo tests.
