@@ -124,6 +124,8 @@ func _run_tests() -> void:
     basin_puzzle.display_name = "Mistfall Basin"
     basin_puzzle.discovery_text = "The basin route is restored."
     root.add_child(basin_puzzle)
+    if not _check(quest_manager.complete_step("enter_basin"), "Entering Mistfall Basin should begin its quest"):
+        return
     if not _check(not basin_puzzle.submit_light(0), "Incorrect basin light should reset the route"):
         return
     if not _check(basin_puzzle.submit_light(2), "Tide light should be accepted first"):
