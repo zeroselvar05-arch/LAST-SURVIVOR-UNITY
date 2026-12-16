@@ -1,0 +1,209 @@
+extends Node3D
+
+const DISCOVERY_SCRIPT = preload("res://scripts/discovery_marker.gd")
+
+const FOREST_DARK := Color(0.10, 0.22, 0.17)
+const FOREST_LIGHT := Color(0.20, 0.39, 0.27)
+const STONE := Color(0.52, 0.49, 0.39)
+const STONE_LIGHT := Color(0.69, 0.65, 0.51)
+const WATER := Color(0.08, 0.48, 0.56)
+const TURQUOISE := Color(0.18, 0.76, 0.78)
+const GOLD := Color(0.92, 0.72, 0.32)
+
+func _ready() -> void:
+    _create_environment()
+    _create_ground()
+    _create_river()
+    _create_trees()
+    _load_landmarks()
+
+func _create_environment() -> void:
+    var environment := Environment.new()
+    environment.background_mode = Environment.BG_COLOR
+    environment.background_color = Color(0.48, 0.67, 0.69)
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    environment.ambient_light_color = Color(0.78, 0.88, 0.80)
+    environment.ambient_light_energy = 0.72
+    var world_environment := WorldEnvironment.new()
+    world_environment.environment = environment
+    add_child(world_environment)
+
+    var sun := DirectionalLight3D.new()
+    sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(-32.0), 0.0)
+    sun.light_energy = 1.0
+    sun.shadow_enabled = false
+    add_child(sun)
+
+func _create_ground() -> void:
+    var ground := StaticBody3D.new()
+    ground.name = "ForestFloor"
+    ground.position.y = -0.55
+    var ground_mesh := BoxMesh.new()
+    ground_mesh.size = Vector3(120.0, 1.0, 120.0)
+    _add_mesh(ground, ground_mesh, _material(FOREST_DARK), Vector3.ZERO)
+
+    var collision := CollisionShape3D.new()
+    var shape := BoxShape3D.new()
+    shape.size = Vector3(120.0, 1.0, 120.0)
+    collision.shape = shape
+    ground.add_child(collision)
+    add_child(ground)
+
+func _create_river() -> void:
+    var river_mesh := BoxMesh.new()
+    river_mesh.size = Vector3(10.0, 0.08, 82.0)
+    _add_mesh(self, river_mesh, _material(WATER), Vector3(0.0, 0.02, -2.0))
+
+    var bridge_mesh := BoxMesh.new()
+    bridge_mesh.size = Vector3(14.0, 0.55, 6.0)
+    _add_mesh(self, bridge_mesh, _material(STONE_LIGHT), Vector3(0.0, 0.30, -2.0))
+
+    for x in [-6.0, 6.0]:
+        _add_mesh(self, _cylinder_mesh(0.55, 2.0), _material(STONE), Vector3(x, 1.0, -2.0))
+
+func _create_trees() -> void:
+    var positions: Array[Vector3] = [
+        Vector3(-42, 0, -42), Vector3(-28, 0, -46), Vector3(24, 0, -48),
+        Vector3(43, 0, -34), Vector3(-47, 0, -12), Vector3(47, 0, 8),
+        Vector3(-44, 0, 30), Vector3(-26, 0, 45), Vector3(18, 0, 46),
+        Vector3(43, 0, 38), Vector3(-18, 0, -12), Vector3(18, 0, 12)
+    ]
+    for index in range(positions.size()):
+        _add_tree(positions[index], 1.0 + float(index % 3) * 0.18)
+
+func _add_tree(origin: Vector3, scale_value: float) -> void:
+    var trunk := _cylinder_mesh(0.55 * scale_value, 5.0 * scale_value)
+    _add_mesh(self, trunk, _material(STONE), origin + Vector3(0, 2.5 * scale_value, 0))
+    var crown := SphereMesh.new()
+    crown.radius = 2.6 * scale_value
+    crown.height = 4.8 * scale_value
+    _add_mesh(self, crown, _material(FOREST_LIGHT), origin + Vector3(0, 5.3 * scale_value, 0))
+
+func _load_landmarks() -> void:
+    var file := FileAccess.open("res://data/verdant_reach.json", FileAccess.READ)
+    if file == null:
+        push_error("Could not open Verdant Reach content data.")
+        return
+    var data = JSON.parse_string(file.get_as_text())
+    if typeof(data) != TYPE_DICTIONARY:
+        push_error("Verdant Reach content data is invalid.")
+        return
+    var region: Dictionary = data.get("region", {})
+    var landmarks: Array = region.get("landmarks", [])
+    for item in landmarks:
+        if typeof(item) != TYPE_DICTIONARY:
+            continue
+        var marker_id := str(item.get("id", ""))
+        var marker_name := str(item.get("name", "Unknown Waymark"))
+        var discovery_text := str(item.get("discovery", "A new location has been recorded."))
+        _build_landmark(marker_id, marker_name, discovery_text, _landmark_position(marker_id))
+
+func _landmark_position(marker_id: String) -> Vector3:
+    match marker_id:
+        "riverglass_crossing":
+            return Vector3(0, 0, -2)
+        "canopy_observatory":
+            return Vector3(-28, 0, -28)
+        "forgotten_shrine":
+            return Vector3(28, 0, -24)
+        "mistfall_basin":
+            return Vector3(28, 0, 28)
+        "great_root":
+            return Vector3(0, 0, -48)
+        _:
+            return Vector3.ZERO
+
+func _build_landmark(marker_id: String, marker_name: String, discovery_text: String, origin: Vector3) -> void:
+    var landmark := Node3D.new()
+    landmark.name = marker_id
+    landmark.position = origin
+    add_child(landmark)
+
+    match marker_id:
+        "riverglass_crossing":
+            _add_mesh(landmark, _box_mesh(Vector3(9, 0.5, 7)), _material(STONE_LIGHT), Vector3(0, 0.25, 0))
+            for x in [-4.0, 4.0]:
+                _add_mesh(landmark, _cylinder_mesh(0.45, 3.0), _material(STONE), Vector3(x, 1.5, -1.0))
+            _add_mesh(landmark, _sphere_mesh(0.9), _glow_material(TURQUOISE), Vector3(0, 2.3, 0))
+        "canopy_observatory":
+            _add_mesh(landmark, _cylinder_mesh(3.0, 10.0), _material(STONE), Vector3(0, 5.0, 0))
+            _add_mesh(landmark, _cylinder_mesh(5.0, 1.0), _material(STONE_LIGHT), Vector3(0, 9.5, 0))
+            _add_mesh(landmark, _cylinder_mesh(3.8, 2.2, 0.5), _material(GOLD), Vector3(0, 11.1, 0))
+            _add_mesh(landmark, _sphere_mesh(0.8), _glow_material(GOLD), Vector3(0, 13.0, 0))
+        "forgotten_shrine":
+            _add_mesh(landmark, _box_mesh(Vector3(14, 0.8, 10)), _material(STONE_LIGHT), Vector3(0, 0.4, 0))
+            for x in [-5.0, 5.0]:
+                for z in [-3.0, 3.0]:
+                    _add_mesh(landmark, _cylinder_mesh(0.55, 5.0), _material(STONE), Vector3(x, 2.9, z))
+            _add_mesh(landmark, _box_mesh(Vector3(13, 0.8, 9)), _material(STONE), Vector3(0, 5.6, 0))
+            _add_mesh(landmark, _sphere_mesh(0.85), _glow_material(Color(0.68, 0.52, 0.92)), Vector3(0, 3.0, 0))
+        "mistfall_basin":
+            _add_mesh(landmark, _cylinder_mesh(10.0, 0.18), _material(WATER), Vector3(0, 0.08, 0))
+            for angle in range(0, 360, 45):
+                var radians := deg_to_rad(float(angle))
+                var rock_position := Vector3(cos(radians) * 10.0, 1.0, sin(radians) * 10.0)
+                _add_mesh(landmark, _sphere_mesh(2.0), _material(STONE), rock_position)
+            _add_mesh(landmark, _sphere_mesh(0.9), _glow_material(TURQUOISE), Vector3(0, 2.2, 0))
+        "great_root":
+            _add_mesh(landmark, _cylinder_mesh(1.2, 15.0), _material(STONE), Vector3(-5.0, 7.5, 0), Vector3(0, 0, deg_to_rad(-12.0)))
+            _add_mesh(landmark, _cylinder_mesh(1.2, 15.0), _material(STONE), Vector3(5.0, 7.5, 0), Vector3(0, 0, deg_to_rad(12.0)))
+            _add_mesh(landmark, _cylinder_mesh(1.6, 13.0), _material(FOREST_LIGHT), Vector3(0, 14.0, 0), Vector3(0, 0, deg_to_rad(90.0)))
+            _add_mesh(landmark, _sphere_mesh(1.2), _glow_material(GOLD), Vector3(0, 13.0, 0))
+
+    var beacon := _sphere_mesh(0.55)
+    _add_mesh(landmark, beacon, _glow_material(GOLD), Vector3(0, 2.0, 0))
+
+    var marker := Area3D.new()
+    marker.name = "AtlasDiscovery"
+    marker.set_script(DISCOVERY_SCRIPT)
+    marker.set("marker_id", marker_id)
+    marker.set("display_name", marker_name)
+    marker.set("discovery_text", discovery_text)
+    marker.position = Vector3(0, 1.4, 0)
+    marker.add_to_group("discoveries")
+    var marker_shape := CollisionShape3D.new()
+    var sphere := SphereShape3D.new()
+    sphere.radius = 5.0
+    marker_shape.shape = sphere
+    marker.add_child(marker_shape)
+    landmark.add_child(marker)
+
+func _material(color: Color) -> StandardMaterial3D:
+    var material := StandardMaterial3D.new()
+    material.albedo_color = color
+    material.roughness = 0.9
+    return material
+
+func _glow_material(color: Color) -> StandardMaterial3D:
+    var material := _material(color)
+    material.emission_enabled = true
+    material.emission = color
+    material.emission_energy_multiplier = 0.7
+    return material
+
+func _box_mesh(size: Vector3) -> BoxMesh:
+    var mesh := BoxMesh.new()
+    mesh.size = size
+    return mesh
+
+func _cylinder_mesh(radius: float, height: float, top_radius: float = -1.0) -> CylinderMesh:
+    var mesh := CylinderMesh.new()
+    mesh.bottom_radius = radius
+    mesh.top_radius = radius if top_radius < 0.0 else top_radius
+    mesh.height = height
+    return mesh
+
+func _sphere_mesh(radius: float) -> SphereMesh:
+    var mesh := SphereMesh.new()
+    mesh.radius = radius
+    mesh.height = radius * 2.0
+    return mesh
+
+func _add_mesh(parent: Node3D, mesh: Mesh, material: Material, local_position: Vector3, local_rotation: Vector3 = Vector3.ZERO) -> MeshInstance3D:
+    var instance := MeshInstance3D.new()
+    instance.mesh = mesh
+    instance.material_override = material
+    instance.position = local_position
+    instance.rotation = local_rotation
+    parent.add_child(instance)
+    return instance
