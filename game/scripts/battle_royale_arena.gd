@@ -93,6 +93,10 @@ func _build_environment() -> void:
     environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     environment.ambient_light_color = Color(0.63, 0.73, 0.82)
     environment.ambient_light_energy = 0.8
+    environment.fog_enabled = true
+    environment.fog_light_color = Color(0.48, 0.62, 0.54)
+    environment.fog_density = 0.0018
+    environment.fog_sky_affect = 0.25
     var world := WorldEnvironment.new()
     world.environment = environment
     add_child(world)
