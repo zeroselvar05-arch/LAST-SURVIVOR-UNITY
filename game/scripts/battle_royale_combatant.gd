@@ -14,13 +14,15 @@ var current_shield: float
 var is_eliminated: bool = false
 
 func _ready() -> void:
+    maximum_health = maxf(1.0, maximum_health)
+    maximum_shield = maxf(0.0, maximum_shield)
     current_health = maximum_health
     current_shield = maximum_shield
     health_changed.emit(current_health, maximum_health)
     shield_changed.emit(current_shield, maximum_shield)
 
 func apply_damage(amount: float, attacker_id: String = "") -> float:
-    if is_eliminated or amount <= 0.0:
+    if is_eliminated or not is_finite(amount) or amount <= 0.0:
         return 0.0
     var remaining := amount
     var shield_damage := minf(current_shield, remaining)
@@ -38,7 +40,7 @@ func apply_damage(amount: float, attacker_id: String = "") -> float:
     return shield_damage + health_damage
 
 func restore_health(amount: float) -> float:
-    if is_eliminated or amount <= 0.0:
+    if is_eliminated or not is_finite(amount) or amount <= 0.0:
         return 0.0
     var restored := minf(amount, maximum_health - current_health)
     current_health += restored
@@ -47,7 +49,7 @@ func restore_health(amount: float) -> float:
     return restored
 
 func restore_shield(amount: float) -> float:
-    if is_eliminated or amount <= 0.0:
+    if is_eliminated or not is_finite(amount) or amount <= 0.0:
         return 0.0
     var restored := minf(amount, maximum_shield - current_shield)
     current_shield += restored
