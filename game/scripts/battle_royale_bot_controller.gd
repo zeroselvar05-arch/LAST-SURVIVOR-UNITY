@@ -70,7 +70,7 @@ func _engage_target(delta: float) -> void:
     else:
         velocity.x = move_toward(velocity.x, 0.0, move_speed * delta * 3.0)
         velocity.z = move_toward(velocity.z, 0.0, move_speed * delta * 3.0)
-        if _attack_cooldown <= 0.0:
+        if _attack_cooldown <= 0.0 and _has_line_of_sight(target):
             _attack_cooldown = maxf(attack_interval, 0.2)
             var target_combatant := target.get_node_or_null("Combatant")
             if target_combatant != null and target_combatant.has_method("apply_damage"):
@@ -80,3 +80,23 @@ func _engage_target(delta: float) -> void:
 
 func _on_eliminated(_id: String, _attacker_id: String) -> void:
     queue_free()
+
+func _has_line_of_sight(target_actor: Node3D) -> bool:
+    if target_actor == null or not is_instance_valid(target_actor):
+        return false
+    var space_state := get_world_3d().direct_space_state
+    var origin := global_position + Vector3.UP * 0.8
+    var destination := target_actor.global_position + Vector3.UP * 0.8
+    var query := PhysicsRayQueryParameters3D.create(origin, destination)
+    query.exclude = [get_rid()]
+    query.collide_with_areas = false
+    query.collide_with_bodies = true
+    var hit := space_state.intersect_ray(query)
+    if hit.is_empty():
+        return true
+    var collider: Object = hit.get("collider")
+    if collider == target_actor:
+        return true
+    if collider is Node and target_actor.is_ancestor_of(collider):
+        return true
+    return false
