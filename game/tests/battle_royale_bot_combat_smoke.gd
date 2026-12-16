@@ -43,8 +43,10 @@ func _run() -> void:
 
     root.add_child(bot)
     root.add_child(target)
+    await physics_frame
     await process_frame
     bot.set("target", target)
+    await physics_frame
     bot._engage_target(0.016)
     await physics_frame
 
