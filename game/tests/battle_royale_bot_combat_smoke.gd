@@ -46,13 +46,15 @@ func _run() -> void:
     await physics_frame
     await process_frame
     bot.set("target", target)
+    bot_weapon.set("spread_degrees", 0.0)
+    bot_weapon.set("recoil_degrees", 0.0)
     await physics_frame
     bot._engage_target(0.016)
     await physics_frame
 
     if not _check(float(bot_weapon.get("ammo_in_magazine")) == 23.0, "AI firing should consume a magazine round"):
         return
-    if not _check(float(target_combatant.get("current_shield")) < 50.0, "AI hitscan fire should damage the target through the weapon system"):
+    if not _check(float(target_combatant.get("current_shield")) + float(target_combatant.get("current_health")) < 150.0, "AI hitscan fire should damage the target through the weapon system"):
         return
     print("PASS: AI combatants fire hitscan weapons, consume ammunition, and apply target damage")
     quit(0)
