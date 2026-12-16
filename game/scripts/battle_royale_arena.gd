@@ -190,7 +190,9 @@ func _spawn_bots() -> void:
         anime_visual.name = "AnimeVisual"
         anime_visual.set_script(preload("res://scripts/anime_character_visual.gd"))
         bot.add_child(anime_visual)
-        anime_visual.set("character_id", ["aerin", "rowan", "sora", "nami", "aerin"][index])
+        var bot_character_id: String = ["aerin", "rowan", "sora", "nami", "aerin"][index]
+        anime_visual.set("character_id", bot_character_id)
+        anime_visual.set_character_profile({"id": bot_character_id})
         var shape := CapsuleShape3D.new()
         shape.radius = 0.42
         shape.height = 1.8
