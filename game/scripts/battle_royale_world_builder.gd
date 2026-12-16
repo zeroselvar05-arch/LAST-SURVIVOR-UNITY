@@ -89,6 +89,7 @@ func _build_landmarks() -> void:
     var root := Node3D.new()
     root.name = "Landmark_GreatRoot"
     root.add_to_group("battle_landmarks")
+    root.set_meta("landmark_id", "great_root")
     root.position = Vector3(0, 0, -17)
     add_child(root)
     var bark := _mat("ancient_bark", Color(0.28, 0.20, 0.13))
@@ -140,6 +141,8 @@ func _build_landmarks() -> void:
     var basin := MeshInstance3D.new()
     basin.name = "Landmark_Mistfall_Basin"
     basin.add_to_group("battle_water")
+    basin.add_to_group("battle_landmarks")
+    basin.set_meta("landmark_id", "mistfall_basin")
     var basin_mesh := CylinderMesh.new()
     basin_mesh.top_radius = 10
     basin_mesh.bottom_radius = 10
@@ -228,6 +231,9 @@ func _rock(node_name: String, p: Vector3, dimensions: Vector3, color: Color, cov
     var body := StaticBody3D.new()
     body.name = node_name
     body.position = p
+    if node_name.begins_with("Landmark_"):
+        body.add_to_group("battle_landmarks")
+        body.set_meta("landmark_id", node_name) 
     if cover:
         body.add_to_group("battle_cover")
     var visual := MeshInstance3D.new()
