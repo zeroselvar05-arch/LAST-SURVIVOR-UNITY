@@ -26,19 +26,40 @@ func _ready() -> void:
 
 func _create_environment() -> void:
     var environment := Environment.new()
-    environment.background_mode = Environment.BG_COLOR
-    environment.background_color = Color(0.48, 0.67, 0.69)
-    environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    environment.ambient_light_color = Color(0.78, 0.88, 0.80)
-    environment.ambient_light_energy = 0.72
+    var sky := Sky.new()
+    var sky_material := ProceduralSkyMaterial.new()
+    sky_material.sky_top_color = Color(0.12, 0.28, 0.39)
+    sky_material.sky_horizon_color = Color(0.62, 0.78, 0.77)
+    sky_material.ground_bottom_color = Color(0.055, 0.12, 0.105)
+    sky_material.ground_horizon_color = Color(0.28, 0.42, 0.34)
+    sky_material.sun_angle_max = 18.0
+    sky.sky_material = sky_material
+    environment.background_mode = Environment.BG_SKY
+    environment.sky = sky
+    environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+    environment.ambient_light_energy = 0.82
+    environment.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
+    environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+    environment.tonemap_exposure = 1.05
+    environment.tonemap_white = 5.0
+    environment.fog_enabled = true
+    environment.fog_light_color = Color(0.55, 0.72, 0.69)
+    environment.fog_density = 0.006
+    environment.fog_sky_affect = 0.7
+    environment.glow_enabled = true
+    environment.glow_intensity = 0.42
+    environment.glow_strength = 0.55
+    environment.glow_bloom = 0.08
     var world_environment := WorldEnvironment.new()
     world_environment.environment = environment
     add_child(world_environment)
 
     var sun := DirectionalLight3D.new()
     sun.rotation = Vector3(deg_to_rad(-48.0), deg_to_rad(-32.0), 0.0)
-    sun.light_energy = 1.0
-    sun.shadow_enabled = false
+    sun.light_color = Color(1.0, 0.88, 0.72)
+    sun.light_energy = 1.15
+    sun.shadow_enabled = true
+    sun.directional_shadow_max_distance = 85.0
     add_child(sun)
 
 func _create_ground() -> void:
@@ -79,12 +100,50 @@ func _create_trees() -> void:
         _add_tree(positions[index], 1.0 + float(index % 3) * 0.18)
 
 func _add_tree(origin: Vector3, scale_value: float) -> void:
-    var trunk := _cylinder_mesh(0.55 * scale_value, 5.0 * scale_value)
-    _add_mesh(self, trunk, _material(STONE), origin + Vector3(0, 2.5 * scale_value, 0))
-    var crown := SphereMesh.new()
-    crown.radius = 2.6 * scale_value
-    crown.height = 4.8 * scale_value
-    _add_mesh(self, crown, _material(FOREST_LIGHT), origin + Vector3(0, 5.3 * scale_value, 0))
+    var bark := _material(Color(0.25, 0.19, 0.13))
+    bark.roughness = 1.0
+    var trunk := _cylinder_mesh(0.48 * scale_value, 6.8 * scale_value)
+    _add_mesh(self, trunk, bark, origin + Vector3(0, 3.4 * scale_value, 0))
+    for branch_index in range(3):
+        var side := -1.0 if branch_index % 2 == 0 else 1.0
+        var branch := _cylinder_mesh(0.18 * scale_value, 3.1 * scale_value)
+        _add_mesh(self, branch, bark, origin + Vector3(side * 1.0 * scale_value, (4.2 + branch_index * 0.65) * scale_value, 0.0), Vector3(0, 0, deg_to_rad(-side * 38.0)))
+    var crown_colors := [
+        Color(0.10, 0.31, 0.20),
+        Color(0.14, 0.39, 0.24),
+        Color(0.22, 0.47, 0.29)
+    ]
+    for crown_index in range(3):
+        var crown := SphereMesh.new()
+        crown.radius = (2.5 - crown_index * 0.18) * scale_value
+        crown.height = 4.6 * scale_value
+        crown.radial_segments = 12
+        crown.rings = 7
+        var foliage := _material(crown_colors[crown_index])
+        foliage.roughness = 0.94
+        var offset := Vector3(
+            sin(float(crown_index) * 2.1) * 1.25 * scale_value,
+            (5.6 + crown_index * 0.7) * scale_value,
+            cos(float(crown_index) * 2.1) * 1.15 * scale_value
+        )
+        _add_mesh(self, crown, foliage, origin + offset)
+    for fern_index in range(4):
+        var angle := TAU * float(fern_index) / 4.0
+        _add_fern(origin + Vector3(cos(angle) * 2.2, 0.0, sin(angle) * 2.2), scale_value * 0.75)
+
+func _add_fern(origin: Vector3, scale_value: float) -> void:
+    var stem_material := _material(Color(0.16, 0.32, 0.18))
+    var leaf_material := _material(Color(0.27, 0.52, 0.27))
+    for leaf_index in range(5):
+        var angle := TAU * float(leaf_index) / 5.0
+        var leaf := _sphere_mesh(0.48 * scale_value)
+        leaf.radius = 0.48 * scale_value
+        leaf.height = 0.16 * scale_value
+        _add_mesh(self, leaf, leaf_material,
+            origin + Vector3(cos(angle) * 0.62 * scale_value, 0.28 * scale_value, sin(angle) * 0.62 * scale_value),
+            Vector3(deg_to_rad(18.0), angle, deg_to_rad(22.0)))
+    _add_mesh(self, _cylinder_mesh(0.055 * scale_value, 0.85 * scale_value),
+        stem_material, origin + Vector3(0, 0.4 * scale_value, 0))
 
 func _load_landmarks() -> void:
     var file := FileAccess.open("res://data/verdant_reach.json", FileAccess.READ)
