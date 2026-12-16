@@ -52,6 +52,12 @@ func _run_tests() -> void:
     if not _check(int(weapon.get("reserve_ammo")) == 240, "Ammo pickup must respect reserve capacity"):
         return
 
+    var topup_medkit: Node = loot_script.new()
+    topup_medkit.set("loot_type", 0)
+    topup_medkit.set("amount", 25.0)
+    if not _check(topup_medkit.apply_to(actor), "Med kit should restore health lost after shield test"):
+        return
+
     var full_medkit: Node = loot_script.new()
     full_medkit.set("loot_type", 0)
     full_medkit.set("amount", 25.0)
