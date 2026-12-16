@@ -32,11 +32,11 @@ No engine is approved by this library. Existing engine-specific files in the par
 
 ## Automated checks
 
-GitHub Actions validates the catalog on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON index artifact for inspection. The workflow does not download third-party assets, make engine decisions, or build the game APK.
+GitHub Actions validates the resource catalog and the engine-neutral game content on pushes, pull requests, and a weekly schedule. It creates a downloadable JSON library index artifact for inspection. These checks do not download third-party assets, make engine decisions, compile the game, or build the game APK.
 
 See `catalog.json`, `RESOURCE_SHORTLIST.md`, `STARTER_PROJECT_EVALUATION.md`, `ENGINE_DECISION_FRAMEWORK.md`, `ENGINE_CANDIDATE_EVIDENCE_GODOT.md`, `ANDROID_BUILD_WORKSPACE_RESEARCH.md`, `ASSET_INTAKE_TEMPLATE.md`, and `LICENSE_POLICY.md`.
 
-## Project design records
+## Engine-neutral game content\n\nThe `../GAME_CONTENT/` folder contains structured region, character, NPC, quest, route, and reward data. The first pack is `../GAME_CONTENT/verdant_reach.json`. It is proposed content, not a playable level; see `../GAME_CONTENT/README.md` and run `python tools/validate_game_content.py` to validate its references.\n\n## Project design records
 
 - `../docs/GAME_DESIGN_BASELINE.md` records the established product direction, player journey, design-readiness gates, and open decisions.
 - `../docs/CORE_EXPERIENCE_AND_WORLD_DESIGN_PROPOSALS.md` records story, world, and experience proposals without treating them as final canon.
