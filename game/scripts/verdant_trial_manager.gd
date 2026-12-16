@@ -117,6 +117,7 @@ func _on_gate_body_entered(body: Node3D, gate_id: String) -> void:
         finished = true
         trial_completed.emit(elapsed)
         ProgressStore.complete_trial(TRIAL_ID, elapsed)
+        ProgressStore.unlock_reward("cosmetic_resonance_trail")
         var best := ProgressStore.get_trial_best_time(TRIAL_ID)
         status_label.text = "TRIAL COMPLETE  •  BEST %02d:%02d" % [int(best) / 60, int(best) % 60]
 
