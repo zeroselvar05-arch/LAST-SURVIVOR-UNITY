@@ -1,0 +1,54 @@
+name: Godot Feasibility Smoke Test
+
+on:
+  push:
+    paths:
+      - "prototypes/godot-android-feasibility/**"
+      - ".github/workflows/godot-feasibility.yml"
+  pull_request:
+    paths:
+      - "prototypes/godot-android-feasibility/**"
+      - ".github/workflows/godot-feasibility.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: godot-feasibility-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  import-and-smoke-test:
+    name: Import and launch prototype headlessly
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Download pinned Godot 4.8 stable
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip \
+            --output godot.zip
+          unzip -q godot.zip -d godot-bin
+          chmod +x godot-bin/Godot_v4.8-stable_linux.x86_64
+          echo "$PWD/godot-bin" >> "$GITHUB_PATH"
+
+      - name: Import project resources
+        working-directory: prototypes/godot-android-feasibility
+        run: Godot_v4.8-stable_linux.x86_64 --headless --editor --path . --quit
+
+      - name: Launch main scene smoke test
+        working-directory: prototypes/godot-android-feasibility
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 5
+
+      - name: Upload Godot logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-feasibility-logs
+          path: |
+            prototypes/godot-android-feasibility/.godot/
+          if-no-files-found: ignore
+          retention-days: 7
