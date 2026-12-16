@@ -27,7 +27,7 @@ This is the production project, separate from the isolated feasibility prototype
 
 Touch input is code-level implementation and still requires the consolidated Android device validation milestone.
 
-## Build
+## Menus and settings\n\nThe title screen is the project entry point. Continue is enabled when a local save exists. Character selection and settings are available before entering the region. During play, the pause button or Escape opens the pause menu. Settings persist separately from game progress.\n\n## Build
 
 Open this folder in Godot 4.8 stable, or use the repository's GitHub Actions workflow to export a debug APK. The workflow uses matching official Godot export templates, JDK 17, Android SDK components, and a temporary debug signing key.
 
