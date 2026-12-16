@@ -94,3 +94,14 @@ The weapon profiles currently share the hitscan implementation. Distinct project
 - Bots strafe while engaging at weapon range and only attack when line of sight is clear.
 - Bots seek nearby arena cover or retreat when line of sight is blocked or their health falls below the configured threshold.
 - Arena cover objects are registered in the `battle_cover` group for AI queries.
+
+
+### Verdant Reach Battle Royale environment pass
+
+- Replaced the flat greybox arena with a deterministic, procedurally assembled Verdant Reach battlefield.
+- Added four readable biome zones: Fernwood Glade, Mosslight Wetlands, Old Kingdom Ruins, and Canopy Reach.
+- Added the Riverglass waterway and two bridge crossings, plus the Great Root, Canopy Observatory, Forgotten Shrine, Mistfall Basin, and Wayfinder Camp landmarks.
+- Added forest canopy clusters, understory, moss rocks, old path stones, Atlas waymarks, and tactical cover registration for trees, rocks, bridges, and ruins.
+- Added atmospheric distance fog and a dedicated smoke test for landmark presence, water features, foliage, waymarks, and AI cover.
+- The environment is assembled from native low-cost Godot primitives and cached materials so it remains self-contained while final art assets are being produced.
+- This is a substantial environment greybox, not final art: detailed character models, foliage atlases, terrain textures, ambient effects, and device performance profiling remain active production milestones.
