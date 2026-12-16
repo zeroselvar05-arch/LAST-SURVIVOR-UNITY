@@ -5,8 +5,8 @@ func _initialize() -> void:
 
 func _run_tests() -> void:
     await process_frame
-    var progress := root.get_node_or_null("ProgressStore")
-    var quest_manager := root.get_node_or_null("QuestManager")
+    var progress: Variant = root.get_node_or_null("ProgressStore")
+    var quest_manager: Variant = root.get_node_or_null("QuestManager")
     if not _check(progress != null, "ProgressStore autoload is missing"):
         return
     if not _check(quest_manager != null, "QuestManager autoload is missing"):
