@@ -87,6 +87,9 @@ func apply_character_profile(profile: Dictionary) -> void:
     material.roughness = 0.72
     if body_mesh != null and is_instance_valid(body_mesh):
         body_mesh.material_override = material
+    var anime_visual := get_node_or_null("AnimeVisual")
+    if anime_visual != null and anime_visual.has_method("set_character_profile"):
+        anime_visual.set_character_profile(profile)
 
 func perform_breeze_step() -> bool:
     var forward := -camera_pivot.global_transform.basis.z
