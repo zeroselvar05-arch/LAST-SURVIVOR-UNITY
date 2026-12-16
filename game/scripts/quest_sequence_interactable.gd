@@ -90,3 +90,15 @@ func _sync_step_index() -> void:
     step_index = 0
     while step_index < step_ids.size() and ProgressStore.has_completed_quest_step(step_ids[step_index]):
         step_index += 1
+
+func reveal_for(duration: float) -> void:
+    var beacon: Variant = get_meta("beacon_mesh", null)
+    if not is_instance_valid(beacon) or not beacon is MeshInstance3D:
+        return
+    var material := beacon.material_override as StandardMaterial3D
+    if material == null:
+        return
+    material.emission_energy_multiplier = 2.4
+    await get_tree().create_timer(duration).timeout
+    if is_instance_valid(material):
+        material.emission_energy_multiplier = 0.7
