@@ -86,3 +86,11 @@ These are functional greybox systems. Pickup presentation, balancing, loot rarit
 - CI includes a weapon-inventory smoke test for profile application, switching, ammo persistence, capacity limits, duplicate rejection, and ammo pickups.
 
 The weapon profiles currently share the hitscan implementation. Distinct projectile simulation, recoil/spread tuning, animations, audio, weapon-specific VFX, and final art are later production tasks.
+
+### Tactical Battle Royale bot AI
+
+- Bots patrol around their deployment position when no valid opponents are detected.
+- Target selection scores visible opponents by distance and remaining health, while excluding eliminated combatants.
+- Bots strafe while engaging at weapon range and only attack when line of sight is clear.
+- Bots seek nearby arena cover or retreat when line of sight is blocked or their health falls below the configured threshold.
+- Arena cover objects are registered in the `battle_cover` group for AI queries.
