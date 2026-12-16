@@ -88,6 +88,13 @@ func begin_reload() -> bool:
     _reload_timer = maxf(reload_duration, 0.1)
     return true
 
+func cancel_reload() -> bool:
+    if not _is_reloading:
+        return false
+    _is_reloading = false
+    _reload_timer = 0.0
+    return true
+
 func _finish_reload() -> void:
     var needed := magazine_capacity - ammo_in_magazine
     var loaded := mini(needed, reserve_ammo)
