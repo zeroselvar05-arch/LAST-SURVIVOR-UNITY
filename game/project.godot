@@ -23,6 +23,7 @@ environment/defaults/default_clear_color=Color(0.055, 0.09, 0.12, 1)
 [autoload]
 ProgressStore="*res://scripts/progress_store.gd"
 QuestManager="*res://scripts/quest_manager.gd"
+CharacterAbilityManager="*res://scripts/character_ability_manager.gd"
 
 [input]
 move_forward={
@@ -48,4 +49,13 @@ jump={
 interact={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,"physical_keycode":69)]
+}
+
+ability={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":81)]
+}
+cycle_character={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"physical_keycode":67)]
 }
