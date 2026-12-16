@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "library_name": "OVERLORD Game Library",
+  "engine_selection": "open",
+  "categories": [
+    "engines",
+    "templates",
+    "characters",
+    "environments",
+    "animations",
+    "gameplay-systems",
+    "audio",
+    "vfx",
+    "ui",
+    "tools"
+  ],
+  "resources": []
+}
