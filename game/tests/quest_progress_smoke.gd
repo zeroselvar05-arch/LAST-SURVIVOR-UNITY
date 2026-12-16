@@ -75,6 +75,26 @@ func _run_tests() -> void:
     if not _check(quest_manager.get_current_quest_name() == "Eyes Above the Canopy", "Next quest should unlock after the first quest"):
         return
 
+    var lens_script: Script = load("res://scripts/canopy_lens_puzzle.gd")
+    var lens_puzzle: Variant = lens_script.new()
+    lens_puzzle.marker_id = "canopy_observatory"
+    lens_puzzle.display_name = "Canopy Observatory"
+    lens_puzzle.discovery_text = "The observatory route is now recorded."
+    root.add_child(lens_puzzle)
+    if not _check(not lens_puzzle.submit_pad(0), "Incorrect beacon order should reset the lens sequence"):
+        return
+    if not _check(lens_puzzle.submit_pad(1), "Leaf beacon should be accepted first"):
+        return
+    if not _check(lens_puzzle.submit_pad(2), "Tide beacon should be accepted second"):
+        return
+    if not _check(lens_puzzle.submit_pad(0), "Sky beacon should complete the lens sequence"):
+        return
+    if not _check(progress.is_quest_completed("eyes_above_canopy"), "Correct lens sequence should complete the observatory quest"):
+        return
+    if not _check(progress.is_discovered("canopy_observatory"), "Solved observatory should be added to the Atlas"):
+        return
+    lens_puzzle.queue_free()
+
     if not _check(progress.discover_marker("riverglass_crossing"), "First waymark should be added to the Atlas"):
         return
     progress.save_game()
