@@ -60,6 +60,25 @@ func _register_actor(actor: Node, actor_id: String) -> void:
 
 func _on_combatant_eliminated(victim_id: String, attacker_id: String) -> void:
     match_flow.record_elimination(victim_id, attacker_id)
+    _spawn_elimination_supply(victim_id)
+
+func _spawn_elimination_supply(victim_id: String) -> void:
+    var actor: Node3D = null
+    for candidate in get_tree().get_nodes_in_group("battle_bots"):
+        if candidate is Node3D and str(candidate.name) == victim_id:
+            actor = candidate
+            break
+    if actor == null or not is_instance_valid(actor):
+        return
+    var pickup := Area3D.new()
+    pickup.name = "EliminationSupply_%s" % victim_id
+    pickup.set_script(LOOT_SCRIPT)
+    var drop_type := BattleRoyaleLootPickup.LootType.AMMO if abs(victim_id.hash()) % 2 == 0 else BattleRoyaleLootPickup.LootType.SHIELD
+    pickup.set("loot_type", drop_type)
+    pickup.set("amount", 36.0 if drop_type == BattleRoyaleLootPickup.LootType.AMMO else 25.0)
+    pickup.set("display_name", "ELIMINATION SUPPLY")
+    pickup.global_position = actor.global_position + Vector3.UP * 0.65
+    add_child(pickup)
 
 func _on_alive_count_changed(alive_count: int) -> void:
     print("LAST SURVIVOR | Combatants alive: ", alive_count)
