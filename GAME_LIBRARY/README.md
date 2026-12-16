@@ -43,6 +43,9 @@ See `catalog.json`, `RESOURCE_SHORTLIST.md`, `STARTER_PROJECT_EVALUATION.md`, `E
 - `../docs/RECOMMENDED_FIRST_PRODUCTION_SLICE.md` proposes a practical first region and session loop, clearly marked as a recommendation.
 - `../docs/VISUAL_IDENTITY_AND_CHARACTER_ART_DIRECTION.md` defines the proposed anime visual language, character motifs, mobile readability, and asset acceptance criteria.
 - `../docs/VERDANT_REACH_LEVEL_FLOW.md` defines landmark roles, route connectivity, first-visit flow, and blockout checks for the first region.
+- `../docs/PLAYER_EXPERIENCE_AND_UI_FLOW.md` defines the proposed screen flow, HUD, accessibility, and offline-first behavior.
+- `../docs/PROGRESSION_ATLAS_AND_SAVE_SPEC.md` defines the Atlas discovery loop, progression layers, and local save/recovery requirements.
+- `../docs/IMPLEMENTATION_READINESS_GATE.md` records the evidence required before choosing an engine and starting production implementation.
 - `../docs/ENGINE_NEUTRAL_SYSTEM_ARCHITECTURE.md` proposes modular system boundaries without choosing an engine.
 - `../docs/ANDROID_CONTROLS_AND_OFFLINE_SAVE_SPEC.md` defines touch-input, accessibility, and offline-save requirements.
 - `../docs/LOCAL_PLAY_FEASIBILITY.md` records what is documented about LAN play and what remains unverified on Android hotspots.
