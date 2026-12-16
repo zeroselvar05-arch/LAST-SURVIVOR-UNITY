@@ -7,9 +7,12 @@ func _run_tests() -> void:
     await process_frame
     var progress: Variant = root.get_node_or_null("ProgressStore")
     var quest_manager: Variant = root.get_node_or_null("QuestManager")
+    var character_manager: Variant = root.get_node_or_null("CharacterAbilityManager")
     if not _check(progress != null, "ProgressStore autoload is missing"):
         return
     if not _check(quest_manager != null, "QuestManager autoload is missing"):
+        return
+    if not _check(character_manager != null, "CharacterAbilityManager autoload is missing"):
         return
 
     progress.discovered_markers.clear()
@@ -23,10 +26,10 @@ func _run_tests() -> void:
         return
     if not _check(quest_manager.get_current_objective() == "Speak with Tavi at Riverglass Crossing.", "First objective should direct the player to Tavi"):
         return
-    if not _check(CharacterAbilityManager.characters.size() == 4, "All four character profiles should load from the content pack"):
+    if not _check(character_manager.characters.size() == 4, "All four character profiles should load from the content pack"):
         return
-    CharacterAbilityManager.selected_index = 0
-    CharacterAbilityManager.cycle_character()
+    character_manager.selected_index = 0
+    character_manager.cycle_character()
     if not _check(progress.get_selected_character_id() == "rowan", "Character cycling should persist the selected character"):
         return
     progress.set_selected_character_id("aerin")
