@@ -3,6 +3,7 @@ class_name BattleRoyalePlayerController
 
 @onready var weapon: BattleRoyaleHitscanWeapon = $Weapon
 @onready var combatant: BattleRoyaleCombatant = $Combatant
+@onready var inventory: BattleRoyaleWeaponInventory = $Inventory
 
 func _ready() -> void:
     super._ready()
@@ -15,6 +16,8 @@ func _process(_delta: float) -> void:
         fire_weapon()
     if Input.is_action_just_pressed("reload"):
         weapon.begin_reload()
+    if Input.is_action_just_pressed("switch_weapon"):
+        inventory.switch_weapon()
 
 func _unhandled_input(event: InputEvent) -> void:
     super._unhandled_input(event)
@@ -23,6 +26,9 @@ func _unhandled_input(event: InputEvent) -> void:
         get_viewport().set_input_as_handled()
     elif event.is_action_pressed("reload") and not event.is_echo():
         weapon.begin_reload()
+        get_viewport().set_input_as_handled()
+    elif event.is_action_pressed("switch_weapon") and not event.is_echo():
+        inventory.switch_weapon()
         get_viewport().set_input_as_handled()
 
 func fire_weapon() -> bool:
