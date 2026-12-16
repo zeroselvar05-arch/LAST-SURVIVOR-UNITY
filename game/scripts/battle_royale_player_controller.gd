@@ -10,6 +10,10 @@ func _ready() -> void:
     combatant.combatant_id = "player"
     combatant.eliminated.connect(_on_eliminated)
 
+func _process(_delta: float) -> void:
+    if Input.is_action_pressed("fire"):
+        fire_weapon()
+
 func _unhandled_input(event: InputEvent) -> void:
     super._unhandled_input(event)
     if event.is_action_pressed("fire") and not event.is_echo():
