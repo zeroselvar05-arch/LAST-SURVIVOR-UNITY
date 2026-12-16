@@ -123,3 +123,9 @@ The weapon profiles now apply distinct handling: the Vanguard AR and Phantom SMG
 - Shotgun shell damage is divided across pellets, so the total damage at a perfect close-range hit remains bounded by its profile.
 - Player input now respects automatic versus semi-auto/pump-action trigger behavior.
 - CI verifies the shotgun pellet count, spread, and pump-action configuration alongside existing inventory and ammo tests.
+
+
+### Battle Royale zone feedback
+
+- Added an emissive boundary ring that follows the live safe-zone radius as the circle contracts.
+- Added a dedicated integration smoke test that advances the safe-zone simulation and verifies the visible ring shrinks with it.
