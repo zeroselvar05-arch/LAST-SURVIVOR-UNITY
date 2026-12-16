@@ -35,8 +35,7 @@ func pickup_weapon(weapon_id: String) -> bool:
         return false
     _store_active_ammo()
     owned_weapons.append(weapon_id)
-    if owned_weapons.size() == 1:
-        active_index = 0
+    active_index = owned_weapons.size() - 1
     _equip_active()
     inventory_changed.emit(owned_weapons.duplicate())
     return true
