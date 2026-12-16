@@ -2,8 +2,10 @@ extends Node
 class_name LastSurvivorQuestManager
 
 signal quest_updated(quest_name: String, objective: String)
+signal quest_completed(quest_name: String, reward_names: Array[String])
 
 var quests: Array = []
+var reward_names_by_id: Dictionary = {}
 
 func _ready() -> void:
     _load_quests()
@@ -19,6 +21,9 @@ func _load_quests() -> void:
         push_error("The Verdant Reach quest data is invalid.")
         return
     quests = data.get("quests", [])
+    reward_names_by_id.clear()
+    for reward in data.get("rewards", []):
+        reward_names_by_id[str(reward.get("id", ""))] = str(reward.get("name", ""))
 
 func complete_step(step_id: String) -> bool:
     if not ProgressStore.complete_quest_step(step_id):
@@ -68,3 +73,9 @@ func _complete_ready_quests() -> void:
                     break
             if all_steps_complete and ProgressStore.complete_quest(quest_id):
                 changed = true
+                var reward_names: Array[String] = []
+                for reward_id in quest.get("completion_rewards", []):
+                    var reward_key := str(reward_id)
+                    if ProgressStore.unlock_reward(reward_key):
+                        reward_names.append(str(reward_names_by_id.get(reward_key, reward_key)))
+                quest_completed.emit(str(quest.get("name", quest_id)), reward_names)
