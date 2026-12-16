@@ -38,7 +38,7 @@ This is a provisional production decision, not a claim that all target-device ga
 
 The build remains a debug vertical-slice build, not a release candidate and not yet device-validated.
 
-## Remaining gates
+## Latest menu/settings build — 2026-12-16\n\n- Run: https://github.com/zeroselvar05-arch/LAST-SURVIVOR-UNITY/actions/runs/49750147819\n- Title, gameplay, character-selection, and settings scenes: passed headless smoke tests.\n- Quest, reward, character, settings, and offline-save regression test: passed.\n- Android debug APK export and artifact upload: passed.\n- APK size: 27,516,509 bytes.\n- SHA-256: `f226396d330d758a91bf5d7aa093f05602e81bcd77157836a4e74d9604e0d4d1`.\n\nThis is still a debug vertical-slice build, not a release candidate and not device-validated.\n\n## Remaining gates
 
 1. Build a representative Verdant Reach slice with real character and environment assets.
 2. Validate touch movement, camera drag, interaction, offline save, and resume behavior.
