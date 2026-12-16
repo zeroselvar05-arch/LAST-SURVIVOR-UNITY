@@ -95,6 +95,29 @@ func _run_tests() -> void:
         return
     lens_puzzle.queue_free()
 
+
+    if not _check(quest_manager.complete_step("speak_keeper"), "Keeper Elin guidance should be recorded"):
+        return
+    var shrine_script: Script = load("res://scripts/shrine_symbol_puzzle.gd")
+    var shrine_puzzle: Variant = shrine_script.new()
+    shrine_puzzle.marker_id = "forgotten_shrine"
+    shrine_puzzle.display_name = "The Forgotten Shrine"
+    shrine_puzzle.discovery_text = "The shrine record is now preserved."
+    root.add_child(shrine_puzzle)
+    if not _check(not shrine_puzzle.submit_symbol(1), "Incorrect shrine symbol should reset the sequence"):
+        return
+    if not _check(shrine_puzzle.submit_symbol(2), "River seal should be accepted first"):
+        return
+    if not _check(shrine_puzzle.submit_symbol(0), "Moon seal should be accepted second"):
+        return
+    if not _check(shrine_puzzle.submit_symbol(1), "Leaf seal should complete the shrine sequence"):
+        return
+    if not _check(progress.is_quest_completed("symbols_in_stone"), "Correct shrine sequence should complete its quest"):
+        return
+    if not _check(progress.is_discovered("forgotten_shrine"), "Solved shrine should be added to the Atlas"):
+        return
+    shrine_puzzle.queue_free()
+
     if not _check(progress.discover_marker("riverglass_crossing"), "First waymark should be added to the Atlas"):
         return
     progress.save_game()
