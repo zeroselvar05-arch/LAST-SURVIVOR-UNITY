@@ -2,11 +2,66 @@ extends Node3D
 
 const BOT_SCRIPT = preload("res://scripts/battle_royale_bot_controller.gd")
 const COMBATANT_SCRIPT = preload("res://scripts/battle_royale_combatant.gd")
+const MATCH_FLOW_SCRIPT = preload("res://scripts/battle_royale_match_flow.gd")
+const SAFE_ZONE_SCRIPT = preload("res://scripts/battle_royale_safe_zone.gd")
+
+var match_flow: RefCounted
+var safe_zone: RefCounted
+var combatants: Array[Node] = []
 
 func _ready() -> void:
     _build_environment()
     _build_arena()
     _spawn_bots()
+    _start_match_session()
+
+func _physics_process(delta: float) -> void:
+    if safe_zone == null or match_flow == null or match_flow.phase == 4:
+        return
+    safe_zone.advance(delta)
+    for combatant in combatants:
+        if not is_instance_valid(combatant) or combatant.is_eliminated:
+            continue
+        var actor := combatant.get_parent() as Node3D
+        if actor != null:
+            var zone_damage: float = safe_zone.get_damage_for_position(actor.global_position, delta)
+            if zone_damage > 0.0:
+                combatant.apply_damage(zone_damage, "safe_zone")
+
+func _start_match_session() -> void:
+    match_flow = MATCH_FLOW_SCRIPT.new()
+    safe_zone = SAFE_ZONE_SCRIPT.new()
+    safe_zone.configure(Vector3.ZERO, 84.0, 6.0)
+    safe_zone.begin_shrink(24.0, 180.0)
+
+    var player := get_node_or_null("Player")
+    if player != null:
+        _register_actor(player, "player")
+    for bot in get_tree().get_nodes_in_group("battle_bots"):
+        _register_actor(bot, str(bot.name))
+
+    match_flow.begin_deployment()
+    match_flow.begin_match()
+    match_flow.alive_count_changed.connect(_on_alive_count_changed)
+    match_flow.match_completed.connect(_on_match_completed)
+
+func _register_actor(actor: Node, actor_id: String) -> void:
+    var component := actor.get_node_or_null("Combatant")
+    if component == null:
+        return
+    component.set("combatant_id", actor_id)
+    if match_flow.register_combatant(actor_id):
+        combatants.append(component)
+        component.eliminated.connect(_on_combatant_eliminated)
+
+func _on_combatant_eliminated(victim_id: String, attacker_id: String) -> void:
+    match_flow.record_elimination(victim_id, attacker_id)
+
+func _on_alive_count_changed(alive_count: int) -> void:
+    print("LAST SURVIVOR | Combatants alive: ", alive_count)
+
+func _on_match_completed(winner_id: String) -> void:
+    print("LAST SURVIVOR | Match complete. Winner: ", winner_id)
 
 func _build_environment() -> void:
     var environment := Environment.new()
