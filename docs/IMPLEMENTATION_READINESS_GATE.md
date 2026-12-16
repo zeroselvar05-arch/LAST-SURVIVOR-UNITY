@@ -99,8 +99,9 @@ A candidate cannot pass based on documentation alone if the critical APK path ha
 - Resource library: cataloged; starter projects remain references, not integrated production bases.
 - Engine: Godot 4.8 provisionally selected, Compatibility renderer.
 - Android build path: proven for a minimal feasibility project through GitHub Actions.
-- Production gameplay: first region implementation is beginning; the isolated prototype is not the shipped project.
-- APK: feasibility debug APK built successfully; no production-game APK yet.
+- Production gameplay: Verdant Reach now has a traversable blockout, five linked exploration quests, two NPCs, Atlas discovery, local save, four characters, and traversal/discovery abilities.
+- Automated coverage: production scene smoke test and first-quest/reward/character/save regression test pass.
+- APK: production vertical-slice debug APK built successfully; it is not a release build and has not been device-validated.
 - Device validation: intentionally deferred until a representative game slice is ready.
 - Local hotspot multiplayer: still unverified and remains behind the offline solo experience.
 
