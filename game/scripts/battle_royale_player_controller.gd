@@ -22,10 +22,7 @@ func _process(_delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
     super._unhandled_input(event)
-    if event.is_action_pressed("fire") and not event.is_echo():
-        fire_weapon()
-        get_viewport().set_input_as_handled()
-    elif event.is_action_pressed("reload") and not event.is_echo():
+    if event.is_action_pressed("reload") and not event.is_echo():
         weapon.begin_reload()
         get_viewport().set_input_as_handled()
     elif event.is_action_pressed("switch_weapon") and not event.is_echo():
