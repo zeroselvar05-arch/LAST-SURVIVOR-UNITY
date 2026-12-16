@@ -14,10 +14,76 @@ var _outfit_color := Color(0.16, 0.38, 0.48)
 var _accent_color := Color(0.42, 0.83, 0.9)
 var _clock := 0.0
 var _base_position := Vector3.ZERO
+var _external_character: Node3D
+var _external_animation_player: AnimationPlayer
+var _active_external_animation := ""
 
 func _ready() -> void:
-    _build_model()
+    if not _try_load_external_character():
+        _build_model()
     set_character_profile({"id": character_id})
+
+func get_character_asset_path(profile_id: String) -> String:
+    var normalized_id := profile_id.strip_edges().to_lower()
+    var specific_path := "res://assets/characters/%s/character.glb" % normalized_id
+    if ResourceLoader.exists(specific_path):
+        return specific_path
+    var shared_path := "res://assets/characters/shared/character.glb"
+    if ResourceLoader.exists(shared_path):
+        return shared_path
+    return ""
+
+func _try_load_external_character() -> bool:
+    var asset_path := get_character_asset_path(character_id)
+    if asset_path.is_empty():
+        return false
+    var packed_character := load(asset_path) as PackedScene
+    if packed_character == null:
+        push_warning("Character asset could not be loaded: " + asset_path)
+        return false
+    var instance := packed_character.instantiate()
+    if not instance is Node3D:
+        push_warning("Character asset root must be Node3D: " + asset_path)
+        instance.queue_free()
+        return false
+    _external_character = instance as Node3D
+    _external_character.name = "ImportedCharacter"
+    add_child(_external_character)
+    _external_animation_player = _find_animation_player(_external_character)
+    return true
+
+func _find_animation_player(node: Node) -> AnimationPlayer:
+    if node is AnimationPlayer:
+        return node as AnimationPlayer
+    for child in node.get_children():
+        var found := _find_animation_player(child)
+        if found != null:
+            return found
+    return null
+
+func _play_external_animation(state_name: String) -> void:
+    if _external_animation_player == null:
+        return
+    var desired := ""
+    var animation_names := _external_animation_player.get_animation_list()
+    for animation_name in animation_names:
+        var normalized := animation_name.to_lower()
+        if state_name == "idle" and (normalized.contains("idle") or normalized.contains("stand")):
+            desired = animation_name
+            break
+        if state_name == "walk" and (normalized.contains("walk") or normalized.contains("run")):
+            desired = animation_name
+            break
+        if state_name == "run" and (normalized.contains("run") or normalized.contains("sprint")):
+            desired = animation_name
+            break
+    if desired.is_empty() and not animation_names.is_empty():
+        desired = str(animation_names[0])
+    if desired == _active_external_animation:
+        return
+    _active_external_animation = desired
+    if not desired.is_empty():
+        _external_animation_player.play(desired)
 
 func set_character_profile(profile: Dictionary) -> void:
     character_id = str(profile.get("id", character_id))
@@ -38,6 +104,9 @@ func set_character_profile(profile: Dictionary) -> void:
             _hair_color = Color(0.13, 0.2, 0.31)
             _outfit_color = Color(0.17, 0.34, 0.48)
             _accent_color = Color(0.56, 0.84, 0.96)
+    if _external_character != null:
+        _external_character.set_meta("character_id", character_id)
+        _play_external_animation("idle")
     if _body != null:
         _apply_material(_body, _outfit_color)
         _apply_material(_head, Color(0.91, 0.72, 0.61))
@@ -165,6 +234,14 @@ func _process(delta: float) -> void:
     var actor := get_parent()
     if actor is CharacterBody3D:
         movement = Vector2(actor.velocity.x, actor.velocity.z).length()
+    if _external_character != null:
+        if movement > 4.0:
+            _play_external_animation("run")
+        elif movement > 0.15:
+            _play_external_animation("walk")
+        else:
+            _play_external_animation("idle")
+        return
     var gait := clampf(movement / 4.5, 0.0, 1.0)
     position.y = _base_position.y + sin(_clock * (2.4 + gait * 7.0)) * (0.018 + gait * 0.035)
     if _left_arm != null:
