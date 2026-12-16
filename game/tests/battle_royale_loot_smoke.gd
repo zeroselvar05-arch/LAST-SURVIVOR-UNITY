@@ -37,7 +37,7 @@ func _run_tests() -> void:
     combatant.apply_damage(20.0, "test")
     var shield_cell: Node = loot_script.new()
     shield_cell.set("loot_type", 1)
-    shield_cell.set("amount", 35.0)
+    shield_cell.set("amount", 60.0)
     if not _check(shield_cell.apply_to(actor), "Shield cell should restore missing shield"):
         return
     if not _check(is_equal_approx(combatant.current_shield, 50.0), "Shield cell should clamp at maximum shield"):
