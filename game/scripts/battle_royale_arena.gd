@@ -156,13 +156,15 @@ func _spawn_loot() -> void:
         Vector3(-34.0, 1.0, 0.0), Vector3(34.0, 1.0, 0.0),
         Vector3(0.0, 1.0, -34.0), Vector3(0.0, 1.0, 34.0)
     ]
-    var loot_types := [0, 2, 1, 2, 0, 2, 1, 2, 0, 2, 1, 2]
+    var loot_types := [0, 2, 1, 2, 3, 2, 1, 2, 0, 3, 1, 2]
     for index in range(loot_points.size()):
         var pickup := Area3D.new()
         pickup.name = "Loot_%02d" % index
         pickup.set_script(LOOT_SCRIPT)
         pickup.set("loot_type", loot_types[index])
         pickup.set("amount", 35.0 if loot_types[index] != 2 else 48.0)
-        pickup.set("display_name", ["MED KIT", "SHIELD CELL", "AMMO"][loot_types[index]])
+        var weapon_ids := {4: "smg", 9: "marksman"}
+        var pickup_names := ["MED KIT", "SHIELD CELL", "AMMO", "WEAPON"]
+        pickup.set("display_name", weapon_ids.get(index, pickup_names[loot_types[index]]))
         pickup.position = loot_points[index]
         add_child(pickup)
