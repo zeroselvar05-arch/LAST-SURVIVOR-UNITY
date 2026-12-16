@@ -172,9 +172,9 @@ func _find_cover_position(threat: Node3D) -> Vector3:
         var distance := global_position.distance_to(cover.global_position)
         if distance > cover_search_radius:
             continue
-        var away_from_threat := (cover.global_position - threat.global_position).normalized()
-        var candidate_position := cover.global_position + away_from_threat * 3.2
-        var score := distance + candidate_position.distance_to(threat.global_position) * 0.15
+        var away_from_threat: Vector3 = (cover.global_position - threat.global_position).normalized()
+        var candidate_position: Vector3 = cover.global_position + away_from_threat * 3.2
+        var score: float = distance + candidate_position.distance_to(threat.global_position) * 0.15
         if score < best_score:
             best_score = score
             best_position = candidate_position
