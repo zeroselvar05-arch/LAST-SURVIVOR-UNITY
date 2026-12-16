@@ -13,7 +13,8 @@ This project exists to test whether the current Godot 4.8 toolchain can:
 - A simple placeholder player capsule.
 - Third-person camera pivot.
 - Keyboard movement, gravity, and jump for desktop smoke tests.
-- No combat, production art, touch controls, networking, or final save system.
+- On-screen touch joystick, right-side camera-drag area, and jump button for Android-oriented input prototyping.
+- No combat, production art, networking, or final save system.
 
 ## Why it is isolated
 
@@ -21,7 +22,7 @@ The main project remains engine-neutral until editor usability, project persiste
 
 ## Local validation
 
-Use Godot 4.8 stable and open this folder as a project. The CI workflow runs a headless import and scene-start smoke test. Android APK export is a separate gate and is not claimed by the current workflow.
+Use Godot 4.8 stable and open this folder as a project. The CI workflow runs a headless import and scene-start smoke test. Android APK export is a separate gate and is not claimed by the current workflow. The touch controls are code-level scaffolding and still require a real Android input test before being considered verified.
 
 Official references:
 - https://godotengine.org/download/android/
