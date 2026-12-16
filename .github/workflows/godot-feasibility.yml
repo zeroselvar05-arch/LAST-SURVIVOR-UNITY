@@ -65,6 +65,10 @@ jobs:
         working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/settings_screen.tscn --quit-after 5
 
+      - name: Launch Battle Royale arena scene
+        working-directory: game
+        run: Godot_v4.8-stable_linux.x86_64 --headless --path . res://scenes/battle_royale_arena.tscn --quit-after 5
+
       - name: Test first quest and offline save progression
         working-directory: game
         run: Godot_v4.8-stable_linux.x86_64 --headless --path . --script res://tests/quest_progress_smoke.gd
