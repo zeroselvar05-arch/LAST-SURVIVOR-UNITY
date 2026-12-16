@@ -35,6 +35,10 @@ func _ready() -> void:
     start_button.pressed.connect(_start_new_journey)
     layout.add_child(start_button)
 
+    var battle_button := _make_button("ENTER BATTLE ARENA")
+    battle_button.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/battle_royale_arena.tscn"))
+    layout.add_child(battle_button)
+
     var continue_button := _make_button("CONTINUE")
     continue_button.disabled = not ProgressStore.has_save_data()
     continue_button.pressed.connect(_continue_journey)
