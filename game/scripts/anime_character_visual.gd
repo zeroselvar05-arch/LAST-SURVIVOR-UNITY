@@ -57,13 +57,19 @@ func _build_model() -> void:
     for index in range(3):
         var spike := _add_tapered_hair_spike("HairSpike_%d" % index, Vector3(-0.19 + index * 0.19, 2.32 + (0.05 if index == 1 else 0.0), -0.015), Vector3(0.15, 0.35, 0.14), _hair_color)
         spike.rotation.z = deg_to_rad(float(index - 1) * 17.0)
-    _add_sphere("Eye_Left", Vector3(-0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
-    _add_sphere("Eye_Right", Vector3(0.13, 1.96, -0.285), Vector3(0.055, 0.085, 0.035), Color(0.08, 0.17, 0.24))
+    _build_anime_eye("Left", -0.13)
+    _build_anime_eye("Right", 0.13)
+    _add_sphere("Nose", Vector3(0.0, 1.88, -0.306), Vector3(0.025, 0.025, 0.018), Color(0.78, 0.52, 0.45))
     _add_box("Mouth", Vector3(0.0, 1.82, -0.292), Vector3(0.085, 0.018, 0.025), Color(0.42, 0.16, 0.18))
     _add_sphere("HairSide_L", Vector3(-0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
     _add_sphere("HairSide_R", Vector3(0.31, 1.99, 0.015), Vector3(0.11, 0.29, 0.15), _hair_color)
     _add_capsule("AccentCollar", Vector3(0.0, 1.48, -0.015), Vector3(0.58, 0.13, 0.36), _accent_color)
     _add_box("AccentBelt", Vector3(0.0, 0.73, 0.0), Vector3(0.57, 0.1, 0.38), _accent_color)
+    _add_sphere("Chest_Emblem", Vector3(0.0, 1.24, -0.185), Vector3(0.105, 0.13, 0.035), _accent_color)
+    _add_sphere("Shoulder_Guard_L", Vector3(-0.4, 1.43, 0.0), Vector3(0.22, 0.16, 0.23), _accent_color)
+    _add_sphere("Shoulder_Guard_R", Vector3(0.4, 1.43, 0.0), Vector3(0.22, 0.16, 0.23), _accent_color)
+    _add_box("Glove_L", Vector3(-0.39, 0.72, -0.015), Vector3(0.19, 0.17, 0.2), Color(0.1, 0.14, 0.2))
+    _add_box("Glove_R", Vector3(0.39, 0.72, -0.015), Vector3(0.19, 0.17, 0.2), Color(0.1, 0.14, 0.2))
     _left_arm = _build_limb("LeftArm", Vector3(-0.39, 1.22, 0.0), Vector3(0.16, 0.56, 0.17), _outfit_color)
     _right_arm = _build_limb("RightArm", Vector3(0.39, 1.22, 0.0), Vector3(0.16, 0.56, 0.17), _outfit_color)
     _left_leg = _build_limb("LeftLeg", Vector3(-0.16, 0.43, 0.0), Vector3(0.18, 0.55, 0.2), Color(0.12, 0.17, 0.24))
@@ -71,6 +77,12 @@ func _build_model() -> void:
     _add_box("LeftBoot", Vector3(-0.16, 0.12, -0.08), Vector3(0.22, 0.2, 0.38), Color(0.08, 0.11, 0.16))
     _add_box("RightBoot", Vector3(0.16, 0.12, -0.08), Vector3(0.22, 0.2, 0.38), Color(0.08, 0.11, 0.16))
     _base_position = position
+
+func _build_anime_eye(side_name: String, x_position: float) -> void:
+    _add_sphere("Eye_White_" + side_name, Vector3(x_position, 1.96, -0.285), Vector3(0.078, 0.105, 0.035), Color(0.97, 0.98, 1.0))
+    _add_sphere("Eye_Iris_" + side_name, Vector3(x_position, 1.955, -0.318), Vector3(0.047, 0.072, 0.025), _accent_color)
+    _add_sphere("Eye_Pupil_" + side_name, Vector3(x_position, 1.952, -0.339), Vector3(0.023, 0.046, 0.018), Color(0.035, 0.055, 0.09))
+    _add_sphere("Eye_Glint_" + side_name, Vector3(x_position - 0.012, 1.978, -0.355), Vector3(0.012, 0.018, 0.009), Color(1.0, 1.0, 1.0))
 
 func _build_limb(node_name: String, limb_position: Vector3, limb_scale: Vector3, color: Color) -> Node3D:
     var pivot := Node3D.new()
@@ -135,7 +147,12 @@ func _add_box(node_name: String, at: Vector3, dimensions: Vector3, color: Color)
 func _material(color: Color) -> StandardMaterial3D:
     var material := StandardMaterial3D.new()
     material.albedo_color = color
-    material.roughness = 0.68
+    material.roughness = 0.72
+    material.diffuse_mode = BaseMaterial3D.DIFFUSE_TOON
+    material.specular_mode = BaseMaterial3D.SPECULAR_TOON
+    material.rim_enabled = true
+    material.rim = 0.22
+    material.rim_tint = 0.72
     return material
 
 func _apply_material(instance: MeshInstance3D, color: Color) -> void:
