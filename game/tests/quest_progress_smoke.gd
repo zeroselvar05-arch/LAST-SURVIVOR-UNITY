@@ -15,6 +15,7 @@ func _run_tests() -> void:
     progress.discovered_markers.clear()
     progress.completed_quest_steps.clear()
     progress.completed_quests.clear()
+    progress.unlocked_rewards.clear()
     progress.save_game()
 
     if not _check(quest_manager.get_current_quest_name() == "The First Waymark", "First tutorial quest should be active"):
@@ -38,6 +39,10 @@ func _run_tests() -> void:
         return
     if not _check(progress.is_quest_completed("first_waymark"), "First Waymark quest should complete after its three steps"):
         return
+    if not _check(progress.has_unlocked_reward("atlas_entry_riverglass"), "First quest should unlock its Atlas entry reward"):
+        return
+    if not _check(progress.has_unlocked_reward("cosmetic_leaf_pin"), "First quest should unlock its cosmetic reward"):
+        return
     if not _check(quest_manager.get_current_quest_name() == "Eyes Above the Canopy", "Next quest should unlock after the first quest"):
         return
 
@@ -50,6 +55,8 @@ func _run_tests() -> void:
     if not _check(progress.is_quest_completed("first_waymark"), "Quest completion should survive save and reload"):
         return
     if not _check(progress.has_completed_quest_step("inspect_marker"), "Quest step progress should survive save and reload"):
+        return
+    if not _check(progress.has_unlocked_reward("cosmetic_leaf_pin"), "Unlocked rewards should survive save and reload"):
         return
 
     print("PASS: first quest progression, unlocks, Atlas discovery, and offline save/reload.")
